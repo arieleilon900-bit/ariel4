@@ -6,6 +6,8 @@ export const BUSINESS = {};
 // מה פעיל בבוט (לכל לקוח אפשר לשנות ב-client.js). receipts = שליחת קבלות ללקוח מיש חשבונית, או PDF שבעל העסק מעביר
 export const FEATURES = {
   receipts: false,
+  missedCalls: false,           // שיחה שלא נענתה ← הודעה בוואטסאפ (צריך ספק טלפוניה ו-MISSED_CALL_KEY)
+  missedCallNotifyOwner: true,  // בעל העסק מקבל הודעה קצרה על כל שיחה שלא נענתה
 };
 const DEFAULT_FEATURES = { ...FEATURES };
 // בוט מכירות (רק ללקוח שמגדיר sales ב-client.js, כמו oneh-rishon-sales): במקום קבלת פנייה של לקוח,
@@ -29,6 +31,7 @@ export const TIMING = {
   ownerNudgeMinutes: 30,       // חנן לא טיפל בפנייה: תזכורת אחרי 30 דקות (דחוף: 10)
   ownerNudgeAgainMinutes: 60,  // ותזכורת שנייה ואחרונה אחרי עוד שעה (דחוף: 20)
   doneCheckHours: 3,           // עבודה מתואמת שעברו 3 שעות מהזמן שלה ולא סומנה: שואלים את חנן מה קרה
+  missedCallCooldownHours: 12, // אותו מספר התקשר שוב: לא שולחים לו עוד הודעה בתוך 12 שעות
 };
 
 // הודעות קבועות (טקסט חופשי, נשלח רק בתוך חלון 24 שעות מההודעה האחרונה של הלקוח).
@@ -52,6 +55,7 @@ function defaultMessages(b) {
     optedOut: `הוסרת. לא נשלח לך יותר תזכורות או עדכונים. אם תצטרך ${b.trade}, פשוט כתוב כאן.`,
     customerNudge: `היי, עדיין צריך עזרה? אפשר להמשיך מאיפה שעצרנו, ואני מעביר הכל ל${o}.`,
     customerReassure: `${o} עדיין באמצע עבודה. הפנייה שלך ${f ? 'אצלה' : 'אצלו'}, ו${heWill} אליך בהקדם.`,
+    missedCall: `היי, ראינו שהתקשרת ל${b.shortName} ולא הספקנו לענות 🙏 אפשר לכתוב כאן מה צריך, ונטפל בזה מהר.`,
   };
 }
 
@@ -125,6 +129,7 @@ export const TEMPLATES = {
   referral: 'referral_v1',          // אין משתנים
   invoice: 'invoice_v1',            // כותרת: מסמך PDF
   ownerAlert: 'owner_alert_v1',     // {{1}} = טקסט הסיכום (להודעות לחנן מחוץ לחלון)
+  missedCall: 'missed_call_v1',     // אין משתנים. שיחה שלא נענתה (רק ללקוח שהפעיל FEATURES.missedCalls)
 };
 
 // הטקסטים של התבניות, כמו שהן נוצרות ב-Meta (ההגדרה האוטומטית ב-/admin/setup יוצרת אותן מכאן).
@@ -142,6 +147,7 @@ function defaultTemplates(b) {
     { name: 'review_request_v1', category: 'MARKETING', body: `תודה שבחרת ב${sn}! אם יצאת מרוצה, ביקורת קצרה בגוגל תעזור לנו מאוד: {{1}} תודה רבה!`, examples: ['https://g.page/r/example/review'] },
     { name: 'referral_v1', category: 'MARKETING', body: `שמחנו לעזור! אם מישהו מהחברים או מהמשפחה צריך ${b.trade}, אפשר להעביר להם את המספר הזה.` },
     { name: 'yearly_checkup_v1', category: 'MARKETING', body: `היי, עברה שנה מאז ש${sn} עבד אצלך. רוצה שנבדוק שהכל תקין?` },
+    { name: 'missed_call_v1', category: 'UTILITY', body: `היי, ראינו שהתקשרת ל${sn} ולא הספקנו לענות. אפשר לכתוב כאן מה צריך, ונטפל בזה מהר.`, quickReplies: ['אני רוצה לכתוב כאן'], onlyIf: 'missedCalls' },
   ];
 }
 
@@ -183,7 +189,8 @@ export function applyClient(client = {}) {
   Object.assign(SALES, client.sales || {});
   // בוט מכירות: רק התבניות שלו (בלי תזכורות תור, ביקורות וכו' של בעל מקצוע)
   const defs = client.sales ? (client.sales.templates || [])
-    : defaultTemplates(BUSINESS).map((d) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d));
+    : defaultTemplates(BUSINESS).filter((d) => !d.onlyIf || FEATURES[d.onlyIf])
+      .map(({ onlyIf, ...d }) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d));
   TEMPLATE_DEFS.splice(0, TEMPLATE_DEFS.length, ...defs);
 }
 

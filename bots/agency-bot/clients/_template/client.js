@@ -33,6 +33,7 @@ export default {
   },
   messages: {},                       // שינוי של הודעות קבועות (אופציונלי)
   templates: {},                      // שינוי של טקסט תבנית לפי שם (אופציונלי)
-  features: { receipts: false },
+  // missedCalls: שיחה שלא נענתה ← הודעה בוואטסאפ (צריך ספק טלפוניה וסוד <PREFIX>_MISSED_CALL_KEY). הוראות: automation-agency/pending/missed-calls.md
+  features: { receipts: false, missedCalls: false },
   timing: {},
 };

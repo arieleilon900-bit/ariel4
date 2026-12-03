@@ -14,6 +14,7 @@ import { setWindowAlwaysOpen } from './util.js';
 import { BUSINESS, SALES } from './config.js';
 import { markLead, salesWeeklyReport } from './sales.js';
 import { actionPage, ownerByEmail, serveMedia } from './email.js';
+import { missedCallRequest } from './missedcall.js';
 
 // בעל עסק שמקבל הכל במייל ואין לו מספר וואטסאפ נפרד: "email" במקום מספר, כדי שכל ההודעות אליו יגיעו למייל
 const withOwner = (env) => (env.OWNER_EMAIL && !env.OWNER_PHONE ? { ...env, OWNER_PHONE: 'email' } : env);
@@ -41,6 +42,12 @@ export default {
     if (url.pathname === '/act' && (request.method === 'GET' || request.method === 'POST')) {
       setWindowAlwaysOpen(isUltra(env));
       return actionPage(env, request, url, handleOwnerCommand);
+    }
+
+    // שיחה שלא נענתה: ספק הטלפוניה מודיע מי התקשר, והבוט שולח לו הודעה בוואטסאפ
+    if (url.pathname === '/missed-call' && (request.method === 'GET' || request.method === 'POST')) {
+      setWindowAlwaysOpen(isUltra(env));
+      return missedCallRequest(env, request, url);
     }
 
     // בוט המכירות: הכפתורים במייל (התקשרתי / נקבע חיבור / לא רלוונטי)

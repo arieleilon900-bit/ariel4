@@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 // ---------- D1 מדומה ----------
 function makeD1() {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_settings.sql', '0003_knowledge.sql', '0004_ultramsg.sql', '0005_leads.sql', '0006_outbox_retry.sql', '0007_summary_settle.sql', '0008_owner_questions.sql', '0009_sales.sql', '0010_calendar.sql']) db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
+  for (const f of ['0001_init.sql', '0002_settings.sql', '0003_knowledge.sql', '0004_ultramsg.sql', '0005_leads.sql', '0006_outbox_retry.sql', '0007_summary_settle.sql', '0008_owner_questions.sql', '0009_sales.sql', '0010_calendar.sql', '0011_missed_calls.sql']) db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
   return {
     prepare(sql) {
       let args = [];
@@ -739,7 +739,8 @@ test('Hanan teaches the bot: למד / מה למדת / שכח, and it reaches the
 test('template definitions match what the bot sends and Meta rules', async () => {
   const { TEMPLATES, TEMPLATE_DEFS } = await import('../src/config.js');
   const names = new Set(TEMPLATE_DEFS.map((d) => d.name));
-  for (const n of Object.values(TEMPLATES)) assert.ok(names.has(n), `template ${n} defined`);
+  const { FEATURES: F } = await import('../src/config.js');
+  for (const [k, n] of Object.entries(TEMPLATES)) if (k !== 'missedCall' || F.missedCalls) assert.ok(names.has(n), `template ${n} defined`);
   for (const d of TEMPLATE_DEFS) {
     const vars = d.body.match(/\{\{\d+\}\}/g) || [];
     assert.equal(vars.length, (d.examples || []).length, `${d.name}: one example per variable`);
@@ -1735,4 +1736,66 @@ test('google calendar: appointment goes into the owner calendar, cancel removes 
   await processWebhook(plain, inbound(OWNER, { type: 'text', text: { body: 'תור 0541234567 18/10/2026 10:00' } }, 'gc5'), t0);
   assert.equal(calCalls.length, 0);
   assert.ok(!textsTo(OWNER).some((t) => t.includes('יומן')));
+});
+
+test('missed call: WhatsApp message to the caller (template, or text inside 24h), once per 12h, not to contacts, night calls wait for the morning', async () => {
+  const { handleMissedCall, flushMissedCalls, pickCaller } = await import('../src/missedcall.js');
+  const worker = (await import('../src/index.js')).default;
+  FEATURES.missedCalls = true;
+  sent.length = 0;
+  const env = { ...makeEnv(), MISSED_CALL_KEY: 'callkey' };
+  const day = new Date('2026-11-23T08:00:00Z'); // שני 10:00
+
+  // הספק שולח את המספר בשדות שונים
+  assert.equal(pickCaller({ CallerNumber: '054-1234567' }), CUSTOMER);
+  assert.equal(pickCaller({ from: '+972541234567' }), CUSTOMER);
+  assert.equal(pickCaller({ foo: 'x' }), '');
+
+  // בלי מפתח נכון: נחסם
+  const bad = await worker.fetch(new Request('https://bot.example/missed-call?key=wrong&from=0541234567'), env, { waitUntil() {} });
+  assert.equal(bad.status, 403);
+  // עם מפתח: לקוח חדש מקבל תבנית (מחוץ לחלון 24 שעות), ובעל העסק מקבל הודעה קצרה
+  const ok = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey', { method: 'POST', body: JSON.stringify({ caller_id: '0541234567' }) }), env, { waitUntil() {} });
+  assert.equal(ok.status, 200);
+  const toCustomer = sent.filter((m) => m.to === CUSTOMER);
+  assert.equal(toCustomer.length, 1);
+  assert.equal(toCustomer[0].template.name, 'missed_call_v1');
+  assert.ok(sent.some((m) => m.to === OWNER));
+  assert.ok(env.DB.raw.prepare('SELECT text FROM owner_outbox').all().some((r) => r.text.includes('שיחה שלא נענתה') && r.text.includes('054-1234567')));
+
+  // אותו מספר מתקשר שוב: לא שולחים עוד הודעה
+  assert.equal(await handleMissedCall(env, CUSTOMER, new Date(day.getTime() + 3600000)), 'skipped:already messaged');
+
+  // לקוח שכתב ב-24 השעות האחרונות: טקסט רגיל ולא תבנית
+  const B = '972521112233';
+  env.DB.raw.prepare('INSERT INTO customers (phone, first_seen, last_inbound_at) VALUES (?, ?, ?)').run(B, day.toISOString(), day.toISOString());
+  sent.length = 0;
+  assert.equal(await handleMissedCall(env, B, day), 'sent');
+  assert.match(sent.find((m) => m.to === B).text.body, /ראינו שהתקשרת/);
+
+  // איש קשר שמור, ובעל העסק עצמו: לא שולחים
+  const C = '972531112233';
+  env.DB.raw.prepare('INSERT INTO customers (phone, first_seen, known) VALUES (?, ?, 1)').run(C, day.toISOString());
+  assert.equal(await handleMissedCall(env, C, day), 'skipped:saved contact');
+  assert.equal(await handleMissedCall(env, OWNER, day), 'skipped:owner');
+  assert.equal(await handleMissedCall(env, '97239876543', day), 'skipped:not a mobile number');
+
+  // שיחה בלילה: מחכה, ונשלחת בבוקר. ואם הלקוח כתב בינתיים, לא שולחים
+  const D = '972541119999', E = '972541118888';
+  const night = new Date('2026-11-23T21:30:00Z'); // 23:30
+  sent.length = 0;
+  assert.equal(await handleMissedCall(env, D, night), 'queued');
+  assert.equal(await handleMissedCall(env, E, night), 'queued');
+  assert.equal(sent.length, 0);
+  env.DB.raw.prepare('INSERT INTO customers (phone, first_seen, last_inbound_at) VALUES (?, ?, ?)').run(E, night.toISOString(), new Date(night.getTime() + 600000).toISOString());
+  await flushMissedCalls(env, new Date('2026-11-24T00:30:00Z')); // 02:30 עוד לילה
+  assert.equal(sent.length, 0);
+  await flushMissedCalls(env, new Date('2026-11-24T06:15:00Z')); // 08:15
+  assert.equal(sent.filter((m) => m.to === D).length, 1);
+  assert.equal(sent.filter((m) => m.to === E).length, 0);
+
+  // כבוי ללקוח: הכתובת לא קיימת
+  FEATURES.missedCalls = false;
+  const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
+  assert.equal(off.status, 404);
 });

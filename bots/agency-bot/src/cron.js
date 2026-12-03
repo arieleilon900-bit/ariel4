@@ -20,6 +20,7 @@ async function optedOut(env, phone) {
 
 // הודעות מתוזמנות ללקוחות רק בין 08:00 ל-21:00, ולא בשבת
 const canMessageNow = customerHours;
+import { flushMissedCalls } from './missedcall.js';
 
 export async function runEvery15(env, now = new Date()) {
   setWindowAlwaysOpen(isUltra(env));
@@ -38,6 +39,7 @@ export async function runEvery15(env, now = new Date()) {
   await step('owner job reminders', ownerJobReminders);
   await step('nudges', runNudges);
   await step('invoices', invoices);
+  await step('missed calls', flushMissedCalls);
   await step('owner retry', retryOwnerOutbox);
   await step('cleanup', cleanup);
   if (!canMessageNow(now)) return;
