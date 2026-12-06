@@ -10,32 +10,35 @@
 .y{color:#FFD43B}.g{color:#25D366}
 /* A */
 #A .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.85) 100%)}
-#A h1{position:absolute;top:70px;right:56px;left:56px;font-size:78px;line-height:1.08;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
-.notes{position:absolute;left:46px;top:330px;width:470px;display:flex;flex-direction:column;gap:14px}
+#A h1{position:absolute;top:60px;right:56px;left:56px;font-size:68px;line-height:1.08;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.notes{position:absolute;left:46px;top:265px;width:470px;display:flex;flex-direction:column;gap:14px}
 .n{background:rgba(245,245,247,.96);color:#111;border-radius:22px;padding:16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:24px;line-height:1.3}
 .n b{display:flex;justify-content:space-between;font-size:19px;color:#555;font-weight:600;margin-bottom:3px}.n b i{font-style:normal;color:#25a85a}
 .n.r b i{color:#e0302a}
-#A .sub{position:absolute;right:56px;left:56px;bottom:180px;font-size:40px;font-weight:800;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#A .sub{position:absolute;right:56px;left:56px;bottom:380px;font-size:44px;font-weight:800;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.7)}
 /* B */
 #B .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 72%)}
-#B h1{position:absolute;top:90px;right:56px;width:470px;font-size:84px;line-height:1.05;font-weight:900}
-#B ul{position:absolute;right:56px;top:420px;width:460px;list-style:none;padding:0;font-size:31px;line-height:1.35;font-weight:600}
-#B li{margin-bottom:18px;padding-right:44px;position:relative}#B li:before{content:"✓";position:absolute;right:0;color:#25D366;font-weight:900}
+#B h1{position:absolute;top:70px;right:56px;width:470px;font-size:84px;line-height:1.05;font-weight:900}
+#B ul{position:absolute;right:56px;top:330px;width:470px;list-style:none;padding:0;font-size:29px;line-height:1.3;font-weight:600}
+#B li{margin-bottom:13px;padding-right:44px;position:relative}#B li:before{content:"✓";position:absolute;right:0;color:#25D366;font-weight:900}
 .screen{position:absolute;left:116px;top:250px;width:194px;height:420px;background:#efe7dd;border-radius:14px;overflow:hidden;transform:rotate(-1.2deg);font-size:12.5px;color:#111;padding:8px 7px;display:flex;flex-direction:column;gap:6px}
 .screen .hd{background:#075E54;color:#fff;margin:-8px -7px 2px;padding:9px 8px;font-weight:700;font-size:12px}
 .b{max-width:86%;padding:6px 8px;border-radius:9px;line-height:1.3;box-shadow:0 1px 1px rgba(0,0,0,.12)}.b.c{background:#fff;align-self:flex-start}.b.m{background:#d9fdd3;align-self:flex-end}
 /* C */
-#C .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,26,.92) 0%,rgba(6,40,26,.7) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
+#C .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,26,.94) 0%,rgba(6,40,26,.75) 48%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55) 100%)}
 #C h1{position:absolute;top:80px;right:56px;left:56px;font-size:70px;line-height:1.12;font-weight:900;text-align:center}
 #C .eq{position:absolute;top:330px;left:0;right:0;text-align:center;font-size:34px;font-weight:600;opacity:.95}
 /* D */
 #D{background:#0e1621}
 #D h1{position:absolute;top:60px;right:50px;left:50px;text-align:center;font-size:64px;font-weight:900;line-height:1.1}
-.cols{position:absolute;top:240px;left:50px;right:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.col{border-radius:28px;padding:30px 28px;min-height:560px}.col h2{font-size:44px;font-weight:900;margin-bottom:22px}
-.col p{font-size:30px;line-height:1.3;margin-bottom:20px;font-weight:600}.col p b{font-size:52px;display:block;font-weight:900;line-height:1}
+.cols{position:absolute;top:220px;left:50px;right:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{border-radius:28px;padding:24px 26px}.col h2{font-size:40px;font-weight:900;margin-bottom:14px}
+.col p{font-size:27px;line-height:1.25;margin-bottom:14px;font-weight:600}.col p.t{font-size:27px;font-weight:800}.col p b{font-size:46px;display:block;font-weight:900;line-height:1}
 .bad{background:#2a1416;border:3px solid #e0302a}.bad h2,.bad b{color:#ff5a52}
 .good{background:#0d2a1c;border:3px solid #25D366}.good h2,.good b{color:#25D366}
+.chips{position:absolute;right:50px;left:50px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.chip{background:rgba(255,255,255,.95);color:#0b2a1c;border-radius:18px;padding:13px 10px;font-size:25px;font-weight:800;text-align:center;line-height:1.15;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.chip span{display:block;font-size:30px;margin-bottom:3px}
 </style></head><body>
 
 <div class="ad" id="A"><img class="bg" src="mover.png"><div class="shade"></div>
@@ -43,10 +46,10 @@
 <div class="notes">
 <div class="n r"><b><span>📞 טלפון</span><i>עכשיו</i></b>שיחה שלא נענתה (3)</div>
 <div class="n"><b><span>וואטסאפ · רונית</span><i>לפני 4 דק'</i></b>היי, כמה עולה הובלה מנתניה לחיפה? 🙏</div>
-<div class="n"><b><span>וואטסאפ · משה</span><i>לפני 12 דק'</i></b>יש לכם פנוי ביום שישי?</div>
 <div class="n"><b><span>וואטסאפ · משה</span><i>לפני 40 דק'</i></b>טוב תודה, מצאתי מישהו אחר</div>
 </div>
-<div class="sub">המזכירה האישית שלך בוואטסאפ עונה ללקוח <span class="g">תוך דקה</span>, אוספת את כל הפרטים להצעת מחיר, ושולחת לך סיכום.</div>
+<div class="sub">המזכירה שלך בוואטסאפ <span class="g">עושה הכל במקומך:</span></div>
+<div class="chips" style="bottom:168px"><div class="chip"><span>⚡</span>עונה תוך דקה</div><div class="chip"><span>📋</span>אוספת פרטים להצעת מחיר</div><div class="chip"><span>📅</span>קובעת הובלות ביומן</div><div class="chip"><span>🧾</span>שולחת חשבוניות לבד</div><div class="chip"><span>⏰</span>תזכורת ללקוח יום לפני</div><div class="chip"><span>⭐</span>מביאה ביקורות בגוגל</div></div>
 <div class="cta"><span>רוצה לראות דמו של דקה?</span><small>כתבו "הובלות" בפרטי</small></div>
 </div>
 
@@ -60,7 +63,7 @@
 <div class="b m">מעולה. אפשר לשלוח סרטון קצר של הדירה? ככה המחיר יהיה מדויק</div>
 <div class="b m">✅ קיבלתי הכל. נחזור אליך עם הצעת מחיר בקרוב</div></div>
 <h1>אתה עובד.<br><span class="g">היא עונה.</span></h1>
-<ul><li>עונה לכל לקוח תוך דקה, 24/7</li><li>אוספת מאיפה, לאן, קומות, מעלית ותמונות</li><li>שיחה שלא ענית ← הודעה בוואטסאפ</li><li>אתה מקבל סיכום ורק נותן מחיר</li></ul>
+<ul><li>עונה לכל לקוח תוך דקה, 24/7</li><li>אוספת מאיפה, לאן, קומות, מעלית ותמונות</li><li>קובעת את ההובלה ביומן שלך</li><li>שולחת חשבוניות וקבלות לבד</li><li>תזכורת ללקוח יום לפני ההובלה</li><li>שיחה שלא ענית ← הודעה בוואטסאפ</li><li>אתה מקבל סיכום ורק נותן מחיר</li></ul>
 <div class="brand">המזכירה האישית שלך</div>
 <div class="cta"><span>דמו של דקה בוואטסאפ</span><small>כתבו "הובלות" בפרטי</small></div>
 </div>
@@ -68,14 +71,15 @@
 <div class="ad" id="C"><img class="bg" src="truck.png"><div class="shade"></div>
 <h1>עבודה אחת שניצלה בחודש<br><span class="y">והמזכירה שילמה את עצמה</span></h1>
 <div class="eq">עונה ללקוחות שלך בוואטסאפ · 24/7 · באותו מספר שלך</div>
+<div class="chips" style="top:400px"><div class="chip"><span>⚡</span>עונה תוך דקה</div><div class="chip"><span>📅</span>מסדרת את היומן</div><div class="chip"><span>🧾</span>שולחת חשבוניות</div><div class="chip"><span>📋</span>אוספת פרטים להצעת מחיר</div><div class="chip"><span>📞</span>שיחה שפספסת ← וואטסאפ</div><div class="chip"><span>⭐</span>מביאה ביקורות</div></div>
 <div class="cta"><span>המזכירה האישית שלך</span><small>כתבו "הובלות" בפרטי</small></div>
 </div>
 
 <div class="ad" id="D">
 <h1>אותו שבוע. אותה עבודה.<br><span class="g">הבדל של 7 לקוחות.</span></h1>
 <div class="cols">
-<div class="col bad"><h2>בלי מזכירה</h2><p><b>7</b>הודעות שענית עליהן אחרי שעות</p><p><b>3</b>שיחות שפספסת באמצע הובלה</p><p><b>0</b>הצעות מחיר מוכנות כשהתפנית</p></div>
-<div class="col good"><h2>עם מזכירה</h2><p><b>7</b>לקוחות קיבלו תשובה תוך דקה</p><p><b>3</b>שיחות הפכו להודעה בוואטסאפ</p><p><b>7</b>סיכומים מוכנים, רק לתת מחיר</p></div>
+<div class="col bad"><h2>בלי מזכירה</h2><p><b>7</b>הודעות שענית עליהן אחרי שעות</p><p><b>3</b>שיחות שפספסת באמצע הובלה</p><p><b>0</b>הצעות מחיר מוכנות כשהתפנית</p><p class="t">📝 הובלות על פתקים ובראש</p><p class="t">🧾 ערב שלם על חשבוניות</p></div>
+<div class="col good"><h2>עם מזכירה</h2><p><b>7</b>לקוחות קיבלו תשובה תוך דקה</p><p><b>3</b>שיחות הפכו להודעה בוואטסאפ</p><p><b>7</b>סיכומים מוכנים, רק לתת מחיר</p><p class="t">📅 כל הובלה ביומן, עם תזכורת</p><p class="t">🧾 חשבוניות נשלחות לבד</p></div>
 </div>
 <div class="cta"><span>המזכירה האישית שלך</span><small>כתבו "הובלות" בפרטי</small></div>
 </div>
