@@ -1,0 +1,171 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#222;font-family:Heebo,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.ad{width:1080px;height:1080px;position:relative;overflow:hidden;background:#06221c;color:#fff}
+.ad.story{height:1920px}
+.photo{position:absolute;inset:0 0 150px 0;background-size:cover;background-position:center}
+.story .photo{inset:0}
+.shade{position:absolute;inset:0 0 150px 0;background:linear-gradient(180deg,rgba(3,14,12,.92) 0%,rgba(3,14,12,.7) 28%,rgba(3,14,12,0) 52%)}
+.shade.b{background:linear-gradient(0deg,rgba(3,14,12,.95) 0%,rgba(3,14,12,.7) 30%,rgba(3,14,12,0) 55%)}
+.story .shade{inset:0;background:linear-gradient(180deg,rgba(3,14,12,.92) 0%,rgba(3,14,12,.6) 22%,rgba(3,14,12,0) 40%,rgba(3,14,12,0) 62%,rgba(3,14,12,.95) 85%)}
+.txt{position:absolute;top:58px;right:64px;left:64px}
+.txt.bot{top:auto;bottom:200px}
+h1{font-size:84px;line-height:1.06;font-weight:900;letter-spacing:-1px;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+h1 .y{color:#ffd43b}
+.sub{font-size:38px;line-height:1.3;font-weight:500;margin-top:20px;opacity:.95}
+.bar{position:absolute;bottom:0;left:0;right:0;height:150px;background:#06372c;display:flex;align-items:center;justify-content:space-between;padding:0 50px}
+.story .bar{height:auto;bottom:300px;background:none;flex-direction:column;gap:22px}
+.cta{background:#25d366;color:#04281c;font-weight:900;font-size:40px;padding:22px 40px;border-radius:70px;display:flex;align-items:center;gap:18px;box-shadow:0 8px 30px rgba(37,211,102,.35)}
+.cta svg{width:46px;height:46px}
+.brand{font-size:28px;font-weight:700;opacity:.85;text-align:left;line-height:1.25}.brand small{display:block;font-size:21px;font-weight:500;opacity:.8}
+.n{position:absolute;width:560px;background:rgba(248,248,250,.94);color:#111;border-radius:30px;padding:20px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.n .ic{flex:none;width:66px;height:66px;border-radius:16px;background:#25d366;display:flex;align-items:center;justify-content:center}
+.n .ic svg{width:40px;height:40px}
+.n .t{display:flex;justify-content:space-between;font-size:24px;color:#555;margin-bottom:2px}.n .t b{color:#111;font-size:27px}
+.n .m{font-size:28px;line-height:1.25}
+.n.red .ic{background:#ff3b30}
+.tag{display:inline-block;background:#ffd43b;color:#1b1b1b;font-weight:900;font-size:30px;padding:8px 22px;border-radius:12px;margin-bottom:22px}
+/* solid designs */
+.solid{background:radial-gradient(circle at 80% 0%,#0f6e57 0%,#06372c 45%,#031a15 100%)}
+.calc{position:absolute;top:290px;right:64px;left:64px}
+.row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);border-radius:24px;padding:16px 34px;font-size:40px;margin-bottom:8px}
+.row b{font-size:48px;font-weight:900}
+.op{text-align:center;font-size:40px;font-weight:900;color:#ffd43b;margin:-4px 0 4px;line-height:1}
+.total{background:#ffd43b;color:#1b1b1b;border-radius:26px;padding:24px 34px;display:flex;justify-content:space-between;align-items:center;font-size:42px;font-weight:800}
+.total b{font-size:66px;font-weight:900}
+.note{font-size:24px;opacity:.7;margin-top:14px;text-align:center}
+.cols{position:absolute;top:340px;right:64px;left:64px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{border-radius:30px;padding:30px 30px 20px}
+.col h3{font-size:42px;font-weight:900;margin-bottom:16px}
+.col li{list-style:none;font-size:33px;line-height:1.3;margin-bottom:18px;padding-right:50px;position:relative}
+.col li:before{position:absolute;right:0;top:0;font-weight:900}
+.col.bad{background:rgba(255,80,80,.12);border:2px solid rgba(255,90,90,.45)}.col.bad h3{color:#ff8a80}.col.bad li:before{content:"✕";color:#ff6b6b}
+.col.good{background:rgba(37,211,102,.14);border:2px solid #25d366}.col.good h3{color:#5dff9d}.col.good li:before{content:"✓";color:#25d366}
+.chat{position:absolute;top:360px;right:110px;left:110px;bottom:190px;background:#efe7dc;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.chat .hd{background:#075e54;color:#fff;padding:22px 30px;font-size:30px;font-weight:700;display:flex;justify-content:space-between}
+.chat .hd span{font-weight:400;font-size:24px;opacity:.85}
+.msgs{padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.b{max-width:78%;font-size:27px;line-height:1.3;padding:14px 20px 26px;border-radius:20px;position:relative;color:#111}
+.b i{position:absolute;left:14px;bottom:5px;font-size:18px;color:#778;font-style:normal}
+.b.in{background:#fff;align-self:flex-start;border-top-right-radius:4px}
+.b.out{background:#d9fdd3;align-self:flex-end;border-top-left-radius:4px}
+.chips{position:absolute;top:400px;right:64px;left:64px;display:flex;flex-direction:column;gap:12px}
+.chip{display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:700;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:14px 34px}
+.chip span{font-size:32px;font-weight:900;padding:6px 22px;border-radius:40px}
+.chip .free{background:#25d366;color:#04281c}.chip .taken{background:#ff5a5a;color:#fff}
+.chip.off{opacity:.65}
+.shield{position:absolute;top:360px;left:50%;transform:translateX(-50%);width:420px;height:470px}
+.big{position:absolute;top:380px;right:0;left:0;text-align:center}
+.timer{font-size:230px;font-weight:900;letter-spacing:6px;color:#ffd43b;line-height:1}
+</style></head><body>
+<!-- icon -->
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></symbol></defs></svg>
+
+<!-- 01 night -->
+<div class="ad" id="ad01"><div class="photo" style="background-image:url(night.png)"></div><div class="shade"></div>
+<div class="txt"><h1>3 לקוחות כתבו לך הלילה.<br><span class="y">מי ענה להם?</span></h1></div>
+<div class="n" style="right:40px;top:560px;width:520px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>23:14</span></div><div class="m">היי, אתה פנוי מחר בבוקר?</div></div></div>
+<div class="n" style="right:40px;top:690px;width:520px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>01:02</span></div><div class="m">כמה זמן לוקח לכם להגיע?</div></div></div>
+<div class="n" style="right:40px;top:820px;width:520px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>06:40</span></div><div class="m">טוב, מצאתי מישהו אחר 👍</div></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>מזכירה חכמה בוואטסאפ לעסקים</small></div></div></div>
+
+<!-- 02 plumber -->
+<div class="ad" id="ad02"><div class="photo" style="background-image:url(plumber.png);background-position:center 70%"></div><div class="shade"></div>
+<div class="txt"><h1>הידיים שלך תפוסות.<br><span class="y">הלקוח לא מחכה.</span></h1><div class="sub">עד שתצא מתחת לכיור, הוא כבר כתב לאינסטלטור אחר.</div></div>
+<div class="n red" style="left:40px;top:620px;width:540px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>לפני 14 דק'</span></div><div class="m">יש לי נזילה, אפשר היום? 🙏</div></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>עונה ללקוחות בזמן שאתה עובד</small></div></div></div>
+
+<!-- 03 clinic -->
+<div class="ad" id="ad03"><div class="photo" style="background-image:url(clinic.png);background-position:center 30%"></div><div class="shade" style="background:linear-gradient(180deg,rgba(3,14,12,.93) 0%,rgba(3,14,12,.75) 34%,rgba(3,14,12,0) 58%)"></div>
+<div class="txt"><h1 style="font-size:74px">את באמצע טיפול.<br><span class="y">היא כבר קובעת במכון אחר.</span></h1><div class="sub">לקוחה חדשה שאלה "כמה עולה?". מי עונה לה עכשיו?</div></div>
+<div class="n" style="left:40px;top:560px;width:540px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוחה חדשה</b><span>לפני 9 דק'</span></div><div class="m">היי, כמה עולה הסרת שיער בלייזר?</div></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחי "מזכירה"</div><div class="brand">עונה ראשון<small>אף לקוחה לא הולכת לאיבוד</small></div></div></div>
+
+<!-- 04 electrician missed call -->
+<div class="ad" id="ad04"><div class="photo" style="background-image:url(electrician.png);background-position:center 40%"></div><div class="shade"></div>
+<div class="txt"><h1>הטלפון מצלצל.<br><span class="y">אתה על הסולם.</span></h1><div class="sub">שיחה שלא ענית? הלקוח מקבל ממך וואטסאפ תוך דקה.</div></div>
+<div class="n red" style="right:40px;top:640px;width:500px"><div class="ic" style="color:#fff;font-size:38px">📞</div><div style="flex:1"><div class="t"><b>שיחה שלא נענתה</b><span>14:02</span></div><div class="m">054-•••-•••7</div></div></div>
+<div class="n" style="right:40px;top:775px;width:500px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>נשלח ללקוח</b><span>14:03</span></div><div class="m">היי! ראינו שהתקשרת. במה אפשר לעזור?</div></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>אף שיחה לא נשארת בלי מענה</small></div></div></div>
+
+<!-- 05 empty clinic -->
+<div class="ad" id="ad05"><div class="photo" style="background-image:url(empty.png)"></div><div class="shade b" style="background:linear-gradient(180deg,rgba(3,14,12,.85) 0%,rgba(3,14,12,.5) 40%,rgba(3,14,12,.2) 60%,rgba(3,14,12,.8) 100%)"></div>
+<div class="txt"><h1>יומן ריק זה לא<br>חוסר מזל.<br><span class="y">זה מי שעונה ראשון.</span></h1></div>
+<div class="txt bot" style="bottom:190px"><div class="sub" style="font-size:40px;font-weight:700">הלקוחה כתבה לשלושה מכונים.<br>היא קבעה אצל מי שענה קודם.</div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחי "מזכירה"</div><div class="brand">עונה ראשון<small>עונה לכל פנייה תוך דקה</small></div></div></div>
+
+<!-- 06 cafe -->
+<div class="ad" id="ad06"><div class="photo" style="background-image:url(cafe.png);background-position:center 20%"></div><div class="shade b" style="background:linear-gradient(0deg,rgba(3,14,12,.97) 0%,rgba(3,14,12,.85) 28%,rgba(3,14,12,0) 52%)"></div>
+<div class="n" style="left:36px;top:40px;width:430px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>המזכירה</b><span>עכשיו</span></div><div class="m">פנייה חדשה מסודרת ✓ שם, כתובת ותמונה</div></div></div>
+<div class="txt bot" style="bottom:185px"><h1 style="font-size:70px">ככה נראה בעל עסק<br><span class="y">שיש לו מזכירה בוואטסאפ.</span></h1></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>אתה עובד. היא עונה.</small></div></div></div>
+
+<!-- 07 chat native -->
+<div class="ad solid" id="ad07">
+<div class="txt"><h1>22:47. אתה כבר ישן.<br><span class="y">העסק שלך עוד עובד.</span></h1></div>
+<div class="chat"><div class="hd">יוסי אינסטלציה<span>מזכירה · מחובר</span></div><div class="msgs">
+<div class="b in">היי, יש לי נזילה מתחת לכיור. אפשר מחר בבוקר?<i>22:47</i></div>
+<div class="b out">היי! כאן המזכירה של יוסי 😊 אפשר תמונה של הנזילה והכתובת?<i>22:47 ✓✓</i></div>
+<div class="b in">📷 תמונה · הרצל 12, נתניה<i>22:49</i></div>
+<div class="b out">קיבלתי הכל ✓ העברתי ליוסי, והוא יחזור אליך בבוקר.<i>22:49 ✓✓</i></div>
+</div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>עונה 24/7, בשם העסק שלך</small></div></div></div>
+
+<!-- 08 calculator -->
+<div class="ad solid" id="ad08">
+<div class="txt"><h1>כמה עולה לך הודעה<br><span class="y">שלא ענית עליה?</span></h1></div>
+<div class="calc">
+<div class="row"><span>פניות שפספסת בשבוע</span><b>3</b></div><div class="op">×</div>
+<div class="row"><span>עבודה ממוצעת</span><b>400 ₪</b></div><div class="op">×</div>
+<div class="row"><span>שבועות בחודש</span><b>4</b></div>
+<div class="total" style="margin-top:14px"><span>הולך למתחרה כל חודש</span><b>4,800 ₪</b></div>
+<div class="note">חשבון לדוגמה. תכניס את המספרים של העסק שלך.</div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>אף פנייה לא הולכת לאיבוד</small></div></div></div>
+
+<!-- 09 secret shopper -->
+<div class="ad solid" id="ad09">
+<div class="txt"><div class="tag">בדיקה חינם</div><h1>נשלח לעסק שלך הודעה,<br><span class="y">כמו לקוח אמיתי.</span></h1><div class="sub">ונראה לך כמה זמן לקח לענות לו.</div></div>
+<div class="big" style="top:500px"><div class="timer" dir="ltr">?:??</div><div style="font-size:36px;margin-top:10px;opacity:.9">נקרא ✓✓ · עדיין לא נענה</div></div>
+<div style="position:absolute;bottom:185px;right:0;left:0;text-align:center;font-size:30px;opacity:.85">תוך 24 שעות תקבל דוח קצר. בלי התחייבות.</div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "בדיקה"</div><div class="brand">עונה ראשון<small>כמה לקוחות אתה מפספס?</small></div></div></div>
+
+<!-- 10 compare -->
+<div class="ad solid" id="ad10">
+<div class="txt"><h1>אותו עסק. אותם לקוחות.<br><span class="y">הבדל אחד.</span></h1></div>
+<div class="cols">
+<div class="col bad"><h3>בלי מזכירה</h3><ul><li>עונה אחרי שעתיים</li><li>הלקוח כבר כתב למתחרה</li><li>שוכח לשלוח חשבונית</li><li>אין ביקורות בגוגל</li><li>עונה בטלפון גם בלילה</li></ul></div>
+<div class="col good"><h3>עם מזכירה</h3><ul><li>עונה תוך דקה</li><li>כל הפרטים אצלך מסודרים</li><li>חשבונית נשלחת לבד</li><li>ביקורת אחרי כל עבודה</li><li>אתה ישן בשקט</li></ul></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מזכירה"</div><div class="brand">עונה ראשון<small>מזכירה חכמה בוואטסאפ לעסקים</small></div></div></div>
+
+<!-- 11 guarantee -->
+<div class="ad solid" id="ad11">
+<div class="txt"><h1>20 פניות חדשות בחודש.<br><span class="y">או שהחודש הבא עלינו.</span></h1><div class="sub">אנחנו מביאים פניות עם מודעות. המזכירה עונה לכולן.</div></div>
+<svg class="shield" style="top:430px;width:340px;height:380px" viewBox="0 0 100 112"><path d="M50 3 92 18v32c0 28-18 49-42 59C26 99 8 78 8 50V18z" fill="#ffd43b"/><path d="M50 12 84 24v26c0 22-14 40-34 49C30 90 16 72 16 50V24z" fill="#06372c"/><text x="50" y="62" text-anchor="middle" font-family="Heebo" font-weight="900" font-size="30" fill="#ffd43b">20</text><text x="50" y="78" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="10" fill="#fff">פניות</text></svg>
+<div style="position:absolute;bottom:178px;right:0;left:0;text-align:center;font-size:24px;opacity:.7">בכפוף לתנאי הערבות ולתקציב פרסום מינימלי</div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "לקוחות"</div><div class="brand">עונה ראשון<small>הסיכון עלינו</small></div></div></div>
+
+<!-- 12 exclusivity -->
+<div class="ad solid" id="ad12">
+<div class="txt"><h1>רק עסק אחד מכל תחום<br><span class="y">בכל עיר.</span></h1><div class="sub">כשתופסים את המקום, המתחרה שלך כבר לא יכול.</div></div>
+<div class="chips" style="top:330px">
+<div class="chip off"><div>מנעולן · נתניה</div><span class="taken">תפוס</span></div>
+<div class="chip"><div>אינסטלטור · נתניה</div><span class="free">פנוי</span></div>
+<div class="chip"><div>קליניקת לייזר · נתניה</div><span class="free">פנוי</span></div>
+<div class="chip"><div>הובלות · השרון</div><span class="free">פנוי</span></div>
+<div class="chip"><div>התחום שלך · העיר שלך</div><span class="free">?</span></div></div>
+<div class="bar"><div class="cta"><svg><use href="#wa"/></svg>שלחו "מקום"</div><div class="brand">עונה ראשון<small>מקום ל-5 עסקים החודש</small></div></div></div>
+
+<!-- S1 clinic story -->
+<div class="ad story" id="st01"><div class="photo" style="background-image:url(clinic-story.png)"></div><div class="shade"></div>
+<div class="txt" style="top:250px"><h1 style="font-size:92px">את באמצע טיפול.<br><span class="y">היא כבר קובעת במכון אחר.</span></h1></div>
+<div class="n" style="left:60px;top:1080px;width:620px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוחה חדשה</b><span>לפני 9 דק'</span></div><div class="m">היי, כמה עולה הסרת שיער בלייזר?</div></div></div>
+<div class="bar"><div style="font-size:42px;font-weight:800;text-align:center">המזכירה עונה לה תוך דקה, בשם הקליניקה.</div><div class="cta">לחצי ושלחי "מזכירה" ←</div></div></div>
+
+<!-- S2 night story -->
+<div class="ad story" id="st02"><div class="photo" style="background-image:url(night-story.png)"></div><div class="shade"></div>
+<div class="txt" style="top:250px"><h1 style="font-size:96px">3 לקוחות כתבו לך הלילה.<br><span class="y">מי ענה להם?</span></h1></div>
+<div class="n" style="right:60px;top:620px;width:600px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>23:14</span></div><div class="m">היי, אתה פנוי מחר בבוקר?</div></div></div>
+<div class="n" style="right:60px;top:760px;width:600px"><div class="ic" style="color:#fff"><svg><use href="#wa"/></svg></div><div style="flex:1"><div class="t"><b>לקוח חדש</b><span>06:40</span></div><div class="m">טוב, מצאתי מישהו אחר 👍</div></div></div>
+<div class="bar"><div style="font-size:42px;font-weight:800;text-align:center">המזכירה בוואטסאפ עונה בזמן שאתה ישן.</div><div class="cta">לחצו ושלחו "מזכירה" ←</div></div></div>
+</body></html>
