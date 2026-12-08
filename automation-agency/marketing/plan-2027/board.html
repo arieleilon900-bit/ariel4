@@ -1,0 +1,235 @@
+<title>לוח עבודה 13,000</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a shared daily board for two partners
+   IDEA a foreman's job board: today's tickets, a counter, a ladder to the target
+   PICTURE the ladder to 13,000: monthly steps, where we are now
+   COLOUR brand green ground band, white panels, yellow accent for the goal, red for misses
+   TYPE Heebo 900 display + Heebo text
+   LAYOUT laptop: ladder band on top, then today's tasks left / numbers+end-of-day right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f4,#0c1512);--card:light-dark(#fff,#13201c);--ink:light-dark(#10201a,#e8f0ec);--mute:light-dark(#5b6b64,#9db0a8);--line:light-dark(#dfe7e2,#24352e);--g:#0b6b45;--g2:light-dark(#e6f4ec,#123326);--y:#ffd43b;--r:#d6453a;--band:#06372c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+h1 span{color:var(--y)}
+.sub{opacity:.85;font-size:15px}
+.now{text-align:left}.now b{display:block;font-size:clamp(28px,4vw,40px);font-weight:900;color:var(--y);line-height:1}
+.now button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}
+.ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:18px}
+.step{position:relative;background:rgba(255,255,255,.12);border-radius:6px 6px 0 0;display:flex;flex-direction:column;justify-content:flex-start}
+.step i{position:absolute;inset:auto 0 0 0;background:var(--y);border-radius:6px 6px 0 0;opacity:.95}
+.step em{position:relative;font-style:normal;font-size:12px;font-weight:800;text-align:center;padding:2px 0;color:#fff;white-space:nowrap}
+.step.done em{color:#10201a}
+.task .t{display:block}
+.task .t small{unicode-bidi:isolate;display:inline-block}
+.mon{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;font-size:12px;opacity:.8;text-align:center;margin-top:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+nav button,.seg button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+nav button[aria-pressed=true]{background:#fff;color:var(--band)}
+.note{background:var(--y);color:#1b1b1b;border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
+main{padding-block:22px 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:22px;font-weight:900;margin-bottom:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--g2);border-radius:999px;padding:3px}
+.seg button{background:none;color:var(--ink);padding:6px 14px}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.dnav{display:flex;align-items:center;gap:6px}.dnav button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:18px}
+.dnav b{font-size:16px;white-space:nowrap}
+.task{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.task input{width:26px;height:26px;accent-color:var(--g);margin-top:2px;cursor:pointer}
+.task .t{font-weight:800;font-size:17px;line-height:1.3}
+.task .t small{font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:2px}
+.core{background:var(--y);color:#1b1b1b}.when{background:var(--g2);color:var(--g)}
+.task details{font-size:14.5px;color:var(--mute);margin-top:2px}.task summary{cursor:pointer;width:max-content;font-weight:600}
+.task details p{white-space:pre-line;margin-top:6px;color:var(--ink);background:var(--g2);border-radius:10px;padding:10px 12px}
+.task.ok .t{text-decoration:line-through;opacity:.55}
+.prog{height:10px;background:var(--g2);border-radius:99px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .3s}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.nums label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.nums input,textarea{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;width:100%}
+.nums .tg{font-size:12px}
+textarea{min-height:64px;resize:vertical;margin-top:4px}
+.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:12px 18px;background:var(--g);color:#fff;cursor:pointer;width:100%;margin-top:12px}
+.btn[disabled]{opacity:.5;cursor:default}
+.closed{background:var(--g2);color:var(--g);font-weight:800;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:center}
+.status{font-size:13px;color:var(--mute);margin-top:8px}
+.wk{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}th:first-child,td:first-child{text-align:right}
+td.hit{color:var(--g);font-weight:800}td.miss{color:var(--r);font-weight:800}
+.pct{display:inline-block;min-width:44px;border-radius:6px;padding:1px 6px;font-weight:800}
+.doc h3{font-size:19px;font-weight:900;margin:18px 0 6px;color:var(--g)}
+.doc p,.doc li{max-width:70ch}.doc ol,.doc ul{padding-inline-start:22px}.doc li{margin-bottom:6px}
+.script{background:var(--g2);border-radius:12px;padding:12px 14px;white-space:pre-line;margin:6px 0 4px;max-width:75ch}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:8px}
+.ch{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}.ch b{font-size:17px}.ch .c{float:left;font-weight:800;color:var(--g);font-size:14px}
+.ch p{font-size:14.5px;color:var(--mute);margin-top:4px}
+</style>
+
+<div class="band"><div class="wrap">
+ <div class="top">
+  <div><h1>13,000 ₪ בחודש <span>עד יולי</span></h1><div class="sub">אריאל והשותף · יעד מינימום 10,000, תוכנית ל-12,810, פלוס לקוח רזרבה</div></div>
+  <div class="now">הכנסה חודשית עכשיו<b id="mrr">500 ₪</b><button id="mrrEdit" type="button">עדכון</button></div>
+ </div>
+ <div class="ladder" id="ladder"></div><div class="mon" id="mon"></div>
+ <div class="note" id="note" hidden></div>
+ <nav id="nav"><button data-v="today" aria-pressed="true">היום</button><button data-v="week">השבוע</button><button data-v="plan">התוכנית</button><button data-v="channels">ערוצים</button><button data-v="scripts">מה אומרים</button><button data-v="rules">הכללים</button></nav>
+</div></div>
+
+<main class="wrap">
+<section id="v-today">
+ <div class="grid">
+  <div class="card">
+   <div class="bar">
+    <div class="seg" id="who"><button data-w="ariel">אריאל</button><button data-w="partner">השותף</button></div>
+    <div class="dnav"><button id="prev" type="button" aria-label="יום קודם">›</button><b id="dlabel"></b><button id="next" type="button" aria-label="יום הבא">‹</button></div>
+   </div>
+   <h2 id="ttl">המשימות של היום</h2>
+   <div class="prog"><i id="pbar" style="width:0"></i></div><div class="status" id="pcount"></div>
+   <div id="tasks"></div>
+  </div>
+  <div class="card">
+   <h2>סגירת היום</h2>
+   <div class="status">בסוף כל יום, 10 דקות: המספרים, מה עצר, ו-3 משימות למחר.</div>
+   <div class="nums" id="nums"></div>
+   <label class="status" for="blocker" style="display:block;margin-top:12px">מה עצר אותי היום? (Claude קורא את זה ומשנה את התוכנית)</label>
+   <textarea id="blocker"></textarea>
+   <label class="status" for="tomorrow" style="display:block;margin-top:8px">3 הדברים הכי חשובים מחר</label>
+   <textarea id="tomorrow"></textarea>
+   <button class="btn" id="close" type="button">סגרתי את היום ✓</button>
+   <div class="closed" id="closedMsg" hidden>היום סגור. כל הכבוד.</div>
+   <div class="status" id="dbs">מתחבר לנתונים...</div>
+  </div>
+ </div>
+</section>
+
+<section id="v-week" hidden><div class="card"><h2>השבוע במספרים</h2><div class="status">שבוע שמתחיל ביום ראשון. ירוק: הגענו ליעד השבועי. אדום: מתחת.</div><div class="wk" id="week"></div><div class="doc" id="signal"></div></div></section>
+
+<section id="v-plan" hidden><div class="card doc">
+<h2>התוכנית: 9 לקוחות חדשים ב-8 חודשים</h2>
+<p>היעד: 12,810 ₪ בחודש ביולי (חנן + 5 לקוחות "צמיחה" + 4 לקוחות "מזכירה"), ועוד לקוח רזרבה שמביא ל-13,400. התוכנית בנויה כך שהפעולות מביאות פי 2 ממה שצריך, כי תמיד משהו לא יעבוד.</p>
+<div class="wk"><table><thead><tr><th>סוף חודש</th><th>לקוח חדש</th><th>הכנסה חודשית</th><th>הדגמות בחודש</th><th>מה במרכז</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<h3>4 שלבים</h3>
+<ol>
+<li><b>דצמבר: להדליק את המנועים.</b> רשימה של 300 עסקים, 30 חברים ומכרים, שיחות קרות כל יום, חשבון המודעות מסודר ומודעות ב-40 ₪ ליום. סוגרים לקוח ראשון.</li>
+<li><b>ינואר-פברואר: לגלות מה עובד.</b> כל ערוץ נמדד בגיליון. אחרי 6 שבועות בוחרים נישה אחת וערוץ אחד שמביאים הכי הרבה הדגמות, ומשקיעים בהם 70% מהזמן.</li>
+<li><b>מרץ-מאי: להגדיל.</b> מכפילים את הערוץ המנצח, מפעילים "לקוח מביא לקוח" ושותפים (רואי חשבון, בוני אתרים, ספקי ציוד). מעלים מחיר ללקוחות חדשים אם יש יותר מ-3 סגירות בחודש.</li>
+<li><b>יוני-יולי: לשמור ולסגור.</b> סרטוני המלצה מלקוחות, רשימת המתנה, ובדיקה חודשית עם כל לקוח שלא יעזוב.</li>
+</ol>
+<h3>המשפך: מה צריך בחודש</h3>
+<div class="wk"><table><thead><tr><th>ערוץ</th><th>פעולות בחודש</th><th>הדגמות (הערכה)</th><th>עלות</th></tr></thead><tbody>
+<tr><td>שיחות קרות</td><td>400 שיחות (20 ביום)</td><td>8-10</td><td>0 ₪</td></tr>
+<tr><td>לקוח סמוי + פנייה לבעלים</td><td>200 בדיקות (10 ביום)</td><td>5-6</td><td>0 ₪</td></tr>
+<tr><td>מודעות ממומנות</td><td>40 פניות</td><td>5-6</td><td>1,200-1,500 ₪</td></tr>
+<tr><td>קבוצות, תוכן, מכרים, שותפים, המלצות</td><td>16 פוסטים, 12 סרטונים, 12 שותפים</td><td>4-5</td><td>0 ₪</td></tr>
+<tr><td><b>ביחד</b></td><td></td><td><b>22-27</b></td><td><b>~1,500 ₪</b></td></tr></tbody></table></div>
+<p>מכל 5 הדגמות בערך לקוח אחד סוגר, כלומר 4-5 לקוחות בחודש. צריך רק 1-2. הפער הזה הוא הביטחון שלנו. אחרי חודש יהיו לנו המספרים האמיתיים, ו-Claude יעדכן.</p>
+<h3>כמה אפשר לקלוט</h3>
+<p>הקמה לוקחת שבוע עד שבועיים ללקוח. <b>עד 3 לקוחות חדשים בחודש.</b> אם יש יותר, רשימת המתנה (זה גם מוכר) או העלאת מחיר.</p>
+<h3>כסף ומיסים</h3>
+<p>ב-12,810 ₪ בחודש עוברים בוודאות את תקרת עוסק פטור (כ-120 אלף ₪ בשנה), כנראה כבר באביב 2027. <b>עד סוף ינואר: פגישה עם רואה חשבון</b> על מעבר לעוסק מורשה, ומה זה עושה למחירים (מע"מ).</p>
+</div></section>
+
+<section id="v-channels" hidden><div class="card doc"><h2>10 ערוצים זולים להביא לקוחות</h2><p>מסודרים לפי מה שמביא תוצאה הכי מהר ובכי מעט כסף.</p><div class="chs" id="chs"></div></div></section>
+<section id="v-scripts" hidden><div class="card doc"><h2>מה אומרים, מילה במילה</h2><div id="scripts"></div></div></section>
+<section id="v-rules" hidden><div class="card doc"><h2>מה הופך תוכנית לטובה, ואיך אנחנו עובדים</h2><ol id="rules"></ol></div></section>
+</main>
+
+<script>
+{
+const MONTHS=[['12','דצמ׳',1090,'מזכירה'],['01','ינו׳',3080,'צמיחה'],['02','פבר׳',5660,'צמיחה + מזכירה'],['03','מרץ',7650,'צמיחה'],['04','אפר׳',8240,'מזכירה'],['05','מאי',10230,'צמיחה'],['06','יוני',10820,'מזכירה'],['07','יולי',12810,'צמיחה (+ רזרבה ל-13,400)']];
+const FOCUS=['רשימות, מכרים, שיחות, מודעות','מדידה, 2 נישות','בחירת ערוץ מנצח','הגדלה + שותפים','לקוח מביא לקוח','הגדלה','סרטוני המלצה','רשימת המתנה'];
+const DEMOS=[10,20,22,22,22,22,22,22];
+const DEF={level:'full',note:'',tasks:[
+{id:'leads',who:'ariel',days:[0,1,2,3,4],core:true,when:'כל היום',title:'לענות לכל פנייה תוך 5 דקות',how:'פניות מהמודעות, מהקבוצות ומהשיחות. עונים מהר, שואלים 2 שאלות, ומציעים הדגמה של 10 דקות.\nכל פנייה נכנסת לגיליון "לידים" עם צעד הבא ותאריך.'},
+{id:'calls',who:'ariel',days:[0,1,2,3,4],core:true,when:'10:00-11:30',title:'שיחות קרות: 20',how:'מהרשימה (גוגל מפות). המטרה של כל שיחה: לקבוע הדגמה, לא למכור.\nלא ענו? הודעת וואטסאפ אחת אחרי השיחה (בלשונית "מה אומרים").\nשעות טובות: 10:00-11:30, 16:00-17:30.'},
+{id:'demos',who:'ariel',days:[0,1,2,3,4],when:'לפי היומן',title:'הדגמות שנקבעו',how:'10 דקות: בעל העסק כותב לבוט כאילו הוא לקוח, ורואה אותו עונה. בסוף: "רוצה שנתחיל? המקדמה 500 ₪."'},
+{id:'follow',who:'ariel',days:[0,1,2,3,4],when:'17:30',title:'מעקבים: 5',how:'לכל מי שאמר "אחשוב" או לא ענה: לפי סדר המעקב בלשונית "מה אומרים" (יום 2, 5, 10).'},
+{id:'shop',who:'partner',days:[0,1,2,3,4],core:true,when:'20:00-21:30',title:'בדיקות "לקוח סמוי": 10',how:'שולחים לעסק הודעה קצרה כמו לקוח, בערב. רושמים בגיליון: עסק, שעה, כמה זמן לקח לענות (או שלא ענו).'},
+{id:'owners',who:'partner',days:[0,1,2,3,4],core:true,when:'10:00',title:'פניות לבעלים מהבדיקות של אתמול: 10',how:'פנייה אחת בלבד לכל עסק, ובה בקשת רשות: "אפשר לשלוח לך את התוצאה ודוגמה של 15 שניות?" (בגלל חוק הספאם).\nמי שאומר כן: מעבירים לאריאל להדגמה.'},
+{id:'list',who:'partner',days:[0,1,2,3],when:'30 דק׳',title:'עסקים חדשים לרשימה: 30',how:'גוגל מפות: "קליניקת לייזר נתניה", "אינסטלטור השרון" וכו׳. שם, טלפון, עיר, כמה ביקורות. עדיפות: 20-150 ביקורות (עסק פעיל שעוד לא ענק).'},
+{id:'groups',who:'partner',days:[0,2,4],when:'20 דק׳',title:'פוסט או 5 תגובות בקבוצות',how:'קבוצות של בעלי עסקים ושל המקצועות (הובלות, קוסמטיקאיות, בעלי מקצוע). פוסט שנותן ערך, לא פרסומת. נוסחים בלשונית "מה אומרים".'},
+{id:'ads',who:'partner',days:[1,3],when:'15 דק׳',title:'בדיקת המודעות',how:'מעדכנים בגיליון "מודעות": הוצאה ופניות לכל מודעה. הגיליון אומר מה לכבות ומה להגדיל.'},
+{id:'video',who:'partner',days:[1,3],when:'30 דק׳',title:'סרטון קצר לרילס/טיקטוק/סטטוס',how:'הקלטת מסך של הבוט עונה (דמו), או 15 שניות של "מה קורה כשלקוח כותב ב-23:00". אותו סרטון לכל הרשתות.'},
+{id:'partners',who:'ariel',days:[2],when:'30 דק׳',title:'שותפים חדשים: 3',how:'רואי חשבון, בוני אתרים, ספקי ציוד לקליניקות, משווקים. מציעים 500 ₪ על כל לקוח שמגיע מהם.'},
+{id:'warm',who:'both',days:[0,1,2],until:'2026-12-31',when:'דצמבר',title:'מכרים: 10 הודעות "מכיר בעל עסק?"',how:'לכל אחד מ-30 המכרים הכי קרובים: הודעה אישית (בלשונית "מה אומרים"). לא רשימת תפוצה.'},
+{id:'review',who:'both',days:[0],core:true,when:'ראשון 09:00',title:'ישיבת שבוע: 30 דקות',how:'1. מסתכלים על לשונית "השבוע". 2. מה עבד, מה לא. 3. מעדכנים את Claude: "תקרא את הלוח ותעדכן את התוכנית".'},
+{id:'friday',who:'both',days:[5],when:'שישי, שעה',title:'הכנה לשבוע הבא',how:'רשימת חיוג ל-5 ימים מוכנה, הדגמות ביומן, פוסט אחד בקבוצה.'}
+]};
+const NUMS=[['calls','שיחות קרות',20,'ariel'],['talks','שיחות שענו',7,'ariel'],['demos','הדגמות שנקבעו',1,'ariel'],['closes','סגירות',0,'ariel'],['shop','בדיקות לקוח סמוי',10,'partner'],['owners','פניות לבעלים',10,'partner'],['leads','פניות מהמודעות',2,'both'],['posts','פוסטים/סרטונים',1,'partner']];
+const WEEK_T={calls:100,talks:35,demos:6,closes:1,shop:50,owners:50,leads:10,posts:4};
+const HEB=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+let plan=DEF,days={},mrr=500,ready=false,who='ariel',cur=new Date(),db=null,view='today';
+try{who=localStorage.getItem('who')||'ariel'}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
+function ladder(){const max=13400;$('#ladder').innerHTML=MONTHS.map(([m,l,v])=>{const h=Math.round(v/max*100),f=Math.min(100,mrr/v*100);return `<div class="step${mrr>=v?' done':''}" style="height:${h}%"><i style="height:${f}%"></i><em>${(v/1000).toFixed(1)}K</em></div>`}).join('');$('#mon').innerHTML=MONTHS.map(m=>`<div>${m[1]}</div>`).join('');$('#mrr').textContent=fmt(mrr)}
+function tasksFor(d,w){const dow=d.getDay(),s=ds(d);return (plan.tasks||[]).filter(t=>(t.who===w||t.who==='both')&&(t.days||[]).includes(dow)&&(!t.until||s<=t.until)&&(!t.from||s>=t.from)&&(plan.level!=='core'||t.core))}
+const key=()=>ds(cur)+'_'+who;
+const rec=()=>days[key()]||{};
+function renderToday(){
+ document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
+ const t=ds(new Date()),s=ds(cur);$('#dlabel').textContent=(s===t?'היום, ':'')+'יום '+HEB[cur.getDay()]+' '+cur.getDate()+'/'+(cur.getMonth()+1);
+ const r=rec(),done=new Set(r.done||[]),list=tasksFor(cur,who);
+ $('#ttl').textContent=list.length?(plan.level==='core'?'יום מינימום: רק החשוב':'המשימות של היום'):'יום חופש. שבת שלום.';
+ $('#tasks').innerHTML=list.map(k=>`<div class="task${done.has(k.id)?' ok':''}"><input type="checkbox" id="t-${esc(k.id)}" data-id="${esc(k.id)}" ${done.has(k.id)?'checked':''} ${ready?'':'disabled'}><div><label class="t" for="t-${esc(k.id)}">${esc(k.title)}${k.core?'<small class="core">חובה</small>':''}${k.when?`<small class="when">${esc(k.when)}</small>`:''}</label><details><summary>איך</summary><p>${esc(k.how)}</p></details></div></div>`).join('');
+ const n=list.filter(k=>done.has(k.id)).length;$('#pbar').style.width=(list.length?n/list.length*100:0)+'%';$('#pcount').textContent=list.length?`בוצעו ${n} מתוך ${list.length} משימות`:'';
+ const nums=r.nums||{};$('#nums').innerHTML=NUMS.filter(x=>x[3]===who||x[3]==='both').map(([k,l,tg])=>`<label for="n-${k}">${l}<input type="number" inputmode="numeric" min="0" id="n-${k}" data-k="${k}" value="${nums[k]??''}" ${ready?'':'disabled'}><span class="tg">יעד ביום: ${tg}</span></label>`).join('');
+ const bl=$('#blocker'),tm=$('#tomorrow');if(document.activeElement!==bl)bl.value=r.blocker||'';if(document.activeElement!==tm)tm.value=r.tomorrow||'';bl.disabled=tm.disabled=!ready;
+ $('#close').hidden=!!r.closed;$('#closedMsg').hidden=!r.closed;$('#close').disabled=!ready;
+}
+function weekStart(d){return addD(d,-d.getDay())}
+function renderWeek(){
+ const ws=weekStart(new Date()),rows=[];let tot={};NUMS.forEach(x=>tot[x[0]]=0);let tdone=0,tall=0,cdone=0,call=0;
+ for(let i=0;i<6;i++){const d=addD(ws,i);for(const w of ['ariel','partner']){const r=days[ds(d)+'_'+w]||{},L=tasksFor(d,w),dn=new Set(r.done||[]);tall+=L.length;tdone+=L.filter(k=>dn.has(k.id)).length;call+=L.filter(k=>k.core).length;cdone+=L.filter(k=>k.core&&dn.has(k.id)).length;NUMS.forEach(([k])=>tot[k]+=+((r.nums||{})[k]||0))}
+  const per=w=>{const r=days[ds(d)+'_'+w]||{},L=tasksFor(d,w),dn=new Set(r.done||[]);return L.length?Math.round(L.filter(k=>dn.has(k.id)).length/L.length*100)+'%'+(r.closed?' ✓':''):'—'};
+  rows.push(`<tr><td>${HEB[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</td><td>${per('ariel')}</td><td>${per('partner')}</td></tr>`)}
+ const head=`<table><thead><tr><th>יום</th><th>אריאל</th><th>השותף</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+ const nt=`<table style="margin-top:14px"><thead><tr><th>מדד</th><th>השבוע</th><th>יעד שבועי</th></tr></thead><tbody>${NUMS.map(([k,l])=>`<tr><td>${l}</td><td class="${tot[k]>=WEEK_T[k]?'hit':'miss'}">${tot[k]}</td><td>${WEEK_T[k]}</td></tr>`).join('')}</tbody></table>`;
+ $('#week').innerHTML=head+nt;
+ const p=tall?Math.round(tdone/tall*100):0,c=call?Math.round(cdone/call*100):0;
+ let msg=p>=70?'קצב טוב. אם זה ממשיך, מוסיפים ערוץ.':c>=80?'משימות החובה נעשות, השאר פחות. זה בסדר: Claude יכול להוריד משימות פחות חשובות.':'פחות מחצי מהחובה נעשה. כותבים ל-Claude "תקרא את הלוח" והוא יקטין את התוכנית ל"יום מינימום" עד שזה מסתדר.';
+ $('#signal').innerHTML=`<h3>מצב: ${p}% מהמשימות, ${c}% מהחובה</h3><p>${msg}</p>`;
+}
+function renderStatic(){
+ $('#ptab').innerHTML=MONTHS.map(([m,l,v,pk],i)=>`<tr><td>${l}</td><td>${pk}</td><td>${fmt(v)}</td><td>${DEMOS[i]}+</td><td>${FOCUS[i]}</td></tr>`).join('');
+ const CH=[['שיחות קרות','0 ₪','הכי מהיר. 20 ביום מספיק. המטרה של השיחה: הדגמה של 10 דקות, לא מכירה.'],['לקוח סמוי','0 ₪','בודקים בערב כמה זמן עסק עונה, ופונים לבעלים עם התוצאה. ההוכחה מגיעה מהטלפון שלו, לא מאיתנו.'],['מכרים (30 הכי קרובים)','0 ₪','בדצמבר בלבד. כל אחד מכיר 2-3 בעלי עסקים. ההמלצה שלהם פותחת דלת חמה.'],['מודעות במטא','40-50 ₪ ליום','20 המודעות והסרטונים מוכנים. מודדים כל 3 ימים ומכבים מה שלא עובד.'],['קבוצות פייסבוק ווואטסאפ','0 ₪','לתת ערך: טיפ, צילום מסך של שיחה, "כמה הודעות לא עניתם השבוע?". עונים לכל מי שמגיב.'],['סרטונים קצרים','0 ₪','הקלטת מסך של הבוט עונה. אותו סרטון לרילס, טיקטוק וסטטוס.'],['שותפים','500 ₪ רק על הצלחה','רואי חשבון, בוני אתרים, ספקי ציוד, משווקים. הם כבר מדברים עם בעלי העסקים שלנו.'],['לקוח מביא לקוח','300 ₪ או חודש חינם, רק על הצלחה','מאפריל, כשיש 5+ לקוחות מרוצים. מבקשים מיד אחרי רגע טוב ("הבוט סגר לך עבודה").'],['ביקור בעסקים','דלק','קליניקות באזור: נכנסים עם הטלפון, מראים דמו של 2 דקות. עובד במיוחד בקליניקות.'],['פרופיל גוגל לעונה ראשון','0 ₪','מי שמחפש "בוט וואטסאפ לעסק" מוצא אותנו. ביקורת מכל לקוח.']];
+ $('#chs').innerHTML=CH.map(([a,c,p],i)=>`<div class="ch"><span class="c">${c}</span><b>${i+1}. ${a}</b><p>${p}</p></div>`).join('');
+ const S=[['שיחה קרה (אריאל)','"היי [שם]? אריאל מעונה ראשון. תפסתי אותך באמצע עבודה?"\n(אם כן: "מתי נוח שאחזור, היום אחרי 16:00?")\n"שאלה קצרה: כשלקוח כותב לך בוואטסאפ ואתה באמצע עבודה, מי עונה לו?"\n(מקשיבים. חוזרים על המילים שלו.)\n"בדיוק בשביל זה בנינו מזכירה בוואטסאפ. היא עונה בשמך תוך דקה, אוספת את הפרטים ושולחת לך סיכום אחד."\n"הכי פשוט שתראה בעצמך. 10 דקות מחר, 10:00 או 16:00?"'],['לא ענה לשיחה (וואטסאפ, פעם אחת)','"היי [שם], אריאל מעונה ראשון. ניסיתי להשיג אותך. אנחנו בונים לבעלי [מקצוע] מזכירה בוואטסאפ שעונה ללקוחות כשאתם באמצע עבודה. אפשר לשלוח לך סרטון של 15 שניות?"\n(אם כתב כן: שולחים את V1.)'],['לקוח סמוי (השותף, בערב)','"היי, אפשר פרטים על [השירות]? תודה"\nרושמים: שעה, ומתי ענו.\nאם זה לא נוח לכם, מוותרים על הבדיקה ושולחים ישר את ההודעה לבעלים.'],['פנייה לבעלים, יום אחרי (פנייה אחת בלבד)','"היי [שם], אריאל מעונה ראשון. אתמול ב-[שעה] שלחנו לעסק הודעה כמו לקוח, כדי לבדוק כמה זמן לוקח לקבל תשובה. רוצה שאשלח לך את התוצאה, ודוגמה של 15 שניות איך זה נראה כשעונים תוך דקה?"\n(רק מי שעונה כן מקבל עוד הודעות.)'],['מעקב (למי שאמר "אחשוב")','יום 2: "היי [שם], רציתי לשמוע מה חשבת. יש משהו שלא היה ברור?"\nיום 5: שולחים צילום מסך של שיחה אמיתית מהדמו + "ככה זה היה נראה אצלך."\nיום 10: "סוגר את התיק שלך אצלי. אם תרצה בעתיד, אני פה 🙂" (ההודעה הזו מחזירה הרבה אנשים.)'],['מכרים','"היי [שם]! שאלה: אתה מכיר מישהו עם עסק קטן שמקבל הרבה הודעות בוואטסאפ? (קליניקה, בעל מקצוע, הובלות). אנחנו בונים לו מזכירה שעונה במקומו. אם אתה מכיר, אשמח שתחבר אותנו 🙏"'],['פוסט בקבוצה','"שאלה לבעלי העסקים פה: כמה הודעות בוואטסאפ נשארו השבוע בלי תשובה יותר משעה, כי הייתם באמצע עבודה?\nאצלי ראיתי שלקוח שלא מקבל תשובה תוך שעה כבר כותב לעסק הבא. מה אתם עושים עם זה?"\n(בתגובות: עוזרים. מי ששואל: "אפשר לשלוח לך בפרטי?")'],['שותף (רו"ח, בונה אתרים)','"היי [שם], אריאל מעונה ראשון. אנחנו בונים לעסקים קטנים מזכירה בוואטסאפ. הלקוחות שלך הם בדיוק הקהל שלנו. על כל לקוח שמגיע ממך, 500 ₪ אליך. בא לך שאשלח סרטון של 15 שניות?"'],['התנגדויות נפוצות','"יקר" ← "כמה שווה לך עבודה אחת? אם היא מביאה עבודה אחת בחודש, היא החזירה את עצמה."\n"אני עונה לבד" ← "וכשאתה באמצע עבודה, או בשבת בלילה?"\n"לקוחות לא אוהבים בוטים" ← "הם לא אוהבים לחכות. תכתוב לה עכשיו כאילו אתה לקוח, ותגיד לי אם זה מרגיש כמו בוט."\n"אחשוב על זה" ← "בטח. מה הדבר שהכי מעכב אותך?"']];
+ $('#scripts').innerHTML=S.map(([a,b])=>`<h3>${a}</h3><div class="script">${esc(b)}</div>`).join('');
+ const R=['<b>מתחילים מהיעד וחוזרים אחורה.</b> 13,000 ₪ = 9 לקוחות = 45 הדגמות = 1,000 שיחות ובדיקות. ככה כל יום יודעים כמה צריך.','<b>מודדים פעולות, לא רק תוצאות.</b> סגירה לא בשליטה שלנו. 20 שיחות כן. מי שעושה את הפעולות, מגיע לתוצאות.','<b>יום מינימום.</b> כל אחד יש לו 2 משימות "חובה". גם ביום גרוע עושים רק אותן, וזה נחשב יום טוב.','<b>שעות קבועות ביומן.</b> שיחות ב-10:00, בדיקות ב-20:00. לא "כשיהיה זמן".','<b>לכל משימה בעלים אחד.</b> "שנינו" זה אף אחד.','<b>אין "אחשוב" בלי תאריך.</b> כל ליד בגיליון עם צעד הבא ותאריך. רוב העסקאות נסגרות אחרי כמה פניות, לא בראשונה.','<b>סוגרים כל יום.</b> 10 דקות: מספרים, מה עצר, 3 משימות למחר. מי שסוגר את היום, מתחיל את המחר בלי לחשוב.','<b>ישיבת שבוע ביום ראשון.</b> מה עבד, מה לא, ו-Claude מעדכן את התוכנית. התוכנית חיה.','<b>אם עושים רק 2 דברים ביום,</b> כותבים ל-Claude "תקרא את הלוח". הוא מוריד משימות פחות חשובות, מעדכן יעדים, או מחלק אחרת בינינו. לא מתביישים, מתאימים.','<b>נישה אחת או שתיים.</b> קליניקות ובעלי מקצוע. לא כל עסק שזז.','<b>חוק הספאם.</b> אסור לשלוח הודעות פרסום (וואטסאפ, SMS, מייל) בלי הסכמה. מותר: שיחת טלפון, ופנייה אחת לעסק שמבקשת רשות. לכן כל הודעה ראשונה שלנו שואלת "אפשר לשלוח?". וגם: לא יותר מ-20 שיחות וואטסאפ חדשות ביום, שהמספר לא ייחסם.','<b>לא קונים כלים או קורסים</b> לפני שעושים את הפעולות הפשוטות כל יום.','<b>מה שאנחנו מוכרים, אנחנו עושים.</b> עונים לכל פנייה תוך 5 דקות.'];
+ $('#rules').innerHTML=R.map(r=>`<li>${r}</li>`).join('');
+}
+function show(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));['today','week','plan','channels','scripts','rules'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='week')renderWeek()}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;try{localStorage.setItem('who',who)}catch(_){}renderToday()});
+$('#prev').onclick=()=>{cur=addD(cur,-1);renderToday()};$('#next').onclick=()=>{cur=addD(cur,1);renderToday()};
+const q={};
+async function save(k,patch){if(!db||!ready)return;const base=days[k]||{date:k.slice(0,10),who:k.slice(11)};const next=Object.assign({},base,patch,{updatedAt:new Date().toISOString()});days[k]=next;renderToday();if(view==='week')renderWeek();
+ q[k]=next;if(q[k+'!'])return;q[k+'!']=1;try{while(q[k]){const body=q[k];q[k]=null;await db.doc('days/'+k).set(body)}$('#dbs').textContent='נשמר ✓'}catch(e){$('#dbs').textContent='לא נשמר: '+(e&&e.code||'שגיאה')+'. אולי חסרה הרשאת עריכה.'}finally{q[k+'!']=0}}
+$('#tasks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const k=key(),s=new Set(rec().done||[]);e.target.checked?s.add(id):s.delete(id);save(k,{done:[...s]})});
+$('#nums').addEventListener('change',e=>{const kk=e.target.dataset.k;if(!kk)return;const k=key(),n=Object.assign({},rec().nums||{});const v=e.target.value===''?null:Math.max(0,parseInt(e.target.value,10)||0);if(v===null)delete n[kk];else n[kk]=v;save(k,{nums:n})});
+$('#blocker').addEventListener('change',e=>save(key(),{blocker:e.target.value.slice(0,1000)}));
+$('#tomorrow').addEventListener('change',e=>save(key(),{tomorrow:e.target.value.slice(0,1000)}));
+$('#close').onclick=()=>save(key(),{closed:true,closedAt:new Date().toISOString()});
+$('#mrrEdit').onclick=async()=>{const box=document.createElement('input');box.type='number';box.value=mrr;box.style.cssText='width:110px;font:inherit;font-size:16px;border-radius:8px;border:0;padding:4px 8px';box.setAttribute('aria-label','הכנסה חודשית');const b=$('#mrrEdit');b.replaceWith(box);box.focus();box.onchange=async()=>{const v=Math.max(0,parseInt(box.value,10)||0);mrr=v;ladder();box.replaceWith(b);if(db&&ready){try{await db.doc('config/progress').set({mrr:v,updatedAt:new Date().toISOString()})}catch(e){$('#dbs').textContent='ההכנסה לא נשמרה'}}}};
+ladder();renderStatic();renderToday();
+(async()=>{const c=window.claude;db=c?await c.use('db'):null;if(!db){$('#dbs').textContent='הנתונים לא זמינים כאן. פתחו את הלוח ב-claude.ai כדי לשמור.';return}
+ const tmr=setTimeout(()=>{$('#dbs').textContent='לא מצליח להגיע לנתונים כרגע. מה שמוצג אולי לא מעודכן.'},10000);
+ const since=ds(addD(new Date(),-70));
+ db.collection('days').where('date','>=',since).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});Object.keys(q).forEach(k=>{if(!k.endsWith('!')&&q[k])o[k]=q[k]});days=o;if(!s.metadata.fromCache){clearTimeout(tmr);ready=true;$('#dbs').textContent='מחובר · נשמר אוטומטית'}renderToday();if(view==='week')renderWeek()},e=>{clearTimeout(tmr);$('#dbs').textContent='בעיה בנתונים: '+(e&&e.code||'')});
+ db.doc('config/plan').onSnapshot(s=>{if(s.exists){const d=s.data();plan={level:d.level||'full',note:d.note||'',tasks:Array.isArray(d.tasks)&&d.tasks.length?d.tasks:DEF.tasks}}else plan=DEF;const n=$('#note');n.hidden=!plan.note;n.textContent=plan.note?'מ-Claude: '+plan.note:'';renderToday();if(view==='week')renderWeek()},()=>{});
+ db.doc('config/progress').onSnapshot(s=>{if(s.exists&&typeof s.data().mrr==='number'){mrr=s.data().mrr;ladder()}},()=>{});
+})();
+}
+</script>
