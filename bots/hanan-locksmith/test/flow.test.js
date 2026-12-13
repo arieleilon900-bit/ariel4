@@ -857,7 +857,7 @@ test('/admin/setup: wires the webhook, creates missing templates, checks keys; n
     assert.equal(params.get('access_token'), 'APP1|appsec');
     assert.ok(params.get('fields').includes('smb_message_echoes'));
     const created = reqs.filter((r) => r.url.endsWith('/WABA1/message_templates') && r.method === 'POST').map((r) => JSON.parse(r.body));
-    assert.equal(created.length, 9, 'all but the existing one');
+    assert.equal(created.length, 10, 'all but the existing one');
     assert.equal(created.find((t) => t.name === 'quote_v1').components[0].format, 'DOCUMENT');
     assert.ok(!created.some((t) => t.name === 'followup_v1'));
     const inv = created.find((t) => t.name === 'invoice_v1');
@@ -1820,4 +1820,32 @@ test('daily report: says why a WhatsApp message was not delivered, in plain Hebr
   const r = await dailyReport(env, now);
   assert.match(r, /הודעות וואטסאפ שלא נמסרו: 1/);
   assert.match(r, /\.\.\.4567: הלקוח לא כתב לעסק ב-24 השעות האחרונות/);
+});
+
+test('Yesh Invoice: a credit invoice (חשבונית זיכוי) goes to the customer once, no job, no review', async () => {
+  sent.length = 0; aiRequests = []; outSeq = 0; yeshRequests = [];
+  const mails = [];
+  const env = { ...makeEnv(), YESH_USERKEY: 'uk', YESH_SECRET: 'sk', YESH_QUOTE_TYPES: '1', YESH_CREDIT_TYPES: '10', OWNER_PHONE: 'email', OWNER_EMAIL: 'h@example.com', GMAIL_USER: 'b@example.com', GMAIL_APP_PASSWORD: 'x', __mail: async (m) => { mails.push(m); } };
+  const t0 = new Date('2026-10-14T07:00:00Z');
+  aiQueue = [ai({ reply: 'מה הכתובת?' })];
+  await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'ננעלתי' } }, 'c0'), t0);
+  await runEvery15(env, t0);
+  const OTHER = '972547777777';
+  yeshQueue = [{ Success: true, totalpage: 1, ReturnValue: [
+    { DocumentType: 10, DocumentNumber: 7, CustomerName: 'דני', CustomerPhone: '0541234567', pdfUrl: 'https://yesh.example/c7.pdf' },
+    { DocumentType: 10, DocumentNumber: 8, CustomerName: 'רוני', CustomerPhone: '0547777777', pdfUrl: 'https://yesh.example/c8.pdf' },
+  ] }];
+  await runEvery15(env, new Date(t0.getTime() + 15 * 60000));
+  assert.deepEqual(yeshRequests.at(-1).body.docTypes, [6, 8, 9, 1, 10]);
+  const doc = sent.find((m) => m.to === CUSTOMER && m.type === 'document');
+  assert.equal(doc.document.link, 'https://yesh.example/c7.pdf');
+  assert.equal(doc.document.filename, 'חשבונית זיכוי.pdf');
+  assert.match(doc.document.caption, /חשבונית הזיכוי/);
+  assert.equal(sent.find((m) => m.to === OTHER && m.template).template.name, 'credit_v1');
+  assert.equal(env.DB.raw.prepare('SELECT COUNT(*) n FROM jobs').get().n, 0);
+  assert.match(mails.map((m) => m.text).join('\n'), /חשבונית הזיכוי נשלחה בהצלחה/);
+  const before = sent.length;
+  yeshQueue = [{ Success: true, totalpage: 1, ReturnValue: [{ DocumentType: 10, DocumentNumber: 7, CustomerName: 'דני', CustomerPhone: '0541234567', pdfUrl: 'https://yesh.example/c7.pdf' }] }];
+  await runEvery15(env, new Date(t0.getTime() + 30 * 60000));
+  assert.equal(sent.slice(before).filter((m) => m.to === CUSTOMER).length, 0);
 });

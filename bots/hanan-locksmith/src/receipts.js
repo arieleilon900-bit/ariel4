@@ -63,3 +63,13 @@ export async function deliverQuote(env, phone, doc, { now = new Date() } = {}) {
   await logEvent(env, 'quote', phone, now);
   return r;
 }
+
+// חשבונית זיכוי מיש חשבונית: נשלחת ללקוח כמו שהיא. לא סוגרת עבודה, לא מפעילה ביקורת ולא משנה את השיחה
+export async function deliverCredit(env, phone, doc, { now = new Date() } = {}) {
+  const c = await env.DB.prepare('SELECT last_inbound_at FROM customers WHERE phone = ?').bind(phone).first();
+  const r = inServiceWindow(c?.last_inbound_at, now)
+    ? await wa.sendDocument(env, phone, doc, 'חשבונית זיכוי.pdf', MESSAGES.credit)
+    : await wa.sendTemplate(env, phone, TEMPLATES.credit, [], doc, 'חשבונית זיכוי.pdf');
+  if (r.ok) await logEvent(env, 'credit', phone, now);
+  return r;
+}

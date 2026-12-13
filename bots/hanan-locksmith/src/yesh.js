@@ -11,6 +11,8 @@ const typeList = (v) => String(v || '').split(',').map((x) => Number(x.trim())).
 export const quoteTypes = (env) => typeList(env.YESH_QUOTE_TYPES);
 // חשבונית עסקה: כמו חשבונית (סוגרת עבודה). המספר שלה ביש חשבונית ב-YESH_DEAL_TYPES. ריק = לא נשלחת
 export const dealTypes = (env) => typeList(env.YESH_DEAL_TYPES);
+// חשבונית זיכוי (ביש חשבונית סוג 10): נשלחת ללקוח, בלי לסגור עבודה ובלי ביקורת. המספר ב-YESH_CREDIT_TYPES. ריק = לא נשלחת
+export const creditTypes = (env) => typeList(env.YESH_CREDIT_TYPES);
 
 export const yeshConfigured = (env) => !!(env.YESH_USERKEY && env.YESH_SECRET);
 
@@ -45,7 +47,8 @@ export async function fetchNewDocuments(env, now = new Date()) {
   // חפיפה של 10 דקות, למקרה שמסמך נוצר בדיוק בזמן הבדיקה (מסמך שכבר נשלח לא יישלח שוב)
   const from = new Date(new Date(last).getTime() - 10 * 60000);
   const quotes = quoteTypes(env);
-  const docTypes = [...new Set([...(env.YESH_DOC_TYPES ? String(env.YESH_DOC_TYPES).split(',').map(Number) : DEFAULT_DOC_TYPES), ...dealTypes(env), ...quotes])];
+  const credits = creditTypes(env);
+  const docTypes = [...new Set([...(env.YESH_DOC_TYPES ? String(env.YESH_DOC_TYPES).split(',').map(Number) : DEFAULT_DOC_TYPES), ...dealTypes(env), ...quotes, ...credits])];
   const docs = [];
   for (let page = 1; page <= 3; page++) {
     const data = await yeshCall(env, 'getInvoices', {
@@ -63,6 +66,7 @@ export async function fetchNewDocuments(env, now = new Date()) {
         id: `${d.DocumentType}-${d.DocumentNumber}`,
         type: Number(d.DocumentType),
         quote: quotes.includes(Number(d.DocumentType)),
+        credit: credits.includes(Number(d.DocumentType)),
         phone,
         pdfUrl,
         customerName: d.CustomerName || '',
