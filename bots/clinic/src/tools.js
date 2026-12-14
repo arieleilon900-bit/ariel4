@@ -42,7 +42,7 @@ export function toolsFor(clinic) {
     },
     {
       name: 'book_appointment',
-      description: 'קובע תור. קוראים רק אחרי שהלקוחה בחרה מועד מתוך find_slots ואמרה במפורש שהיא רוצה אותו, ויש שם מלא.',
+      description: 'קובע תור. קוראים רק אחרי שהלקוחה בחרה מועד מתוך find_slots ואמרה במפורש שהיא רוצה אותו, ויש שם מלא. בודק זמינות בעצמו ברגע הקביעה (אין צורך ב-find_slots נוסף), ואם נתפס מחזיר חלופות.',
       strict: true,
       input_schema: {
         type: 'object', additionalProperties: false,
@@ -72,7 +72,7 @@ export function toolsFor(clinic) {
     },
     {
       name: 'reschedule_appointment',
-      description: 'מעביר תור קיים למועד חדש שנבדק ב-find_slots. התור הישן מתבטל רק אם החדש נקבע.',
+      description: 'מעביר תור קיים למועד חדש שהוצע מ-find_slots. בודק זמינות בעצמו (אין צורך ב-find_slots נוסף). התור הישן מתבטל רק אם החדש נקבע.',
       strict: true,
       input_schema: {
         type: 'object', additionalProperties: false,
