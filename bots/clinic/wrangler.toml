@@ -1,6 +1,7 @@
 # Clinic bot ("מכונת היומן המלא"). One clinic per Worker: copy, set name + config.js, deploy.
 name = "clinic-bot"
 main = "src/index.js"
+workers_dev = true
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
@@ -21,7 +22,8 @@ migrations_dir = "migrations"
 binding = "AI"
 
 [vars]
-BOT_OFF = "0"
+# "1" until the first clinic's details, number and lawyer approval are in: nothing is sent.
+BOT_OFF = "1"
 CLAUDE_MODEL = "claude-sonnet-5-5"
 WA_TEMPLATE_LANG = "he"
 WA_PROVIDER = "dualhook"

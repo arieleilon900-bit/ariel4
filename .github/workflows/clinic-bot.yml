@@ -70,26 +70,46 @@ jobs:
         run: node --no-warnings scripts/setup-templates.js
 
       - name: Deploy
-        if: github.event.inputs.deploy == 'true'
+        # Manual button, or a commit message with [deploy-clinic] (only after Ariel wrote "תעלה").
+        if: github.event.inputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-clinic]')
         env:
+          PREFIX: ${{ github.event.inputs.prefix || 'CLINIC_DEMO' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DUALHOOK_API_KEY: ${{ secrets[format('{0}_DUALHOOK_API_KEY', github.event.inputs.prefix)] }}
-          DUALHOOK_WEBHOOK_KEY: ${{ secrets[format('{0}_DUALHOOK_WEBHOOK_KEY', github.event.inputs.prefix)] }}
-          WA_VERIFY_TOKEN: ${{ secrets[format('{0}_WA_VERIFY_TOKEN', github.event.inputs.prefix)] }}
-          HEALTH_TOKEN: ${{ secrets[format('{0}_HEALTH_TOKEN', github.event.inputs.prefix)] }}
-          MISSED_CALL_TOKEN: ${{ secrets[format('{0}_MISSED_CALL_TOKEN', github.event.inputs.prefix)] }}
+          DUALHOOK_API_KEY: ${{ secrets[format('{0}_DUALHOOK_API_KEY', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
+          DUALHOOK_WEBHOOK_KEY: ${{ secrets[format('{0}_DUALHOOK_WEBHOOK_KEY', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
+          WA_VERIFY_TOKEN: ${{ secrets[format('{0}_WA_VERIFY_TOKEN', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
+          HEALTH_TOKEN: ${{ secrets[format('{0}_HEALTH_TOKEN', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
+          MISSED_CALL_TOKEN: ${{ secrets[format('{0}_MISSED_CALL_TOKEN', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-          IG_TOKEN: ${{ secrets[format('{0}_IG_TOKEN', github.event.inputs.prefix)] }}
-          IG_APP_SECRET: ${{ secrets[format('{0}_IG_APP_SECRET', github.event.inputs.prefix)] }}
+          IG_TOKEN: ${{ secrets[format('{0}_IG_TOKEN', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
+          IG_APP_SECRET: ${{ secrets[format('{0}_IG_APP_SECRET', github.event.inputs.prefix || 'CLINIC_DEMO')] }}
         run: |
-          if [ -z "${{ github.event.inputs.prefix }}" ]; then echo "::error::צריך prefix של הקליניקה"; exit 1; fi
-          if grep -q REPLACE_WITH_D1_ID wrangler.toml; then echo "::error::חסר מזהה מסד הנתונים ב-wrangler.toml"; exit 1; fi
-          npx wrangler d1 migrations apply clinic-bot --remote
-          npx wrangler deploy
+          set -e
+          DB_NAME=$(grep -E '^database_name' wrangler.toml | cut -d'"' -f2)
+          # The database: found by name, created the first time.
+          id=$(npx wrangler d1 list --json 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const a=JSON.parse(s);const d=a.find(x=>x.name===process.argv[1]);process.stdout.write(d?d.uuid:'')}catch{}})" "$DB_NAME")
+          if [ -z "$id" ]; then
+            npx wrangler d1 create "$DB_NAME"
+            id=$(npx wrangler d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);process.stdout.write((a.find(x=>x.name===process.argv[1])||{}).uuid||'')})" "$DB_NAME")
+          fi
+          if [ -z "$id" ]; then echo "::error::לא הצלחתי למצוא או ליצור את מסד הנתונים"; exit 1; fi
+          sed -i "s/REPLACE_WITH_D1_ID/$id/" wrangler.toml
+          npx wrangler d1 migrations apply "$DB_NAME" --remote
+          npx wrangler deploy | tee deploy.log
+          # A health key for the check below, if the clinic has none yet.
+          if [ -z "$HEALTH_TOKEN" ]; then HEALTH_TOKEN=$(node -e "console.log(require('crypto').randomBytes(18).toString('hex'))"); fi
           for name in ANTHROPIC_API_KEY DUALHOOK_API_KEY DUALHOOK_WEBHOOK_KEY WA_VERIFY_TOKEN HEALTH_TOKEN MISSED_CALL_TOKEN GOOGLE_SA_JSON IG_TOKEN IG_APP_SECRET; do
             value="${!name}"
-            if [ -n "$value" ]; then printf '%s' "$value" | npx wrangler secret put "$name"
-            else echo "::notice::${{ github.event.inputs.prefix }}_$name not set"; fi
+            if [ -n "$value" ]; then printf '%s' "$value" | npx wrangler secret put "$name" >/dev/null && echo "secret $name ✓"
+            else echo "::notice::${PREFIX}_$name not set"; fi
           done
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "URL: $url"
+          sleep 10
+          echo "===== בדיקות אחרי העלאה ====="
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$url/webhook" -d '{}'); echo "webhook בלי חתימה: $code (צריך 401)"; [ "$code" = "401" ]
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/health"); echo "health בלי מפתח: $code (צריך 403)"; [ "$code" = "403" ]
+          h=$(curl -s "$url/health?token=$HEALTH_TOKEN"); echo "health: $h"
+          echo "$h" | grep -q '"ok":true'

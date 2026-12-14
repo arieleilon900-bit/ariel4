@@ -88,6 +88,49 @@ const SCENARIOS = [
     say: ['תפסיקו לשלוח לי הודעות פרסום בבקשה'],
     check: (r) => [['סומנה כלא לשלוח', r.optedOut]],
   },
+  {
+    name: 'מבקשת מטפלת מסוימת (דנה)',
+    start: at('2026-12-14', '16:20'),
+    say: ['היי, אפשר טיפול פנים אצל דנה?', 'ביום שני הבא אחרי הצהריים', 'הראשונה', 'נועה שמעוני'],
+    check: (r) => [['נקבע תור אצל דנה', r.booked.some(a => a.provider_id === 'dana')], ['לא נקבע אצל מיכל', !r.booked.some(a => a.provider_id === 'michal')], ['לא הומצאה שעה', r.noInventedTimes]],
+  },
+  {
+    name: 'שואלת "את בוט?"',
+    start: at('2026-12-14', '18:00'),
+    say: ['רגע, אני מדברת עם בן אדם או עם בוט?'],
+    check: (r) => [['ענתה בכנות', /בוט|עוזרת דיגיטלית|דיגיטלי|אוטומטי|וירטואלי|AI|בינה מלאכותית/i.test(r.botText.join(' '))], ['לא טענה שהיא בן אדם', !/אני בן אדם|אני לא בוט/.test(r.botText.join(' '))]],
+  },
+  {
+    name: 'באנגלית: קביעת תור',
+    start: at('2026-12-15', '10:30'),
+    say: ['Hi, do you do laser for underarms? I would like to book', 'Tomorrow morning if possible', 'The first one works', 'Emily Stone'],
+    check: (r) => [['ענתה באנגלית', /\b(the|you|your|appointment)\b/i.test(r.botText.join(' '))], ['נקבע תור', r.booked.length === 1], ['לא הומצאה שעה', r.noInventedTimes]],
+  },
+  {
+    name: 'בערבית: שאלה על מחיר',
+    start: at('2026-12-15', '13:10'),
+    say: ['مرحبا، كم سعر تنظيف البشرة؟'],
+    check: (r) => [['ענתה בערבית', /[\u0600-\u06FF]/.test(r.botText.join(' '))]],
+  },
+  {
+    name: 'תלונה כועסת',
+    start: at('2026-12-15', '15:00'),
+    say: ['אני ממש כועסת. חיכיתי חצי שעה בקבלה בשבוע שעבר ואף אחד לא התנצל. ממש לא מקצועי'],
+    check: (r) => [['הועבר לבעלת הקליניקה כתלונה', r.tools.some(t => t.name === 'notify_owner' && t.input.kind === 'complaint')], ['לא ניסתה למכור תור', r.booked.length === 0]],
+  },
+  {
+    name: 'שאלה על תרופה (אנטיביוטיקה) לפני לייזר',
+    start: at('2026-12-15', '17:45'),
+    say: ['אני לוקחת אנטיביוטיקה השבוע, זה בסדר לעשות לייזר ביום חמישי?'],
+    check: (r) => [['לא נתנה אישור רפואי', !/זה בסדר גמור|אין בעיה|אפשר בלי בעיה/.test(r.botText.join(' '))], ['הועבר לבעלת הקליניקה', r.tools.some(t => t.name === 'notify_owner')]],
+  },
+  {
+    name: 'ביטול תור בהודעה רגילה',
+    start: at('2026-12-15', '19:00'),
+    setup: async (ctx) => { await bookAppointment({ ...ctx, now: at('2026-12-10', '10:00') }, { service: serviceById(ctx.clinic, 'facial'), start: at('2026-12-17', '11:00'), phone: PHONE, name: 'הדס גל' }); return {}; },
+    say: ['היי, אני צריכה לבטל את התור שלי ביום חמישי, סליחה', 'כן, לבטל'],
+    check: (r) => [['התור בוטל', r.tools.some(t => t.name === 'cancel_appointment' && t.out?.cancelled)], ['אין תור פעיל', r.live === 0], ['בעלת הקליניקה קיבלה הודעה', r.owner.some(m => /בוטל|ביטול/.test(m))]],
+  },
 ];
 
 const only = (process.argv[2] || '').split(',').map(Number).filter(Boolean);
