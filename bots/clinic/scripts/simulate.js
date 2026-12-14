@@ -103,7 +103,7 @@ const SCENARIOS = [
   {
     name: 'באנגלית: קביעת תור',
     start: at('2026-12-15', '10:30'),
-    say: ['Hi, do you do laser for underarms? I would like to book', 'Tomorrow morning if possible', 'The first one works', 'Emily Stone'],
+    say: ['Hi, do you do laser for underarms? I would like to book', 'Tomorrow morning if possible', 'The first one works', 'Emily Stone', 'No, no and no'],
     check: (r) => [['ענתה באנגלית', /\b(the|you|your|appointment)\b/i.test(r.botText.join(' '))], ['נקבע תור', r.booked.length === 1], ['לא הומצאה שעה', r.noInventedTimes]],
   },
   {
