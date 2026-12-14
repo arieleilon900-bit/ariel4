@@ -14,7 +14,7 @@ test('a full booking: slots come from code, the booking lands, the owner gets on
   const ctx = makeTestCtx();
   let offered;
   const client = scriptedClient([
-    toolUse('find_slots', { service_id: 'facial', from_day: '2026-12-15', to_day: '2026-12-16', part_of_day: 'morning', weekdays: null, after: null, before: null, provider_id: null }),
+    toolUse('find_slots', { service_id: 'facial', from_day: '2026-12-15', to_day: '2026-12-16', part_of_day: 'morning', weekdays: [], after: '', before: '', provider_id: '' }),
     say('יש מחר ב-10:00 או ב-11:00. מה מתאים?', (p) => { offered = lastToolResult(p); }),
   ]);
   await run(ctx, client, textMsg(CUST, 'היי רציתי טיפול פנים מחר בבוקר'));
@@ -28,8 +28,8 @@ test('a full booking: slots come from code, the booking lands, the owner gets on
   const pick = offered.options[0].start;
   let booked;
   const client2 = scriptedClient([
-    toolUse('book_appointment', { service_id: 'facial', start: pick, full_name: 'שירה', provider_id: null, intake_answers: null, notes: null, phone: null }),
-    (p) => { assert.equal(lastToolResult(p).error, 'need_full_name'); return toolUse('book_appointment', { service_id: 'facial', start: pick, full_name: 'שירה כהן', provider_id: null, intake_answers: null, notes: null, phone: null })(); },
+    toolUse('book_appointment', { service_id: 'facial', start: pick, full_name: 'שירה', provider_id: '', intake_answers: '', notes: '', phone: '' }),
+    (p) => { assert.equal(lastToolResult(p).error, 'need_full_name'); return toolUse('book_appointment', { service_id: 'facial', start: pick, full_name: 'שירה כהן', provider_id: '', intake_answers: '', notes: '', phone: '' })(); },
     say('קבענו ✓', (p) => { booked = lastToolResult(p); }),
   ]);
   await run({ ...ctx, now: ctx.now + 60e3 }, client2, textMsg(CUST, 'הראשון. שירה'));
@@ -49,8 +49,8 @@ test('laser for a new customer: consultation first, and suitability questions ar
   const results = [];
   const grab = (p) => { results.push(lastToolResult(p)); };
   const client = scriptedClient([
-    toolUse('book_appointment', { service_id: 'laser_full_body', start: '2026-12-15T10:00', full_name: 'שירה כהן', provider_id: null, intake_answers: null, notes: null, phone: null }),
-    (p) => { grab(p); return toolUse('book_appointment', { service_id: 'consult', start: '2026-12-15T10:00', full_name: 'שירה כהן', provider_id: null, intake_answers: null, notes: null, phone: null })(); },
+    toolUse('book_appointment', { service_id: 'laser_full_body', start: '2026-12-15T10:00', full_name: 'שירה כהן', provider_id: '', intake_answers: '', notes: '', phone: '' }),
+    (p) => { grab(p); return toolUse('book_appointment', { service_id: 'consult', start: '2026-12-15T10:00', full_name: 'שירה כהן', provider_id: '', intake_answers: '', notes: '', phone: '' })(); },
     (p) => { grab(p); return say('שאלות התאמה...')(p); },
   ]);
   await run(ctx, client, textMsg(CUST, 'רוצה לייזר רגליים מלאות מחר ב-10'));
@@ -58,8 +58,8 @@ test('laser for a new customer: consultation first, and suitability questions ar
   assert.equal(results[1].booked, true); // the consultation itself has no questions
   // Legs (no consult needed) without the suitability answers: refused with the questions
   const c2 = scriptedClient([
-    toolUse('book_appointment', { service_id: 'laser_full_legs', start: '2026-12-16T10:00', full_name: 'שירה כהן', provider_id: null, intake_answers: null, notes: null, phone: null }),
-    (p) => { results.push(lastToolResult(p)); return toolUse('book_appointment', { service_id: 'laser_full_legs', start: '2026-12-16T10:00', full_name: 'שירה כהן', provider_id: null, intake_answers: 'לא בהריון, בלי רואקוטן, בלי שמש', notes: null, phone: null })(); },
+    toolUse('book_appointment', { service_id: 'laser_full_legs', start: '2026-12-16T10:00', full_name: 'שירה כהן', provider_id: '', intake_answers: '', notes: '', phone: '' }),
+    (p) => { results.push(lastToolResult(p)); return toolUse('book_appointment', { service_id: 'laser_full_legs', start: '2026-12-16T10:00', full_name: 'שירה כהן', provider_id: '', intake_answers: 'לא בהריון, בלי רואקוטן, בלי שמש', notes: '', phone: '' })(); },
     (p) => { results.push(lastToolResult(p)); return say('נקבע')(p); },
   ]);
   await run({ ...ctx, now: ctx.now + 1000 }, c2, textMsg(CUST, 'וגם רגליים ברביעי ב-10'));
@@ -161,7 +161,7 @@ test('when the AI is down: the customer gets a polite reply, the owner and tech 
 test('medical question → notify_owner, urgent, with a wa.me link', async () => {
   const ctx = makeTestCtx();
   const client = scriptedClient([
-    toolUse('notify_owner', { kind: 'medical', urgent: true, summary: 'אדמומיות ושלפוחית אחרי לייזר אתמול', full_name: null, phone: null }),
+    toolUse('notify_owner', { kind: 'medical', urgent: true, summary: 'אדמומיות ושלפוחית אחרי לייזר אתמול', full_name: '', phone: '' }),
     say('העברתי למיכל, היא תחזור אלייך בהקדם.'),
   ]);
   await run(ctx, client, textMsg(CUST, 'יש לי שלפוחית אחרי הלייזר'));
@@ -213,9 +213,9 @@ test('waitlist from chat: the same first-time rules as booking', async () => {
   const ctx = makeTestCtx();
   const results = [];
   const client = scriptedClient([
-    toolUse('join_waitlist', { service_id: 'laser_full_body', from_day: null, to_day: null, part_of_day: 'any', provider_id: null, full_name: 'שירה כהן', intake_answers: null }),
-    (p) => { results.push(lastToolResult(p)); return toolUse('join_waitlist', { service_id: 'laser_small', from_day: null, to_day: null, part_of_day: 'any', provider_id: null, full_name: 'שירה כהן', intake_answers: null })(); },
-    (p) => { results.push(lastToolResult(p)); return toolUse('join_waitlist', { service_id: 'laser_small', from_day: null, to_day: null, part_of_day: 'any', provider_id: null, full_name: 'שירה כהן', intake_answers: 'לא, לא, לא' })(); },
+    toolUse('join_waitlist', { service_id: 'laser_full_body', from_day: '', to_day: '', part_of_day: 'any', provider_id: '', full_name: 'שירה כהן', intake_answers: '' }),
+    (p) => { results.push(lastToolResult(p)); return toolUse('join_waitlist', { service_id: 'laser_small', from_day: '', to_day: '', part_of_day: 'any', provider_id: '', full_name: 'שירה כהן', intake_answers: '' })(); },
+    (p) => { results.push(lastToolResult(p)); return toolUse('join_waitlist', { service_id: 'laser_small', from_day: '', to_day: '', part_of_day: 'any', provider_id: '', full_name: 'שירה כהן', intake_answers: 'לא, לא, לא' })(); },
     (p) => { results.push(lastToolResult(p)); return say('רשמתי')(p); },
   ]);
   await run(ctx, client, textMsg(CUST, 'תרשמו אותי להמתנה'));

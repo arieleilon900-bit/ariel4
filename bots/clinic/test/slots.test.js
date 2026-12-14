@@ -83,7 +83,9 @@ test('tool schemas use only shapes strict mode accepts (no type lists, enums mat
     for (const [k, v] of Object.entries(s)) if (v && typeof v === 'object') walk(v, `${path}.${k}`);
   };
   for (const c of [CLINIC, { ...CLINIC, providers: [CLINIC.providers[0]] }]) {
-    for (const t of toolsFor(c)) {
+    const all = toolsFor(c);
+    assert.ok(!/anyOf|"null"/.test(JSON.stringify(all)), 'no nullable fields: the API limits them across all strict tools');
+    for (const t of all) {
       walk(t.input_schema, t.name);
       assert.deepEqual([...t.input_schema.required].sort(), Object.keys(t.input_schema.properties).sort(), `${t.name}: all fields required`);
     }

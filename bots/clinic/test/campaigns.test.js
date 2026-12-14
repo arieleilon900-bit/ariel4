@@ -103,7 +103,7 @@ test('win-back: the right audience, lawyer gate, waves, a reply that books, attr
   // Ronit taps "yes" a day later; the AI sees the campaign note and books
   let res;
   const client = scriptedClient([
-    (p) => { assert.match(JSON.stringify(p.messages.at(-1)), /להחזרת לקוחות/); return toolUse('book_appointment', { service_id: 'facial', start: '2026-12-16T10:00', full_name: 'רונית לוי', provider_id: null, intake_answers: null, notes: null, phone: null })(); },
+    (p) => { assert.match(JSON.stringify(p.messages.at(-1)), /להחזרת לקוחות/); return toolUse('book_appointment', { service_id: 'facial', start: '2026-12-16T10:00', full_name: 'רונית לוי', provider_id: '', intake_answers: '', notes: '', phone: '' })(); },
     say('נקבע!', (p) => { res = lastToolResult(p); }),
   ]);
   await handleMessage({ ...ctx, now: ctx.now + 86400e3, client }, tap('972541234567', 'w:y', 'כן, אשמח'));

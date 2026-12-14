@@ -8,10 +8,10 @@ import { joinWaitlist } from './waitlist.js';
 import { notifyOwner } from './notify.js';
 import { logEvent, setOptOut, q } from './store.js';
 
-// "or null" is written as anyOf: strict tool schemas don't accept an enum under a type list.
-const orNull = (schema, description) => ({ anyOf: [schema, { type: 'null' }], description });
-const day = orNull({ type: 'string' }, 'YYYY-MM-DD, או null');
-const nullable = (d, t = 'string') => orNull({ type: t }, d);
+// "Nothing" is an empty value ("" or []), not null: strict tool schemas allow only a few
+// union (nullable) fields in total, and these tools need none.
+const day = { type: 'string', description: 'YYYY-MM-DD, או "" אם לא צוין' };
+const nullable = (d) => ({ type: 'string', description: d.replace(/,? ?או null$|, אחרת null$/, '') + ' ("" אם אין)' });
 
 export function toolsFor(clinic) {
   const serviceIds = (clinic.services || []).map(s => s.id);
@@ -19,8 +19,8 @@ export function toolsFor(clinic) {
   const many = providerIds.length > 1;
   const service = { type: 'string', enum: serviceIds, description: 'מזהה הטיפול מהרשימה' };
   const provider = many
-    ? orNull({ type: 'string', enum: providerIds }, 'רק אם הלקוחה ביקשה מטפלת מסוימת, אחרת null')
-    : { type: 'null', description: 'תמיד null' };
+    ? { type: 'string', enum: [...providerIds, ''], description: 'רק אם הלקוחה ביקשה מטפלת מסוימת, אחרת ""' }
+    : { type: 'string', enum: [''], description: 'תמיד ""' };
   const T = [
     {
       name: 'find_slots',
@@ -32,7 +32,7 @@ export function toolsFor(clinic) {
           service_id: service,
           from_day: day, to_day: day,
           part_of_day: { type: 'string', enum: ['morning', 'noon', 'evening', 'any'], description: 'בוקר (עד 12), צהריים (12-16), ערב (מ-16), או any' },
-          weekdays: orNull({ type: 'array', items: { type: 'integer' } }, 'ימים מבוקשים 0=ראשון..6=שבת, או null'),
+          weekdays: { type: 'array', items: { type: 'integer' }, description: 'ימים מבוקשים 0=ראשון..6=שבת, או [] אם לא צוין' },
           after: nullable('לא לפני השעה HH:MM, או null'),
           before: nullable('להסתיים עד HH:MM, או null'),
           provider_id: provider,
@@ -51,9 +51,9 @@ export function toolsFor(clinic) {
           start: { type: 'string', description: 'המועד בדיוק כפי שחזר מ-find_slots: YYYY-MM-DDTHH:MM' },
           full_name: { type: 'string' },
           provider_id: provider,
-          intake_answers: nullable('התשובות של הלקוחה לשאלות ההתאמה של הטיפול (אם יש לטיפול שאלות), במילים שלה. null אם אין שאלות'),
+          intake_answers: nullable('התשובות של הלקוחה לשאלות ההתאמה של הטיפול (אם יש לטיפול שאלות), במילים שלה'),
           notes: nullable('בקשה מיוחדת או אזור הטיפול, או null'),
-          phone: nullable('רק באינסטגרם: מספר הנייד שהלקוחה נתנה. בוואטסאפ null'),
+          phone: nullable('רק באינסטגרם: מספר הנייד שהלקוחה נתנה. בוואטסאפ ריק'),
         },
         required: ['service_id', 'start', 'full_name', 'provider_id', 'intake_answers', 'notes', 'phone'],
       },
