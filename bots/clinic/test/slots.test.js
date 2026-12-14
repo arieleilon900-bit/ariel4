@@ -72,3 +72,20 @@ test('never beyond maxDaysAhead; matching services by words; price wording', () 
   assert.equal(priceText(serviceById(clinic, 'laser_full_body')), 'המחיר נקבע בייעוץ (החל מ-690 ₪)');
   assert.equal(priceText(serviceById(clinic, 'consult')), 'ללא עלות');
 });
+
+test('tool schemas use only shapes strict mode accepts (no type lists, enums match their type)', async () => {
+  const { toolsFor } = await import('../src/tools.js');
+  const { CLINIC } = await import('../src/config.js');
+  const walk = (s, path) => {
+    if (!s || typeof s !== 'object') return;
+    assert.ok(!Array.isArray(s.type), `${path}: type list`);
+    if (s.enum) for (const v of s.enum) assert.equal(typeof v, s.type === 'integer' ? 'number' : s.type, `${path}: enum ${v}`);
+    for (const [k, v] of Object.entries(s)) if (v && typeof v === 'object') walk(v, `${path}.${k}`);
+  };
+  for (const c of [CLINIC, { ...CLINIC, providers: [CLINIC.providers[0]] }]) {
+    for (const t of toolsFor(c)) {
+      walk(t.input_schema, t.name);
+      assert.deepEqual([...t.input_schema.required].sort(), Object.keys(t.input_schema.properties).sort(), `${t.name}: all fields required`);
+    }
+  }
+});

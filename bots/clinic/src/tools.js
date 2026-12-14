@@ -8,8 +8,10 @@ import { joinWaitlist } from './waitlist.js';
 import { notifyOwner } from './notify.js';
 import { logEvent, setOptOut, q } from './store.js';
 
-const day = { type: ['string', 'null'], description: 'YYYY-MM-DD, או null' };
-const nullable = (d, t = 'string') => ({ type: [t, 'null'], description: d });
+// "or null" is written as anyOf: strict tool schemas don't accept an enum under a type list.
+const orNull = (schema, description) => ({ anyOf: [schema, { type: 'null' }], description });
+const day = orNull({ type: 'string' }, 'YYYY-MM-DD, או null');
+const nullable = (d, t = 'string') => orNull({ type: t }, d);
 
 export function toolsFor(clinic) {
   const serviceIds = (clinic.services || []).map(s => s.id);
@@ -17,8 +19,8 @@ export function toolsFor(clinic) {
   const many = providerIds.length > 1;
   const service = { type: 'string', enum: serviceIds, description: 'מזהה הטיפול מהרשימה' };
   const provider = many
-    ? { type: ['string', 'null'], enum: [...providerIds, null], description: 'רק אם הלקוחה ביקשה מטפלת מסוימת, אחרת null' }
-    : { type: ['string', 'null'], description: 'תמיד null' };
+    ? orNull({ type: 'string', enum: providerIds }, 'רק אם הלקוחה ביקשה מטפלת מסוימת, אחרת null')
+    : { type: 'null', description: 'תמיד null' };
   const T = [
     {
       name: 'find_slots',
@@ -30,7 +32,7 @@ export function toolsFor(clinic) {
           service_id: service,
           from_day: day, to_day: day,
           part_of_day: { type: 'string', enum: ['morning', 'noon', 'evening', 'any'], description: 'בוקר (עד 12), צהריים (12-16), ערב (מ-16), או any' },
-          weekdays: { type: ['array', 'null'], items: { type: 'integer' }, description: 'ימים מבוקשים 0=ראשון..6=שבת, או null' },
+          weekdays: orNull({ type: 'array', items: { type: 'integer' } }, 'ימים מבוקשים 0=ראשון..6=שבת, או null'),
           after: nullable('לא לפני השעה HH:MM, או null'),
           before: nullable('להסתיים עד HH:MM, או null'),
           provider_id: provider,
