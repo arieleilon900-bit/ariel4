@@ -1,9 +1,14 @@
 name: Clinic bot (מכונת היומן המלא)
 
-# Runs ONLY when someone presses "Run workflow" in GitHub (Actions ← Clinic bot).
-# A push never runs it, so committing changes to bots/clinic puts nothing live.
+# On a push to bots/clinic: tests + real-AI conversations only. Nothing goes live.
+# Templates and deploy run ONLY from "Run workflow" in GitHub (Actions ← Clinic bot).
 # Secrets per clinic, with a prefix (for example CLINIC_OR_): CLINIC_OR_DUALHOOK_API_KEY etc.
 on:
+  push:
+    branches: [claude/bold-knuth-scehxs]
+    paths:
+      - 'bots/clinic/**'
+      - '.github/workflows/clinic-bot.yml'
   workflow_dispatch:
     inputs:
       simulate:
@@ -51,7 +56,7 @@ jobs:
         run: npm test
 
       - name: Real-AI conversations
-        if: github.event.inputs.simulate == 'true'
+        if: github.event_name == 'push' || github.event.inputs.simulate == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node --no-warnings scripts/simulate.js "${{ github.event.inputs.scenarios }}"
