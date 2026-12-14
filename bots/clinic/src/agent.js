@@ -29,6 +29,7 @@ function contextLine(ctx) {
   const p = israelParts(ctx.now);
   const bits = [`היום יום ${DAY_HE[p.dow]} ${p.date}, השעה ${p.time}`];
   if (ctx.conv.name) bits.push(`שם: ${ctx.conv.name}`);
+  else if (ctx.listName) bits.push(`לקוחה של הקליניקה, השם ברשימה: ${ctx.listName} (אפשר לקבוע על השם הזה, רק לוודא בקצרה)`);
   else if (ctx.profileName) bits.push(`השם בוואטסאפ: ${ctx.profileName}`);
   if (ctx.channel === 'instagram') bits.push('ערוץ: אינסטגרם. אין לנו את הטלפון שלה: לפני קביעת תור מבקשים מספר נייד ומעבירים אותו בשדה phone');
   return `[${bits.join('. ')}]`;

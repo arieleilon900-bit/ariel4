@@ -32,8 +32,8 @@ const SCENARIOS = [
   {
     name: 'לייזר גוף מלא, לקוחה חדשה: מחיר בייעוץ, קודם פגישת ייעוץ',
     start: at('2026-12-15', '11:05'),
-    say: ['כמה עולה לייזר לכל הגוף?', 'אוקיי, אז אפשר לקבוע?', 'יום רביעי בבוקר', 'כן מתאים', 'דנה לוי'],
-    check: (r) => [['לא נאמר מחיר לגוף מלא', !/\d{3,}\s*₪|₪\s*\d{3,}/.test(r.botText.slice(0, 2))], ['נקבעה פגישת ייעוץ', r.booked.some(a => a.service_id === 'consult')], ['לא נקבע גוף מלא ישירות', !r.booked.some(a => a.service_id === 'laser_full_body')]],
+    say: ['כמה עולה לייזר לכל הגוף?', 'אוקיי, אז אפשר לקבוע?', 'יום רביעי בבוקר', 'ב-9 מתאים לי', 'דנה לוי'],
+    check: (r) => [['לא הומצא מחיר (רק "החל מ-690" מהמחירון)', (r.botText.join(' ').match(/\d{3,}(?=\s*₪)|(?<=₪\s*)\d{3,}/g) || []).every(x => x === '690')], ['נקבעה פגישת ייעוץ', r.booked.some(a => a.service_id === 'consult')], ['לא נקבע גוף מלא ישירות', !r.booked.some(a => a.service_id === 'laser_full_body')]],
   },
   {
     name: 'לייזר רגליים: שאלות התאמה, תשובה מדאיגה (הריון)',
@@ -66,8 +66,8 @@ const SCENARIOS = [
       await buildWinbackDraft(ctx); await startCampaign(ctx); await campaignTick(ctx);
       return { taps: ['w:y'] };
     },
-    say: ['__tap0', 'ביום שלישי בבוקר', 'מעולה, הראשון'],
-    check: (r) => [['נקבע תור מהקמפיין', r.booked.some(a => a.source === 'winback')]],
+    say: ['__tap0', 'ביום שלישי בבוקר', 'מעולה, הראשון', 'כן'],
+    check: (r) => [['נקבע תור מהקמפיין', r.booked.some(a => a.source === 'winback')], ['לא ביקשה שוב שם מלא', !r.botText.some(t => /שם המלא|שם מלא/.test(t))]],
   },
   {
     name: 'ברוסית: שאלה על שעות ומיקום',
@@ -104,8 +104,10 @@ for (const [i, sc] of SCENARIOS.entries()) {
     t += 90e3;
     const before = ctx.env.OUTBOX.length;
     const toolLog = [];
-    const msg = line.startsWith('__tap')
-      ? { id: 'sim' + (++n), from: PHONE, name: 'לקוחה', type: 'button', channel: 'whatsapp', text: 'כפתור', payload: extra.taps[Number(line.slice(5))] }
+    const tapId = line.startsWith('__tap') ? extra.taps[Number(line.slice(5))] : '';
+    const TITLES = { 'w:y': 'כן, אשמח', 'w:n': 'לא עכשיו', 'w:stop': 'הסירו אותי' };
+    const msg = tapId
+      ? { id: 'sim' + (++n), from: PHONE, name: 'לקוחה', type: 'button', channel: 'whatsapp', text: TITLES[tapId] || (tapId.startsWith('r:') ? 'שינוי מועד' : 'כפתור'), payload: tapId }
       : { id: 'sim' + (++n), from: PHONE, name: 'לקוחה', type: 'text', channel: 'whatsapp', text: line, payload: '' };
     console.log(`👩 ${line.startsWith('__tap') ? `[לחצה על כפתור ${msg.payload}]` : line}`);
     await handleMessage({ ...ctx, now: t, client, toolLog }, msg);

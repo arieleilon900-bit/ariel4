@@ -85,6 +85,13 @@ export async function handleMessage(ctx, msg) {
 
     // ---- voice notes, photos, files ----
     let text = (msg.text || '').trim();
+    // A button that falls through to the AI ("yes" on a campaign, "change time"): say what she tapped.
+    if (msg.payload) text = `[לחצה על הכפתור "${text || msg.payload}"]`;
+    // A customer from the clinic's own list: the AI knows her name (and asks only to confirm it).
+    if (!conv.name && !ctx.knownPhone?.startsWith('ig:')) {
+      const c = ctx.knownPhone ? await q.first(ctx.env, 'SELECT name FROM clients WHERE phone = ?', ctx.knownPhone) : null;
+      if (c?.name && c.name.trim().split(/\s+/).length >= 2) ctx.listName = c.name.trim();
+    }
     const images = [];
     const media = msg.mediaId || (msg.mediaUrl ? { url: msg.mediaUrl } : null);
     if (msg.type === 'audio' && media) {
