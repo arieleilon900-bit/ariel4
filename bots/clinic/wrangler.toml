@@ -1,0 +1,33 @@
+# Clinic bot ("מכונת היומן המלא"). One clinic per Worker: copy, set name + config.js, deploy.
+name = "clinic-bot"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Every 10 minutes: reminders, waves, owner lists. Each job checks Israel time itself.
+[triggers]
+crons = ["*/10 * * * *"]
+
+# npx wrangler d1 create clinic-bot  → paste the id here
+# npx wrangler d1 migrations apply clinic-bot --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "clinic-bot"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+# Workers AI: voice notes → text (Whisper)
+[ai]
+binding = "AI"
+
+[vars]
+BOT_OFF = "0"
+CLAUDE_MODEL = "claude-sonnet-5-5"
+WA_TEMPLATE_LANG = "he"
+WA_PROVIDER = "dualhook"
+WA_PHONE_NUMBER_ID = "REPLACE"
+WABA_ID = "REPLACE"
+# Secrets (GitHub Secrets with the clinic's prefix; the workflow puts them in Cloudflare):
+# ANTHROPIC_API_KEY, DUALHOOK_API_KEY, DUALHOOK_WEBHOOK_KEY, WA_VERIFY_TOKEN, HEALTH_TOKEN,
+# optional: GOOGLE_SA_JSON (calendar), MISSED_CALL_TOKEN, IG_TOKEN, IG_APP_SECRET.
+# Meta directly instead of Dualhook: WA_PROVIDER = "meta" + secrets WA_TOKEN, WA_APP_SECRET.
