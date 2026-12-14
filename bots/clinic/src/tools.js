@@ -166,7 +166,7 @@ async function findSlots(ctx, i) {
     service: service.name, duration_min: service.durationMin, price: priceText(service),
     options: options.map(s => optionOut(ctx, s)),
   };
-  if (widened) out.note = options.length ? 'אין מועד שמתאים בדיוק לבקשה. אלה הקרובים ביותר.' : 'אין מועדים פנויים בחודש וחצי הקרובים.';
+  if (widened) out.note = options.length ? `אין מועד פנוי שמתאים בדיוק לבקשה (${from}${to !== from ? ' עד ' + to : ''}${i.after ? ' אחרי ' + i.after : ''}${i.before ? ' לפני ' + i.before : ''}). אלה הקרובים ביותר. מועדים שהוצעו קודם מחיפוש אחר עדיין תקפים: אל תתנצלי עליהם.` : 'אין מועדים פנויים בחודש וחצי הקרובים.';
   if (!options.length && (ctx.clinic.waitlist?.enabled ?? true)) out.waitlist = 'אפשר להציע רשימת המתנה (join_waitlist).';
   return out;
 }
