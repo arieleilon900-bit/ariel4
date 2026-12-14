@@ -111,5 +111,10 @@ jobs:
           echo "===== בדיקות אחרי העלאה ====="
           code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$url/webhook" -d '{}'); echo "webhook בלי חתימה: $code (צריך 401)"; [ "$code" = "401" ]
           code=$(curl -s -o /dev/null -w '%{http_code}' "$url/health"); echo "health בלי מפתח: $code (צריך 403)"; [ "$code" = "403" ]
-          h=$(curl -s "$url/health?token=$HEALTH_TOKEN"); echo "health: $h"
+          # New secrets take a few seconds to reach every Cloudflare server.
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            h=$(curl -s "$url/health?token=$HEALTH_TOKEN"); echo "$h" | grep -q '"ok":true' && break; sleep 10
+          done
+          echo "health: $h"
           echo "$h" | grep -q '"ok":true'
+          echo "$h" | grep -q '"off":true' && echo "✅ הבוט באוויר במצב כבוי: לא שולח לאף אחד עד שמכניסים קליניקה אמיתית"
