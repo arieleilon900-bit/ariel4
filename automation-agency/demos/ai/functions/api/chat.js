@@ -1,7 +1,7 @@
 // /api/chat: השרת של ההדגמות. מקבל את השיחה מהדף, שואל את Claude, ומחזיר תשובה של "בעל העסק".
 // המפתח (ANTHROPIC_API_KEY) נשמר רק כאן בשרת. בלי מפתח, או בכל תקלה, הדף ממשיך עם המוח המובנה שלו.
 import Anthropic from '@anthropic-ai/sdk';
-import { BOTS, FREE_TOOL, QUOTE_TOOL, freeDates, isVacation, israelToday, promptFor, quote, schemaFor } from '../../lib/bots.js';
+import { validBot, FREE_TOOL, QUOTE_TOOL, freeDates, isVacation, israelToday, promptFor, quote, schemaFor } from '../../lib/bots.js';
 
 const MODEL = 'claude-sonnet-5-5';
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   if (origin && !/^https:\/\/([a-z0-9-]+\.)?onerishon-(david|demo)\.pages\.dev$/.test(origin)) return json({ error: 'origin' }, 403);
   if (limited(request.headers.get('cf-connecting-ip') || 'x')) return json({ error: 'rate_limited' }, 429);
   let body; try { body = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
-  const bot = BOTS.includes(body.bot) ? body.bot : null;
+  const bot = validBot(body.bot) ? body.bot : null;
   const msgs = Array.isArray(body.messages) ? body.messages : [];
   if (!bot || !msgs.length || msgs.length > 60) return json({ error: 'bad_request' }, 400);
   const messages = [];

@@ -31,4 +31,22 @@ const ql = quote('david', today, { apartment: '1', checkin: '2026-11-20', nights
 const pl = promptFor('david', today, { live: true }); t(pl.includes('אין לך גישה ליומן') && !pl.includes('free_dates ומציעים'), 'live prompt');
 t(!promptFor('david', today, {}).includes('אין לך גישה ליומן'), 'demo prompt unchanged');
 t(schemaFor('david').required.includes('buttons') && promptFor('lock', today, {}).includes('כפתורים'), 'buttons in schema and prompt');
+// מכונת הדמו: כל עסק בנוי נכון
+import { validBot } from './lib/bots.js';
+import { prospectSlugs, demoSlots } from './lib/prospect.js';
+import { PROSPECTS } from './lib/prospects.gen.js';
+import { existsSync, readFileSync } from 'node:fs';
+t(prospectSlugs().length >= 3, 'prospects exist');
+t(!validBot('p-nope') && !validBot('p-__proto__') && !validBot('x'), 'unknown prospect rejected');
+for (const s of prospectSlugs()) {
+  const b = 'p-' + s, p = promptFor(b, today, {}), P = PROSPECTS[s];
+  t(validBot(b), 'valid ' + s);
+  t(p.includes(P.business) && p.includes(P.owner) && p.includes(P.hours), 'prompt facts ' + s);
+  t(schemaFor(b).required.includes('reply') && schemaFor(b).properties.lead.required.includes('slot'), 'schema ' + s);
+  t(demoSlots(P, today).length >= 2, 'slots ' + s);
+  if (P.prices === 'none') t(p.includes('לא נותנים מחיר אף פעם'), 'no prices ' + s);
+  const page = new URL(`../public/d/${s}.html`, import.meta.url);
+  t(existsSync(page) && readFileSync(page, 'utf8').includes(`data-bot="p-${s}"`) && !readFileSync(page, 'utf8').includes('{{'), 'page ' + s);
+}
+
 console.log(`ok ${ok}, failed ${bad}`); process.exit(bad ? 1 : 0);

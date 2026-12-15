@@ -1,6 +1,7 @@
 // ההוראות ל-AI של ההדגמות. נשמרות בשרת בלבד (לא בדף), כדי שאף אחד לא ישתמש במפתח שלנו לדברים אחרים.
 // הנתונים כאן (מחירים, דירות, תאריכים תפוסים, תשובות) תואמים בדיוק את מה שיש בדפים.
 
+import { prospectId, prospectPrompt, PROSPECT_KEYS } from './prospect.js';
 import { DAVID_PRICES, FLAG_TEXT, PRICES_VALID_UNTIL, priceStay } from './pricelist.js';
 const DAY = 864e5;
 const WD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -233,7 +234,7 @@ const LEAD_KEYS = {
 };
 LEAD_KEYS.dirot = LEAD_KEYS.david;
 export function schemaFor(bot) {
-  const keys = LEAD_KEYS[bot];
+  const keys = prospectId(bot) ? PROSPECT_KEYS : LEAD_KEYS[bot];
   return {
     type: 'object', additionalProperties: false,
     properties: {
@@ -248,12 +249,15 @@ export function schemaFor(bot) {
   };
 }
 export const BOTS = ['david', 'dirot', 'lock', 'clinic'];
+export const validBot = (bot) => BOTS.includes(bot) || !!prospectId(bot);
 const BUTTONS_RULE = `
 כפתורים (buttons): כמו בוואטסאפ, עד 3 תשובות מהירות שהלקוח יכול ללחוץ במקום להקליד. כל כפתור עד 20 תווים, בגוף ראשון של הלקוח, ומתאים בדיוק לשאלה שבסוף ההודעה שלך.
 דוגמאות: אחרי "לכמה אתם?" → ["זוג", "זוג + ילדים", "משפחה גדולה"]. אחרי "שישי עד מוצ"ש או עד ראשון?" → ["שישי עד מוצ\"ש", "שישי עד ראשון"]. אחרי מחיר → ["סוגרים!", "יקר לי", "יש חניה?"]. אחרי "נכון?" → ["נכון", "לא, לתקן"].
 כשאין שאלה ברורה, כששואלים שם או תאריך חופשי, או בסוף השיחה: []. לא ממציאים כפתור שמבטיח משהו.`;
 export const isVacation = (bot) => bot === 'david' || bot === 'dirot';
 export function promptFor(bot, today, opts = {}) {
+  const pid = prospectId(bot);
+  if (pid) return prospectPrompt(pid, today) + '\n' + BUTTONS_RULE;
   const base = isVacation(bot) ? vacationPrompt(bot, today, opts) : bot === 'lock' ? lockPrompt(today) : clinicPrompt(today);
   return base + '\n' + BUTTONS_RULE;
 }
