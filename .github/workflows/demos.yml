@@ -12,6 +12,7 @@ on:
       - 'automation-agency/demos/ai/**'
       - 'automation-agency/clients/david-vacation/demo/public/**'
       - '.github/workflows/demos.yml'
+      - 'automation-agency/marketing/plan-2027/**'
   workflow_dispatch:
 
 jobs:
@@ -47,6 +48,10 @@ jobs:
           else
             echo "::warning::DEMO_ANTHROPIC_API_KEY is not set in GitHub Secrets. The demos work with their built-in answers until it is added."
           fi
+      - name: Add the private plan page (link only, not indexed)
+        run: |
+          mkdir -p ../public/plan-5ffd271efc
+          cp ../../marketing/plan-2027/{index.html,playbook.html,growth-plan.html,leads.html,leads.xlsx} ../public/plan-5ffd271efc/
       - name: Publish the general demos
         run: npx wrangler pages deploy ../public --project-name onerishon-demo --branch main --commit-dirty=true
       - name: Publish David's demo
