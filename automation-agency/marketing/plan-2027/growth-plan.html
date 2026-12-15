@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית הצמיחה של עונה ראשון</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Bellefair&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3ECE4;--card:#FFFDF9;--ink:#1D1714;--dim:#6b5f57;--line:#e2d7cb;--rose:#C98E70;--rose2:#E7B79B;--night:#1C1613;--go:#2f9e5b;--warn:#b8572e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Assistant',system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--night);color:#F3ECE4;padding:56px 0 46px}
+header .k{color:var(--rose2);font-weight:700;font-size:14px}
+h1,h2{font-family:'Bellefair',serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(40px,7vw,72px);margin:12px 0 14px}
+header p{color:rgba(243,236,228,.7);max-width:60ch}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.big div{background:rgba(243,236,228,.07);border:1px solid rgba(243,236,228,.12);border-radius:16px;padding:14px 18px;min-width:150px}
+.big b{display:block;font-size:30px;color:var(--rose2);font-family:'Bellefair',serif;font-weight:400}
+.big span{font-size:14px;color:rgba(243,236,228,.7)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+.lead{color:var(--dim);max-width:65ch;margin-bottom:22px}
+.n{display:inline-block;font-weight:800;color:var(--rose);font-size:14px;margin-bottom:4px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.tier.star{background:var(--night);color:#F3ECE4;border-color:var(--night)}
+.tier .who{font-size:13px;color:var(--dim)}
+.tier.star .who,.tier.star li{color:rgba(243,236,228,.75)}
+.tier h3{font-size:22px;margin:6px 0 2px}
+.tier .p{font-family:'Bellefair',serif;font-size:44px;line-height:1}
+.tier .p small{font-size:16px;font-family:'Assistant'}
+.tier .s{font-size:13px;color:var(--dim);margin:4px 0 12px}
+.tier.star .s{color:var(--rose2)}
+.tier ul{list-style:none;font-size:14.5px;flex:1}
+.tier li{padding:6px 0;border-top:1px solid var(--line)}
+.tier.star li{border-color:rgba(243,236,228,.12)}
+.tier .st{margin-top:12px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:#e6f3ea;color:var(--go)}
+.tier .st.w{background:#fbeee6;color:var(--warn)}
+.tier.star .st{background:rgba(61,220,132,.15);color:#7fe0a8}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.tiers{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15.5px}
+th,td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:#efe5da;font-weight:700;font-size:14px}
+td.num,th.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;background:#f6eee5}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{font-size:15px;color:var(--dim)}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-top:10px;background:#efe5da}
+.card .tag.hot{background:var(--night);color:var(--rose2)}
+.day{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.day b{color:var(--rose)}
+ol.steps{padding-inline-start:22px}
+ol.steps li{padding:8px 0;border-top:1px solid var(--line)}
+.warn{background:#fbeee6;border:1px solid #f0cdb8;border-radius:16px;padding:16px 18px;margin-top:12px}
+.warn b{color:var(--warn)}
+.ask{background:var(--night);color:#F3ECE4;border-radius:20px;padding:22px;margin-top:8px}
+.ask li{padding:6px 0}
+footer{padding:30px 0 60px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k">עונה ראשון · תוכנית הצמיחה · 15/12/2026</div>
+  <h1>20,000 ₪ בחודש עד אפריל.<br>ארבע חבילות. שתים-עשרה דרכים להשיג לקוחות.</h1>
+  <p>לא מוכרים "בוט". מוכרים לבעל העסק כסף שחוזר אליו וזמן שהוא מקבל בחזרה. כל חבילה פותרת בעיה שהוא מרגיש כל יום, ויש לה מחיר שקל לו להגיד עליו כן.</p>
+  <div class="big">
+    <div><b>14</b><span>לקוחות חדשים עד סוף אפריל</span></div>
+    <div><b>1 בשבוע</b><span>קצב סגירה שצריך</span></div>
+    <div><b>~20,600 ₪</b><span>הכנסה חודשית באפריל</span></div>
+    <div><b>+ ~14,000 ₪</b><span>דמי הקמה בדרך</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <span class="n">01</span>
+  <h2>סולם החבילות</h2>
+  <p class="lead">ארבע מדרגות, מ-690 עד 2,990 ₪ בחודש. הלקוח מתחיל במדרגה שמתאימה לו ועולה כשהוא רואה כסף. חנן נשאר במחיר שלו.</p>
+  <div class="tiers">
+    <div class="tier">
+      <span class="who">בעלי מקצוע: מנעולנים, אינסטלטורים, חשמלאים, מזגנים</span>
+      <h3>עונה</h3>
+      <div class="p">690 <small>₪/חודש</small></div>
+      <div class="s">הקמה 990 ₪</div>
+      <ul><li>עונה לכל לקוח 24/7 בוואטסאפ</li><li>מזהה חירום ומעביר מיד</li><li>אוסף פרטים, שולח סיכום אחד</li><li>קבלות וחשבוניות נשלחות ללקוח לבד</li><li>בקשת ביקורת בגוגל אחרי עבודה</li></ul>
+      <div class="st">✓ מוכן היום (הבוט של חנן)</div>
+    </div>
+    <div class="tier">
+      <span class="who">עסקים עם תורים: מספרות, ציפורניים, מוסכים, מאמנים, וטרינרים</span>
+      <h3>עונה פלוס</h3>
+      <div class="p">1,490 <small>₪/חודש</small></div>
+      <div class="s">הקמה 990 ₪</div>
+      <ul><li>הכל ב"עונה"</li><li>קובע תורים ביומן גוגל</li><li>תזכורות עם כפתורים</li><li>שיחה שלא נענתה ← וואטסאפ</li><li>מעקב אחרי הצעת מחיר שלא נענתה</li><li>אינסטגרם ← וואטסאפ</li><li>דוח חודשי בשקלים</li></ul>
+      <div class="st">✓ כמעט מוכן (הבוט הכללי)</div>
+    </div>
+    <div class="tier star">
+      <span class="who">קליניקות לייזר ואסתטיקה</span>
+      <h3>היומן המלא</h3>
+      <div class="p">2,500 <small>₪/חודש</small></div>
+      <div class="s">הקמה 500 ₪ · 3 חודשים</div>
+      <ul><li>הכל ב"פלוס"</li><li>שאלות התאמה לפני טיפול</li><li>רשימת המתנה שממלאת ביטולים</li><li>החזרת לקוחות ותיקות</li><li>תזכורת לטיפול הבא בסדרה</li><li>רשימת בוקר ודוח שבועי</li></ul>
+      <div class="st">✓ בנוי, באוויר במצב כבוי</div>
+    </div>
+    <div class="tier">
+      <span class="who">כל עסק שרוצה גם לקוחות חדשים, לא רק לא לפספס</span>
+      <h3>צמיחה</h3>
+      <div class="p">2,990 <small>₪/חודש</small></div>
+      <div class="s">הקמה 2,500 ₪ · 3 חודשים</div>
+      <ul><li>"פלוס" או "היומן המלא"</li><li>אתר ברמה של האתר שלנו</li><li>8 סרטונים קצרים בחודש לרשתות</li><li>ניהול מודעות במטא (התקציב שלו)</li><li>כרטיס גוגל מעודכן</li><li>שיחת תוצאות חודשית</li></ul>
+      <div class="st w">צריך להחליט מי מנהל מודעות</div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>תוספות לכל חבילה</h3><p>סניף או מספר נוסף +490 ₪ · קמפיין החזרת לקוחות חד-פעמי 990 ₪ · אתר בלבד מ-3,900 ₪ · דמו בשם העסק (לפני קנייה) חינם.</p></div>
+    <div class="card"><h3>מה גורם להם להגיד כן מהר</h3><p>שנה מראש = 12 חודשים במחיר 10 · "הכסף בחזרה בחודש הראשון אם לא ענינו ל-95% מהפניות תוך דקה" (התחייבות על מה שבשליטתנו) · 2 מקומות מייסדים בכל תחום ועיר.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="n">02</span>
+  <h2>החשבון עד אפריל</h2>
+  <p class="lead">14 לקוחות חדשים בערך 16 שבועות. לקוח אחד בשבוע. ההקמה נכנסת בנוסף.</p>
+  <table>
+    <tr><th>חבילה</th><th class="num">לקוחות</th><th class="num">בחודש</th><th class="num">סה"כ חודשי</th></tr>
+    <tr><td>היומן המלא (קליניקות)</td><td class="num">4</td><td class="num">2,500</td><td class="num">10,000</td></tr>
+    <tr><td>עונה פלוס</td><td class="num">4</td><td class="num">1,490</td><td class="num">5,960</td></tr>
+    <tr><td>עונה</td><td class="num">6</td><td class="num">690</td><td class="num">4,140</td></tr>
+    <tr><td>חנן (קיים)</td><td class="num">1</td><td class="num">500</td><td class="num">500</td></tr>
+    <tr class="tot"><td>אפריל</td><td class="num">15</td><td class="num"></td><td class="num">20,600 ₪</td></tr>
+  </table>
+  <p class="lead" style="margin-top:12px">כל לקוח "צמיחה" במקום שני לקוחות "עונה" מקצר את הדרך. שני לקוחות "צמיחה" ואפשר לסגור את היעד עם 11 לקוחות.</p>
+</section>
+
+<section>
+  <span class="n">03</span>
+  <h2>12 דרכים להשיג לקוחות</h2>
+  <p class="lead">לא רק "לשלוח הודעות". כל דרך מראה לבעל העסק את הבעיה שלו, בעסק שלו, לפני שהוא שומע מחיר.</p>
+  <div class="grid2">
+    <div class="card"><h3>1. הדמו בשם שלו</h3><p>לפני שמדברים, בונים לו דמו: "המזכירה של קליניקת שירן" עם המחירים והטיפולים מהאינסטגרם שלו, ושולחים קישור: "תכתוב לה כמו לקוח". יש לנו כבר את התשתית עם AI אמיתי. 15 דקות לדמו.</p><span class="tag hot">הכי חזק</span></div>
+    <div class="card"><h3>2. בדיקת לקוח סמוי</h3><p>כותבים לעסק ב-22:00 כמו לקוח רגיל, מודדים כמה זמן לקח לענות, ושולחים לבעלים דוח קצר: "ענו לנו אחרי 14 שעות. הנה מה שזה עולה לך". זה כבר בתוכנית.</p><span class="tag hot">הכי חזק</span></div>
+    <div class="card"><h3>3. עשר פניות ביום, בחוק</h3><p>הודעה אחת לעסק שמבקשת רשות, אישית, עם הממצא מהבדיקה: "בדקנו אותך אתמול, רוצה לראות את התוצאה?". מי שעונה כן מקבל את הדוח והדמו. לא שולחים פרסום בלי רשות.</p><span class="tag">כל יום</span></div>
+    <div class="card"><h3>4. עשר שיחות טלפון ביום</h3><p>טלפון לעסק מותר. מתקשרים בשעות מתות (10:00-12:00), ואומרים משפט אחד: "התקשרתי כי כתבנו לך אתמול בלילה ולא ענו. יש לי משהו להראות לך בדקה".</p><span class="tag">כל יום</span></div>
+    <div class="card"><h3>5. ממומן במטא</h3><p>1,500 ₪ בחודש. מודעה: "כמה לקוחות הלכו ממך החודש? בדיקה חינם". טופס קצר ← וואטסאפ תוך דקה (עם הבוט שלנו, כמובן). חוזרים לכל מי שנכנס לאתר. יש לנו 18 מודעות ו-3 סרטונים מוכנים.</p><span class="tag">מתחיל השבוע</span></div>
+    <div class="card"><h3>6. שני סרטונים ופוסט ביום</h3><p>טיקטוק ואינסטגרם: "שלחתי הודעה ל-20 קליניקות ב-23:00. הנה מי ענתה". תוכן שבעלי עסקים משתפים. המכונה לסרטונים כבר בנויה.</p><span class="tag">ברגע שיש חשבונות</span></div>
+    <div class="card"><h3>7. מחקר שמדברים עליו</h3><p>בודקים 100 קליניקות ו-100 בעלי מקצוע: כמה זמן לוקח להם לענות. מפרסמים את התוצאות בקבוצות, ברשתות ושולחים לאתרי חדשות כלכליים. מביא שם ואמון.</p><span class="tag">פעם אחת, ממשיך לעבוד</span></div>
+    <div class="card"><h3>8. שותפים שמביאים לקוחות</h3><p>מי שכבר מדבר עם בעלי העסקים: רואי חשבון, ספקי מכשירי לייזר, מכללות לקוסמטיקה, מפיצי מוצרי יופי, ספקי מנעולים. 20% מהחודש הראשון ו-10% כל חודש, או חודש חינם ללקוח שהם הביאו.</p><span class="tag">2 שותפים בחודש</span></div>
+    <div class="card"><h3>9. בוגרות קורסים פותחות קליניקה</h3><p>מכללות לייזר וקוסמטיקה מוציאות כל חודש בעלות עסק חדשות. הרצאה חינם אצלן: "איך לא לפספס לקוחות מהיום הראשון". מקום לחבילת "עונה" בהתחלה.</p><span class="tag">לא חושבים על זה</span></div>
+    <div class="card"><h3>10. לקוח מביא לקוח</h3><p>כל לקוח שמביא עסק שנסגר: חודש חינם. בעלי מקצוע מכירים אחד את השני, וחנן הוא הדוגמה הראשונה (רק אם אריאל מחליט לבקש).</p><span class="tag">אחרי הלקוח השלישי</span></div>
+    <div class="card"><h3>11. קבוצות פייסבוק ווואטסאפ</h3><p>קבוצות של בעלות קליניקות ובעלי מקצוע. לא מפרסמים. נותנים ערך: תוצאות הבדיקות, טיפ שבועי, תשובות לשאלות. מי ששואלת "איך עושים את זה" מקבלת הודעה.</p><span class="tag">3 פוסטים בשבוע</span></div>
+    <div class="card"><h3>12. יום אחד ברחוב</h3><p>פעם בשבוע: חצי יום בעיר אחת (נתניה, רעננה, כפר סבא). נכנסים ל-10 עסקים עם טלפון, ומראים להם את הדמו שלהם. אף אחד לא עושה את זה, ולכן זה עובד.</p><span class="tag">פעם בשבוע</span></div>
+  </div>
+</section>
+
+<section>
+  <span class="n">04</span>
+  <h2>היום של אריאל ושל אליה</h2>
+  <p class="lead">שעתיים וחצי ביום לכל אחד. אותו דבר כל יום, עד שזה הרגל.</p>
+  <div class="grid2">
+    <div class="card"><h3>אריאל: מביא שיחות</h3>
+      <div class="day"><b>09:30</b><span>5 בדיקות לקוח סמוי (נשלחו אתמול בלילה) ← 5 דוחות</span></div>
+      <div class="day"><b>10:00</b><span>10 שיחות טלפון לעסקים מהרשימה</span></div>
+      <div class="day"><b>11:00</b><span>10 הודעות שמבקשות רשות</span></div>
+      <div class="day"><b>22:00</b><span>5 בדיקות לקוח סמוי חדשות</span></div>
+    </div>
+    <div class="card"><h3>אליה: סוגר</h3>
+      <div class="day"><b>10:00</b><span>דמו בשם העסק לכל מי שאמר "כן" (Claude בונה)</span></div>
+      <div class="day"><b>12:00</b><span>2 שיחות הדגמה של 20 דקות</span></div>
+      <div class="day"><b>14:00</b><span>הצעת מחיר באותו יום, ותשלום בקישור</span></div>
+      <div class="day"><b>16:00</b><span>מודעות: בודק, מחליף מה שלא עובד</span></div>
+    </div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>בשבוע</th><th class="num">יעד</th></tr>
+    <tr><td>בדיקות לקוח סמוי</td><td class="num">25</td></tr>
+    <tr><td>שיחות טלפון + הודעות רשות</td><td class="num">100</td></tr>
+    <tr><td>פניות מהממומן ומהרשתות</td><td class="num">10</td></tr>
+    <tr><td>שיחות הדגמה</td><td class="num">8</td></tr>
+    <tr class="tot"><td>סגירות</td><td class="num">1-2</td></tr>
+  </table>
+</section>
+
+<section>
+  <span class="n">05</span>
+  <h2>איך סוגרים</h2>
+  <ol class="steps">
+    <li><b>מראים את הבעיה שלו, לא את המוצר:</b> "ענו לנו אחרי 14 שעות". המספר שלו, מהעסק שלו.</li>
+    <li><b>מחשבים איתו:</b> המחשבון מהאתר. "כמה פניות בשבוע? כמה שווה לקוח?" הוא אומר את המספר, לא אנחנו.</li>
+    <li><b>הוא כותב לדמו שלו:</b> בטלפון שלו, בזמן השיחה. זה הרגע שהוא קונה.</li>
+    <li><b>מציעים שתי חבילות, לא ארבע:</b> זו שמתאימה, וזו שמעליה. רוב האנשים בוחרים את האמצעית.</li>
+    <li><b>סוגרים עכשיו:</b> קישור תשלום להקמה באותה שיחה. "מתחילים מחר, תוך שבוע זה עונה ללקוחות שלך".</li>
+  </ol>
+</section>
+
+<section>
+  <span class="n">06</span>
+  <h2>חייבים לדעת</h2>
+  <div class="warn"><b>עוסק פטור:</b> יש תקרה של בערך 120,000 ₪ בשנה. ב-20,000 ₪ בחודש עוברים אותה כבר בחודש השישי. צריך לדבר עם רואה חשבון עכשיו ולעבור לעוסק מורשה או לחברה לפני מרץ. אחרי המעבר המחיר יהיה "+ מע"מ", או שמורידים את המע"מ מהמחיר.</div>
+  <div class="warn"><b>חוק הספאם:</b> הודעה בוואטסאפ לעסק שלא הסכים: רק פנייה אחת שמבקשת רשות. טלפון מותר. ככה לא נקבל קנס, ולא ייחסם המספר.</div>
+  <div class="warn"><b>הערבות של 15 טיפולים:</b> עדיין מחכה לאליה ולעורך דין. עד אז מציעים את ההתחייבות על זמן התגובה, שהיא בשליטה שלנו.</div>
+  <div class="warn"><b>עומס:</b> 15 לקוחות זה הרבה הקמות. Claude מכין כל הקמה (הגדרות, נוסחים, בדיקות), אתם עושים את השיחה עם הלקוח. חבילת "צמיחה" דורשת בערך 5 שעות בחודש לכל לקוח.</div>
+</section>
+
+<section>
+  <span class="n">07</span>
+  <h2>מה אני בונה ברגע שתגיד</h2>
+  <div class="ask"><ol class="steps" style="border:0">
+    <li>מכונת דמו: שולחים לי שם של עסק, ותוך 15 דקות יש קישור לדמו בשם שלו.</li>
+    <li>רשימת 300 עסקים ראשונה (קליניקות ובעלי מקצוע באזור המרכז) בגיליון, עם מספר, עיר וסטטוס.</li>
+    <li>דוח לקוח סמוי אוטומטי: מכניסים זמנים, יוצא דוח יפה לשליחה.</li>
+    <li>מודעות חדשות לממומן לפי החבילות, ודף "בדיקה חינם" באתר.</li>
+    <li>עמוד חבילות באתר, והצעת מחיר חדשה עם ארבע המדרגות.</li>
+    <li>עדכון בוט המכירות לחבילות החדשות (צריך "תעלה").</li>
+  </ol></div>
+</section>
+</main>
+<footer class="wrap">עונה ראשון · תוכנית פנימית · המחירים בלי מע"מ כל עוד אנחנו עוסק פטור</footer>
+</body>
+</html>
