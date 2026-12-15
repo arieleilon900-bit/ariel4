@@ -27,7 +27,9 @@
 | לקוח | איפה | מצב |
 |---|---|---|
 | דוד, 3 דירות נופש. לקוח שלא מתאים נשלח לדוד כליד (בלי שותפים ובלי עמלות, לבקשתו) | `bots/david/` | בנוי במלואו ונבדק (76 בדיקות), כולל אינסטגרם, שיחה שלא נענתה (ממספר לא שמור) הופכת לוואטסאפ, יומן גוגל וסנכרון עם Airbnb/Booking. מחולק למודולים (`BUSINESS.modules`, מחירים ב-`bots/MODULES.md`). תוכנית העבודה: `bots/david/WORKPLAN.md`. מחכה לתשובות השאלון ולחיבור WhatsApp. `npm run check` מראה מה חסר |
-| חנן המנעולן | השאלון ב-`bot-form/` | קוד הבוט לא נמצא במאגר |
+| חנן המנעולן | הבוט בענף `claude/bold-knuth-scehxs` (`bots/hanan-locksmith/`, `.github/workflows/hanan-bot.yml`), התיק ב-`automation-agency/clients/hanan-locksmith/`. השאלון ב-`bot-form/` | חי ועובד. בדיקה יומית ב-8. הענף עוד לא מוזג ל-main, לא למחוק אותו |
+
+**זיכרון ומעבר חשבון:** `HANDOFF.md` מרכז את כל מה שקיים מחוץ לקוד (משימות מתוזמנות, סביבות, artifacts, ענפים פתוחים). קוראים אותו בתחילת כל סשן חדש.
 
 ## איך מטפלים בתקלה בבוט
 1. מבינים מה קרה: מה הלקוח כתב, מה הבוט ענה, ומה היה צריך לקרות. ההתראה בוואטסאפ אומרת מה נכשל ואצל איזה לקוח. עוד מקורות: `/health?token=...`, טבלת `errors` ב-D1 (`npx wrangler d1 execute david-bot --remote --command "SELECT * FROM errors ORDER BY ts DESC LIMIT 20"`), ו-`npx wrangler tail` ללוגים חיים.
