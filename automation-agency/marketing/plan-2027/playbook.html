@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספר המשחק של עונה ראשון</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Bellefair&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3ECE4;--card:#FFFDF9;--ink:#1D1714;--dim:#6b5f57;--line:#e2d7cb;--rose:#C98E70;--rose2:#E7B79B;--night:#1C1613;--go:#2f9e5b;--warn:#b8572e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Assistant',system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:var(--night);color:#F3ECE4;padding:56px 0 46px}
+header .k{color:var(--rose2);font-weight:700;font-size:14px}
+h1,h2{font-family:'Bellefair',serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(40px,7vw,74px);margin:12px 0 14px}
+header p{color:rgba(243,236,228,.75);max-width:62ch}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin-top:24px;font-size:15px}
+.toc span{color:rgba(243,236,228,.8)}.toc b{color:var(--rose2);margin-inline-end:6px}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:8px}
+h3{font-size:20px;line-height:1.25}
+.lead{color:var(--dim);max-width:68ch;margin-bottom:22px}
+.n{display:inline-block;font-weight:800;color:var(--rose);font-size:14px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card p,.card li{font-size:15px;color:var(--dim)}
+.card ul{list-style:none;margin-top:6px}.card ul li{padding:4px 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-top:10px;background:#efe5da}
+.tag.hot{background:var(--night);color:var(--rose2)}
+.tag.need{background:#fbeee6;color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:10px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efe5da;font-weight:700;font-size:13.5px}
+.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;background:#f6eee5}
+.stars{color:var(--rose);letter-spacing:1px;white-space:nowrap}
+.offer{background:var(--night);color:#F3ECE4;border-radius:24px;padding:24px;margin-bottom:14px}
+.offer .who{color:var(--rose2);font-size:14px;font-weight:700}
+.offer h3{font-family:'Bellefair',serif;font-weight:400;font-size:clamp(30px,4vw,40px);margin:6px 0 10px}
+.offer .promise{font-size:18px;color:#F3ECE4;margin-bottom:14px}
+.stack{background:transparent!important;border-radius:0;width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}
+.stack td{padding:7px 0;border-bottom:1px solid rgba(243,236,228,.12);color:rgba(243,236,228,.85)}
+.stack td.v{text-align:left;direction:ltr;color:var(--rose2);white-space:nowrap;padding-inline-start:12px}
+.stack tr.t td{font-weight:800;color:#fff;border-bottom:0}
+.price{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.price div{background:rgba(243,236,228,.08);border:1px solid rgba(243,236,228,.14);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.price b{display:block;font-size:22px;color:var(--rose2)}
+.offer .g{margin-top:12px;font-size:14.5px;color:rgba(243,236,228,.8);border-top:1px solid rgba(243,236,228,.14);padding-top:12px}
+.offer .g b{color:#7fe0a8}
+.ch{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.ch>b{font-family:'Bellefair',serif;font-size:26px;color:var(--rose);line-height:1}
+.ch h3{font-size:17.5px}.ch p{font-size:15px;color:var(--dim)}
+.grp{font-weight:800;font-size:13px;color:var(--rose);margin:22px 0 2px;letter-spacing:.5px}
+.obj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.obj b{font-weight:700}.obj span{color:var(--dim)}
+@media(max-width:600px){.obj{grid-template-columns:minmax(0,1fr);gap:2px}}
+ol.steps{padding-inline-start:22px}ol.steps li{padding:8px 0;border-top:1px solid var(--line)}
+.warn{background:#fbeee6;border:1px solid #f0cdb8;border-radius:16px;padding:14px 18px;margin-top:10px;font-size:15.5px}
+.warn b{color:var(--warn)}
+.wk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.wk b{color:var(--rose)}
+.ask{background:var(--night);color:#F3ECE4;border-radius:20px;padding:22px}
+.ask li{padding:7px 0;border-top:1px solid rgba(243,236,228,.12)}
+@media(max-width:640px){
+table.niche,table.niche tbody{display:block}
+table.niche tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+table.niche tr:first-child{display:none}
+table.niche td{border:0;padding:0}
+table.niche td:nth-child(1){grid-column:1}
+table.niche td:nth-child(5){grid-column:2;grid-row:1}
+table.niche td:nth-child(2){grid-column:1/3;text-align:right;color:var(--rose);font-weight:700}
+table.niche td:nth-child(3){grid-column:1/3;color:var(--dim)}
+table.niche td:nth-child(4){grid-column:1/3;font-size:13.5px}
+table.niche td:nth-child(4)::before{content:"חבילה: ";color:var(--dim)}
+}
+footer{padding:30px 0 60px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k">עונה ראשון · ספר המשחק · 15/12/2026 · פנימי</div>
+  <h1>איך מגיעים ל-20,000 ₪ בחודש, ומעבר לזה.</h1>
+  <p>מי הלקוחות שמשלמים הכי הרבה, מה מציעים לכל אחד כך שיהיה מטופש לסרב, איפה מוצאים אותם, ואיך סוגרים. כל מה שכתוב כאן אפשר להתחיל לעשות מחר בבוקר.</p>
+  <div class="toc">
+    <span><b>01</b>מי משלם הכי הרבה</span><span><b>02</b>ההצעות שאי אפשר לסרב להן</span>
+    <span><b>03</b>שלושה מודלים של מחיר</span><span><b>04</b>36 דרכים להשיג לקוחות</span>
+    <span><b>05</b>הבדיקה שפותחת כל דלת</span><span><b>06</b>מכונת הסגירה</span>
+    <span><b>07</b>15 התנגדויות ותשובות</span><span><b>08</b>אחרי ה"כן": שומרים ומגדילים</span>
+    <span><b>09</b>המספרים</span><span><b>10</b>16 השבועות</span>
+    <span><b>11</b>מה יכול להשתבש</span><span><b>12</b>מה Claude בונה</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- 01 -->
+<section>
+  <span class="n">01</span>
+  <h2>מי משלם הכי הרבה</h2>
+  <p class="lead">הכלל: עסק משלם בשמחה 3,000 ₪ בחודש אם לקוח אחד שווה לו 5,000 ₪ ומעלה, הוא מקבל הרבה פניות, ותשובה איטית עולה לו עסקאות. מדרגנו לפי ארבעה דברים: שווי לקוח, כמות פניות, כמה כואב לו לפספס, וכמה קל להגיע אליו.</p>
+  <table class="niche">
+    <tr><th>תחום</th><th>שווי לקוח (בערך)</th><th>למה הם ישלמו</th><th>חבילה</th><th>ציון</th></tr>
+    <tr><td><b>מרפאות שיניים ושתלים</b></td><td class="num">5,000-40,000 ₪</td><td>מפרסמים הרבה, מזכירה עמוסה, ייעוץ חינם שלא מגיעים אליו</td><td>היומן המלא / צמיחה</td><td class="stars">★★★★★</td></tr>
+    <tr><td><b>השתלות שיער ופלסטיקה</b></td><td class="num">15,000-40,000 ₪</td><td>ליד אחד שנשרף = הפסד עצום. פניות בלילה ובאנגלית</td><td>צמיחה + פרימיום</td><td class="stars">★★★★★</td></tr>
+    <tr><td><b>קליניקות לייזר ואסתטיקה</b></td><td class="num">1,500-8,000 ₪</td><td>הרבה פניות מממומן, ביטולים, לקוחות שלא חוזרות</td><td>היומן המלא</td><td class="stars">★★★★★</td></tr>
+    <tr><td><b>מטבחים, שיפוצים, פרגולות, סולארי</b></td><td class="num">30,000-150,000 ₪</td><td>הראשון שמגיע למדידה סוגר. הצעות מחיר שאף אחד לא חוזר אליהן</td><td>צמיחה</td><td class="stars">★★★★☆</td></tr>
+    <tr><td><b>עורכי דין (נזיקין, גירושין, נדל"ן)</b></td><td class="num">10,000-60,000 ₪</td><td>מי שעונה ראשון מקבל את התיק</td><td>עונה פלוס</td><td class="stars">★★★★☆</td></tr>
+    <tr><td><b>אולמות, צלמים, ספקי אירועים</b></td><td class="num">10,000-150,000 ₪</td><td>זוגות כותבים ל-10 ספקים ובוחרים את מי שענה טוב</td><td>עונה פלוס</td><td class="stars">★★★★☆</td></tr>
+    <tr><td><b>מכללות וקורסים</b></td><td class="num">3,000-20,000 ₪</td><td>לידים מממומן בכמויות, ערב פתוח, מעקב</td><td>צמיחה</td><td class="stars">★★★★☆</td></tr>
+    <tr><td><b>נדל"ן: פרויקטים ומתווכים</b></td><td class="num">20,000-60,000 ₪ עמלה</td><td>כל ליד שווה הרבה, תיאום סיורים</td><td>עונה פלוס</td><td class="stars">★★★☆☆</td></tr>
+    <tr><td><b>מוסכים, הובלות, מזגנים</b></td><td class="num">500-8,000 ₪</td><td>הרבה פניות, דחוף, מחירונים</td><td>עונה / פלוס</td><td class="stars">★★★☆☆</td></tr>
+    <tr><td><b>בעלי מקצוע (כמו חנן)</b></td><td class="num">300-3,000 ₪</td><td>על סולם כשהלקוח כותב</td><td>עונה</td><td class="stars">★★★☆☆</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>ההמלצה: שלושה תחומים, לא עשרה</h3><p>עד אפריל מתמקדים ב: <b>קליניקות אסתטיקה</b> (המערכת מוכנה), <b>מרפאות שיניים</b> (אותה מערכת, משלמות יותר), ו<b>מטבחים ושיפוצים</b> (עסקה ענקית, קל להסביר). בעלי מקצוע נשארים כמנוע מהיר וזול לסגירה.</p></div>
+    <div class="card"><h3>הלקוח האידיאלי בתוך התחום</h3><ul><li>מפרסם בממומן כבר היום (רואים בספריית המודעות של מטא)</li><li>2-15 עובדים: יש כסף, אין מזכירה שעונה בלילה</li><li>ביקורות טובות בגוגל: עסק רציני</li><li>בעלים שמדבר בעצמו בוואטסאפ: הכאב אישי</li></ul></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <span class="n">02</span>
+  <h2>ההצעות שאי אפשר לסרב להן</h2>
+  <p class="lead">כל הצעה בנויה מארבעה חלקים: תוצאה ברורה ("יומן מלא", לא "בוט"), ערך שגדול פי 5 מהמחיר, ביטול הסיכון, וסיבה אמיתית להחליט עכשיו. הסכומים ב"שווי" הם מה שזה היה עולה לקנות כל דבר בנפרד בשוק.</p>
+
+  <div class="offer">
+    <div class="who">קליניקות אסתטיקה ולייזר</div>
+    <h3>"מכונת היומן המלא"</h3>
+    <p class="promise">כל פנייה נענית תוך דקה, כל ביטול מתמלא, ולקוחות ותיקות חוזרות. בשבוע אחד.</p>
+    <table class="stack">
+      <tr><td>מזכירה בוואטסאפ 24/7 שקובעת ביומן</td><td class="v">4,000 ₪/ח</td></tr>
+      <tr><td>תזכורות עם כפתורים + רשימת המתנה שממלאת ביטולים</td><td class="v">800 ₪/ח</td></tr>
+      <tr><td>קמפיין החזרת לקוחות ותיקות מהאקסל</td><td class="v">2,500 ₪</td></tr>
+      <tr><td>תזכורת לטיפול הבא בסדרה + ביקורות בגוגל</td><td class="v">600 ₪/ח</td></tr>
+      <tr><td>שיחה שלא נענתה ← וואטסאפ</td><td class="v">300 ₪/ח</td></tr>
+      <tr><td>דוח שבועי בשקלים + רשימת בוקר</td><td class="v">400 ₪/ח</td></tr>
+      <tr><td>בונוס: בדיקת לקוח סמוי למתחרות שלך באזור</td><td class="v">1,500 ₪</td></tr>
+      <tr class="t"><td>שווי</td><td class="v">~10,000 ₪</td></tr>
+    </table>
+    <div class="price"><div><b>2,500 ₪/ח</b>הקמה 500 ₪</div><div><b>שנה מראש</b>12 במחיר 10</div><div><b>2 מקומות מייסדות</b>חודש ראשון בחצי</div></div>
+    <p class="g"><b>ביטול הסיכון:</b> אם בחודש הראשון לא ענינו ל-95% מהפניות תוך דקה, החודש עלינו. <span style="color:var(--rose2)">(ערבות 15 הטיפולים: מחכה לאליה ולעורך דין)</span></p>
+  </div>
+
+  <div class="offer">
+    <div class="who">מרפאות שיניים ושתלים</div>
+    <h3>"אף ייעוץ לא נשרף"</h3>
+    <p class="promise">כל מי ששאל על שתל מקבל תשובה תוך דקה, נקבע לייעוץ, מגיע אליו, ומקבל מעקב עד שהוא מחליט.</p>
+    <table class="stack">
+      <tr><td>מזכירה 24/7 שעונה על שאלות וקובעת ייעוץ ביומן</td><td class="v">4,000 ₪/ח</td></tr>
+      <tr><td>תזכורת לייעוץ (ייעוץ חינם = הרבה לא מגיעים)</td><td class="v">600 ₪/ח</td></tr>
+      <tr><td>מעקב אחרי תוכנית טיפול שלא אושרה: יום 2, 7, 21</td><td class="v">1,500 ₪/ח</td></tr>
+      <tr><td>תזכורת בדיקה תקופתית וניקוי אבנית כל 6 חודשים</td><td class="v">800 ₪/ח</td></tr>
+      <tr><td>ביקורות בגוגל אחרי טיפול</td><td class="v">400 ₪/ח</td></tr>
+      <tr><td>דוח חודשי: כמה ייעוצים, כמה תוכניות נסגרו, בשקלים</td><td class="v">400 ₪/ח</td></tr>
+      <tr class="t"><td>שווי</td><td class="v">~7,700 ₪/ח</td></tr>
+    </table>
+    <div class="price"><div><b>2,990 ₪/ח</b>הקמה 1,500 ₪</div><div><b>או: תשלום לפי תוצאה</b>ראו פרק 03</div></div>
+    <p class="g"><b>החשבון שסוגר את השיחה:</b> שתל אחד = 5,000 ₪ ומעלה. מספיק תוכנית טיפול אחת נוספת בחודש כדי שזה ישתלם פעמיים.</p>
+  </div>
+
+  <div class="offer">
+    <div class="who">מטבחים, שיפוצים, פרגולות, סולארי</div>
+    <h3>"הראשון במדידה"</h3>
+    <p class="promise">מי שמשאיר פרטים מקבל תשובה תוך דקה, נקבע למדידה, ומי שקיבל הצעת מחיר לא נעלם.</p>
+    <table class="stack">
+      <tr><td>מזכירה שעונה, שואלת את השאלות הנכונות (מידות, תקציב, מתי) ומסננת</td><td class="v">4,000 ₪/ח</td></tr>
+      <tr><td>קביעת מדידה ביומן של הצוות</td><td class="v">800 ₪/ח</td></tr>
+      <tr><td>מעקב אחרי הצעת מחיר: יום 1, 3, 7, 14, 30</td><td class="v">2,000 ₪/ח</td></tr>
+      <tr><td>תמונות של עבודות קודמות נשלחות לפי מה שהלקוח שאל</td><td class="v">500 ₪/ח</td></tr>
+      <tr><td>ניהול מודעות במטא (התקציב שלו)</td><td class="v">2,500 ₪/ח</td></tr>
+      <tr><td>ביקורות + "חבר מביא חבר" אחרי התקנה</td><td class="v">600 ₪/ח</td></tr>
+      <tr class="t"><td>שווי</td><td class="v">~10,400 ₪/ח</td></tr>
+    </table>
+    <div class="price"><div><b>2,990 ₪/ח</b>הקמה 2,500 ₪</div><div><b>עסק אחד בעיר</b>לא עובדים עם המתחרה</div></div>
+    <p class="g"><b>החשבון:</b> מטבח אחד = 50,000 ₪. אם המעקב מחזיר הצעה אחת מתוך 20 שנעלמו, זו שנה של תשלום.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="offer" style="margin:0">
+      <div class="who">בעלי מקצוע</div>
+      <h3>"עונה"</h3>
+      <p class="promise">מה שיש לחנן: עונה, מזהה חירום, סיכום אחד, קבלות לבד, ביקורות.</p>
+      <div class="price"><div><b>690 ₪/ח</b>הקמה 990 ₪</div></div>
+      <p class="g"><b>הוכחה:</b> חנן, באוויר מ-21/10.</p>
+    </div>
+    <div class="offer" style="margin:0">
+      <div class="who">עסקים עם תורים, עו"ד, אירועים</div>
+      <h3>"עונה פלוס"</h3>
+      <p class="promise">עונה, קובע ביומן, מזכיר, מחזיר שיחות שלא נענו, עוקב אחרי הצעות.</p>
+      <div class="price"><div><b>1,490 ₪/ח</b>הקמה 990 ₪</div></div>
+      <p class="g"><b>שדרוג:</b> אחרי 60 יום מציעים "צמיחה" עם הנתונים שלו.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section>
+  <span class="n">03</span>
+  <h2>שלושה מודלים של מחיר</h2>
+  <p class="lead">לא כל אחד אוהב תשלום קבוע. כשנותנים לו לבחור איך לשלם, השאלה בראש שלו משתנה מ"לקנות או לא" ל"איך לקנות".</p>
+  <div class="grid3">
+    <div class="card"><h3>קבוע</h3><p>המחיר החודשי מהחבילות. הכי פשוט, הכי צפוי לנו.</p><span class="tag">ברירת המחדל</span></div>
+    <div class="card"><h3>לפי תוצאה</h3><p>בלי הקמה. 990 ₪ בחודש + 120 ₪ על כל תור חדש שהמערכת קבעה <b>והלקוחה הגיעה</b>. תקרה: 3,500 ₪. המערכת לקליניקות כבר סופרת את זה (מונה הערבות).</p><span class="tag hot">הצעה פסיכית</span><span class="tag need">צריך אישור אליה</span></div>
+    <div class="card"><h3>שנה מראש</h3><p>12 חודשים במחיר 10, ובונוס: אתר או קמפיין החזרת לקוחות חינם. כסף בקופה עכשיו, לקוח שנשאר שנה.</p><span class="tag">לגדולים</span></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>חוקי מחיר שלא שוברים</h3><ul><li>תמיד מראים קודם את החבילה הגבוהה. אחריה 2,500 ₪ נראה הגיוני.</li><li>לא נותנים הנחה. נותנים בונוס (חודש, קמפיין, אתר).</li><li>מחיר מייסדים רק ל-2 הראשונים בכל תחום, וזה אמיתי.</li><li>לא מורידים מחיר בשיחה. אם צריך, יורדים חבילה.</li></ul></div>
+</section>
+
+<!-- 04 -->
+<section>
+  <span class="n">04</span>
+  <h2>36 דרכים להשיג לקוחות</h2>
+  <p class="lead">מחולקות לשש קבוצות. מתחילים בשלוש הראשונות של כל קבוצה, ומוסיפים כשיש זמן.</p>
+
+  <div class="grp">פונים אליהם (יוצא)</div>
+  <div class="ch"><b>1</b><div><h3>בדיקת לקוח סמוי + דוח</h3><p>5 בכל ערב. הדוח הוא הסיבה לפנות. פרק 05.</p></div></div>
+  <div class="ch"><b>2</b><div><h3>דמו בשם שלו</h3><p>שולחים קישור: "המזכירה של מרפאת ד"ר כהן". הוא כותב לה ומבין לבד.</p></div></div>
+  <div class="ch"><b>3</b><div><h3>סרטון אישי של 60 שניות</h3><p>מקליטים מסך: "זה הוואטסאפ שלך, כתבנו ב-22:00, הנה מה שקרה, והנה איך זה היה נראה אצלנו". שולחים אחרי שהסכים לקבל.</p></div></div>
+  <div class="ch"><b>4</b><div><h3>10 שיחות טלפון ביום</h3><p>מותר בחוק. 10:00-12:00 ו-14:00-16:00, לא בשעות טיפולים עמוסות.</p></div></div>
+  <div class="ch"><b>5</b><div><h3>10 הודעות רשות ביום</h3><p>הודעה אחת, אישית, שמבקשת רשות לשלוח את התוצאה. בלי פרסום.</p></div></div>
+  <div class="ch"><b>6</b><div><h3>לינקדאין לבעלי מרפאות ומנהלי רשתות</h3><p>פרופיל של אריאל ואליה, 20 בקשות חברות ביום, פוסט שבועי עם תוצאות.</p></div></div>
+  <div class="ch"><b>7</b><div><h3>יום ברחוב</h3><p>חצי יום בשבוע, עיר אחת, 10 עסקים, טלפון עם הדמו. אף אחד לא עושה את זה.</p></div></div>
+  <div class="ch"><b>8</b><div><h3>מכתב אמיתי בדואר</h3><p>למרפאות שיניים ופלסטיקה: מכתב מודפס עם התוצאה של הבדיקה וקוד QR לדמו שלהם. 20 ₪ למכתב, אף אחד לא זורק.</p></div></div>
+
+  <div class="grp">הם מגיעים אלינו (נכנס)</div>
+  <div class="ch"><b>9</b><div><h3>ממומן במטא לבעלי עסקים</h3><p>מודעות לפי תחום ("קליניקה? כמה לקוחות הלכו ממך החודש?"), טופס ← וואטסאפ עם הבוט שלנו. 1,500 ₪ בחודש בהתחלה.</p></div></div>
+  <div class="ch"><b>10</b><div><h3>גוגל: מי שמחפש פתרון</h3><p>"מזכירה וירטואלית לקליניקה", "בוט וואטסאפ לעסק", "מענה אוטומטי וואטסאפ". 30 ₪ ביום. מי שמחפש מוכן לקנות.</p></div></div>
+  <div class="ch"><b>11</b><div><h3>חזרה למי שביקר באתר</h3><p>מודעה למי שנכנס לאתר ולא כתב: "עדיין מפספס הודעות בלילה?".</p></div></div>
+  <div class="ch"><b>12</b><div><h3>טיקטוק ואינסטגרם כל יום</h3><p>"כתבתי ל-20 קליניקות ב-23:00". "מה בוט אמר ללקוחה שכעסה". סרטונים קצרים, המכונה בנויה.</p></div></div>
+  <div class="ch"><b>13</b><div><h3>יוטיוב: מדריכים</h3><p>"איך לא לפספס לידים מממומן". סרטון אחד בשבוע שמביא תנועה שנים.</p></div></div>
+  <div class="ch"><b>14</b><div><h3>מאמרים באתר</h3><p>"כמה לקוחות מפסידה קליניקה שעונה אחרי שעה". גוגל מביא את מי שמחפש.</p></div></div>
+  <div class="ch"><b>15</b><div><h3>כלי חינם באתר</h3><p>"בדוק את העסק שלך": מכניס מספר, אנחנו כותבים לו כמו לקוח, והוא מקבל את התוצאה במייל. המחשבון כבר באתר.</p></div></div>
+  <div class="ch"><b>16</b><div><h3>הבוט שלנו הוא המודעה</h3><p>כל מי שכותב לעונה ראשון מקבל את המזכירה שלנו. היא עצמה ההדגמה.</p></div></div>
+
+  <div class="grp">אחרים מביאים לנו (שותפים)</div>
+  <div class="ch"><b>17</b><div><h3>סוכנויות שיווק שמנהלות ממומן לקליניקות</h3><p>הן מביאות לידים, הלידים נשרפים כי המרפאה לא עונה, והסוכנות נראית רע. אנחנו מציעים להן למכור את המערכת בשם שלהן ולקבל 30% כל חודש. ערוץ שיכול להביא 10 לקוחות לבד.</p><span class="tag hot">הכי חזק</span></div></div>
+  <div class="ch"><b>18</b><div><h3>ספקי מכשירי לייזר ומוצרים</h3><p>כל קליניקה קונה מהם. "מכשיר חדש? הנה איך למלא אותו בתורים". 10% כל חודש.</p></div></div>
+  <div class="ch"><b>19</b><div><h3>רואי חשבון ויועצי עסקים</h3><p>יש להם 100 לקוחות עסקיים כל אחד. חודש חינם ללקוח שלהם + 10%.</p></div></div>
+  <div class="ch"><b>20</b><div><h3>מכללות לקוסמטיקה ולייזר</h3><p>הרצאה לבוגרות: "איך פותחים קליניקה עם יומן מלא". הן פותחות עסק ומחפשות כלים.</p></div></div>
+  <div class="ch"><b>21</b><div><h3>חברות תוכנה לקליניקות</h3><p>תוכנות ניהול תורים בישראל: חיבור אליהן = הן ממליצות עלינו.</p></div></div>
+  <div class="ch"><b>22</b><div><h3>בוני אתרים ומעצבים</h3><p>מוכרים אתר ונשארים בלי הכנסה חודשית. 20% מכל לקוח שהביאו.</p></div></div>
+  <div class="ch"><b>23</b><div><h3>לקוח מביא לקוח</h3><p>חודש חינם לכל עסק שהביא. בעלי מקצוע מכירים אחד את השני.</p></div></div>
+
+  <div class="grp">מקומות שהם נמצאים בהם</div>
+  <div class="ch"><b>24</b><div><h3>תערוכות יופי ושיניים</h3><p>דוכן קטן או סתם הסתובבות עם הדמו בטלפון. 200 בעלי עסקים ביום אחד.</p></div></div>
+  <div class="ch"><b>25</b><div><h3>קבוצות נטוורקינג עסקי</h3><p>מפגשים שבועיים של בעלי עסקים שמביאים המלצות אחד לשני. מקום אחד לכל תחום, ואנחנו "האוטומציה".</p></div></div>
+  <div class="ch"><b>26</b><div><h3>קבוצות פייסבוק של בעלות קליניקות</h3><p>3 פוסטים של ערך בשבוע, בלי למכור. מי ששואלת מקבלת הודעה.</p></div></div>
+  <div class="ch"><b>27</b><div><h3>וובינר חודשי</h3><p>"30 דקות: איך למלא את היומן בלי עוד ממומן". 40 נרשמות, 5 שיחות, 1-2 סגירות.</p></div></div>
+  <div class="ch"><b>28</b><div><h3>ארוחת בוקר לבעלות קליניקות</h3><p>8 בעלות עסקים בבית קפה בעיר אחת, אנחנו מזמינים. שיחה על לקוחות, לא על בוטים.</p></div></div>
+
+  <div class="grp">שם ואמון</div>
+  <div class="ch"><b>29</b><div><h3>המחקר הגדול</h3><p>בודקים 200 עסקים: כמה זמן לוקח לענות. מפרסמים את התוצאות לאתרי כלכלה ומגזינים של יופי. כתבה אחת = מאות פניות.</p><span class="tag hot">פעם אחת, עובד שנים</span></div></div>
+  <div class="ch"><b>30</b><div><h3>סיפור הצלחה של חנן</h3><p>מספרים אמיתיים, בלי שם אם הוא מעדיף. רק אחרי שאריאל מבקש ממנו.</p></div></div>
+  <div class="ch"><b>31</b><div><h3>דף "התוצאות" באתר</h3><p>כל לקוח שמצליח: מספר אחד גדול ("37 תורים בחודש הראשון"). מתעדכן כל חודש.</p></div></div>
+  <div class="ch"><b>32</b><div><h3>פודקאסטים לבעלי עסקים</h3><p>אריאל מתארח ומספר: "בנינו מזכירה שלא ישנה". חינם, ומביא אמון.</p></div></div>
+
+  <div class="grp">טריקים שאף אחד לא עושה</div>
+  <div class="ch"><b>33</b><div><h3>ספריית המודעות של מטא</h3><p>רואים כל עסק שמפרסם עכשיו. מי שמשלם על מודעות ולא עונה בלילה הוא הלקוח הכי חם שיש.</p></div></div>
+  <div class="ch"><b>34</b><div><h3>ביקורות שמתלוננות על תשובה</h3><p>מחפשים בגוגל ביקורות "לא ענו לי", "לא חזרו אליי". העסק הזה כבר יודע שיש לו בעיה.</p></div></div>
+  <div class="ch"><b>35</b><div><h3>עסקים שמחפשים מזכירה</h3><p>מודעות דרושים: "דרושה מזכירה לקליניקה". הם בדיוק עכשיו מוכנים לשלם על הבעיה. מציעים לפני שהם מגייסים.</p><span class="tag hot">חם מאוד</span></div></div>
+  <div class="ch"><b>36</b><div><h3>עסק חדש שנפתח</h3><p>כרטיסים חדשים בגוגל מפות ועמודים חדשים באינסטגרם. מתחילים איתם מהיום הראשון.</p></div></div>
+</section>
+
+<!-- 05 -->
+<section>
+  <span class="n">05</span>
+  <h2>הבדיקה שפותחת כל דלת</h2>
+  <p class="lead">לא מוכרים. מראים לו מראה. זה הכלי הכי חשוב בכל התוכנית.</p>
+  <ol class="steps">
+    <li><b>22:00:</b> כותבים לעסק כמו לקוח רגיל, שאלה אמיתית ("כמה עולה שתל? אפשר ייעוץ השבוע?").</li>
+    <li><b>מודדים:</b> מתי ענו, מה ענו, האם שאלו שם, האם הציעו תור, האם חזרו אחרי שלא ענינו.</li>
+    <li><b>דוח של עמוד אחד:</b> ציון מ-100, זמן תגובה, מה היה טוב, מה עלה כסף, ובכמה זה מוערך בחודש (לפי המחשבון).</li>
+    <li><b>פנייה:</b> טלפון או הודעת רשות: "בדקנו 30 מרפאות באזור שלך. רוצה לראות איפה אתה?". אף אחד לא אומר לא.</li>
+    <li><b>שולחים:</b> הדוח + דמו בשם שלו + "15 דקות לעבור על זה?".</li>
+  </ol>
+  <div class="warn"><b>הוגנות:</b> בדיקה אחת לעסק, שאלה שלא גוזלת לו זמן, ואם מישהו כועס, מתנצלים ומסבירים. אנחנו לא מתחזים כדי לפגוע, אנחנו מודדים מה לקוח רגיל חווה.</div>
+</section>
+
+<!-- 06 -->
+<section>
+  <span class="n">06</span>
+  <h2>מכונת הסגירה</h2>
+  <p class="lead">שיחה אחת של 20 דקות, תמיד באותו סדר. אליה מנהל, אריאל משלים.</p>
+  <ol class="steps">
+    <li><b>2 דק', המצב שלו:</b> "כמה פניות בשבוע? מי עונה בערב? מה קורה בשבת?" רק שואלים.</li>
+    <li><b>3 דק', הכאב במספרים:</b> הדוח של הבדיקה + המחשבון. הוא אומר את המספר, לא אנחנו.</li>
+    <li><b>5 דק', הוא כותב לדמו שלו:</b> מהטלפון שלו, עכשיו. שואל מחיר, מבקש לבטל, אומר שהוא בהריון. רואה איך היא עונה.</li>
+    <li><b>3 דק', ההוכחה:</b> חנן, האתר, והדוח השבועי לדוגמה.</li>
+    <li><b>3 דק', ההצעה:</b> קודם החבילה הגבוהה, אחריה זו שמתאימה. שלושת מודלי המחיר.</li>
+    <li><b>2 דק', ביטול הסיכון ודחיפות:</b> הבטחת זמן התגובה, 2 מקומות מייסדים, עסק אחד בעיר.</li>
+    <li><b>2 דק', סגירה:</b> "מתחילים ביום ראשון? אני שולח לך קישור להקמה". שותקים ומחכים.</li>
+  </ol>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>אם לא סגר בשיחה</h3><ul><li>אותו יום: הצעה אישית ב-PDF עם השם, הדוח והמספרים שלו</li><li>יום 2: סרטון קצר של הדמו שלו עונה לשאלה שהוא שאל</li><li>יום 5: "יש לי מקום אחד למייסדים בתחום שלך עד יום חמישי"</li><li>יום 10: סיפור של לקוח דומה</li><li>יום 21: "סוגר את התיק שלך, רק לוודא שזה לא רלוונטי"</li></ul></div>
+    <div class="card"><h3>אחרי ה"כן", באותה שעה</h3><ul><li>קישור תשלום להקמה</li><li>הסכם קצר בוואטסאפ לחתימה בטלפון</li><li>טופס "ספרי לנו על הקליניקה" (מחירון, צוות, שעות)</li><li>הודעה מאריאל: "ברוכה הבאה, ביום ראשון ב-10:00 מתחילים"</li><li>באוויר תוך 7 ימים, או שהחודש הראשון עלינו</li></ul></div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section>
+  <span class="n">07</span>
+  <h2>15 התנגדויות ותשובות</h2>
+  <div class="obj"><b>"יקר לי"</b><span>"לעומת מה? כמה שווה לקוחה אחת? (מחכים) אז שתיים בחודש מכסות את זה. ואם זה בגלל תזרים, יש מודל לפי תוצאה."</span></div>
+  <div class="obj"><b>"אני עונה לבד"</b><span>"ב-22:40 בשבת? הבדיקה שלנו נענתה אחרי 14 שעות. זה לא ביקורת, זה בן אדם שמטפל כל היום."</span></div>
+  <div class="obj"><b>"יש לי מזכירה"</b><span>"מעולה, היא תעבוד פחות. אנחנו עונים בערב, בשבת ובזמן שהיא בשיחה, והיא מקבלת לקוחות מוכנים."</span></div>
+  <div class="obj"><b>"לקוחות לא אוהבים בוטים"</b><span>"תכתוב לה עכשיו ותגיד לי אם הרגשת בוט. ומי שרוצה בן אדם, מקבל אותך מיד."</span></div>
+  <div class="obj"><b>"מה אם היא תגיד שטות?"</b><span>"היא לא ממציאה מחיר, לא עונה על רפואה, ואתה מאשר כל נוסח לפני שהיא עולה. ויש בדיקה כל בוקר."</span></div>
+  <div class="obj"><b>"שמעתי שמטא חוסמת בוטים"</b><span>"מטא חוסמת עוזרי AI כלליים. עוזר של עסק מול הלקוחות שלו מותר בתנאים שלה, ואנחנו בחיבור הרשמי."</span></div>
+  <div class="obj"><b>"אני צריך לחשוב"</b><span>"בטח. על מה בדיוק? המחיר, האמון, או אם זה יעבוד אצלך?" (עונים על הדבר האמיתי)</span></div>
+  <div class="obj"><b>"צריך לדבר עם השותף"</b><span>"בוא נקבע 15 דקות עם שניכם מחר. אני אראה לו את הדמו שלכם."</span></div>
+  <div class="obj"><b>"ניסיתי משהו כזה ולא עבד"</b><span>"מה זה היה? (מקשיבים) רוב המערכות שולחות תפריט 1-2-3. כאן היא מדברת, קובעת ביומן ושולחת לך סיכום."</span></div>
+  <div class="obj"><b>"אין לי זמן להקים"</b><span>"20 דקות שיחה ותמונה של המחירון. את כל השאר אנחנו עושים."</span></div>
+  <div class="obj"><b>"מה עם הפרטיות של הלקוחות?"</b><span>"המידע לא משמש לאימון AI, ויש הסכם עיבוד מידע מסודר. שאלות רפואיות עוברות אלייך."</span></div>
+  <div class="obj"><b>"אני לא רוצה להתחייב"</b><span>"3 חודשים, כי בחודש הראשון רק לומדים. אחרי זה מחודש לחודש. והמספר תמיד שלך."</span></div>
+  <div class="obj"><b>"תשלח לי פרטים במייל"</b><span>"אשלח. רק כדי שאשלח את הנכון: מה הכי חשוב לך, יותר לקוחות חדשים או פחות ביטולים?"</span></div>
+  <div class="obj"><b>"המתחרה שלי עושה משהו דומה?"</b><span>"לא איתנו. אנחנו עובדים עם עסק אחד בכל תחום ואזור. אם תחכה, ייתכן שהוא יהיה הראשון."</span></div>
+  <div class="obj"><b>"זה נשמע טוב מדי"</b><span>"לכן יש הבטחה: אם בחודש הראשון לא ענינו ל-95% תוך דקה, החודש עלינו."</span></div>
+</section>
+
+<!-- 08 -->
+<section>
+  <span class="n">08</span>
+  <h2>אחרי ה"כן": שומרים ומגדילים</h2>
+  <p class="lead">לקוח שנשאר שנתיים שווה פי 8 מלקוח שעוזב אחרי 3 חודשים. כאן נמצא הכסף הגדול.</p>
+  <div class="grid2">
+    <div class="card"><h3>30 הימים הראשונים</h3><ul><li>יום 1: הודעת פתיחה מהבעלים ללקוחות ("יש לנו מענה 24/7")</li><li>יום 3: שיחה קצרה, מה מפריע</li><li>יום 7: הדוח הראשון, חוגגים כל תור</li><li>יום 30: שיחת תוצאות + בקשת עדות</li></ul></div>
+    <div class="card"><h3>מגדילים</h3><ul><li>חודש 2: קמפיין החזרת לקוחות (990 ₪, חד פעמי)</li><li>חודש 3: שדרוג ל"צמיחה" עם הנתונים שלו</li><li>סניף נוסף: +490 ₪</li><li>"מי עוד מכיר?" אחרי כל דוח טוב</li></ul></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section>
+  <span class="n">09</span>
+  <h2>המספרים</h2>
+  <table>
+    <tr><th>בשבוע</th><th class="num">כמה</th><th>מה יוצא מזה</th></tr>
+    <tr><td>בדיקות לקוח סמוי</td><td class="num">25</td><td>25 סיבות לפנות</td></tr>
+    <tr><td>שיחות טלפון + הודעות רשות</td><td class="num">100</td><td>~20 שמסכימים לראות</td></tr>
+    <tr><td>פניות מממומן, גוגל, רשתות, שותפים</td><td class="num">10-15</td><td>~8 חמים</td></tr>
+    <tr><td>דמו בשם העסק</td><td class="num">15</td><td>~8 שיחות סגירה</td></tr>
+    <tr class="tot"><td>סגירות</td><td class="num">1-2</td><td>14-20 לקוחות עד אפריל</td></tr>
+  </table>
+  <table style="margin-top:12px">
+    <tr><th>תרחיש באפריל</th><th>לקוחות</th><th class="num">בחודש</th></tr>
+    <tr><td>זהיר</td><td>3 קליניקות, 3 פלוס, 5 עונה, חנן</td><td class="num">~15,000 ₪</td></tr>
+    <tr class="tot"><td>היעד</td><td>4 קליניקות/שיניים, 4 פלוס, 6 עונה, חנן</td><td class="num">~20,600 ₪</td></tr>
+    <tr><td>חזק (עם סוכנות שותפה אחת)</td><td>+3 "צמיחה" ו-3 דרך שותפים</td><td class="num">~30,000 ₪</td></tr>
+  </table>
+  <p class="lead" style="margin-top:12px">הוצאות בחודש: ממומן 1,500-3,000 ₪, גוגל 900 ₪, Dualhook ו-AI בערך 100 ₪ ללקוח. מטרה: לקוח חדש בפחות מ-1,500 ₪ עלות השגה.</p>
+</section>
+
+<!-- 10 -->
+<section>
+  <span class="n">10</span>
+  <h2>16 השבועות</h2>
+  <div class="wk"><b>שבוע 1 (עכשיו)</b><span>רואה חשבון (עוסק פטור), מכונת דמו, רשימת 300 עסקים, 25 בדיקות ראשונות, חשבונות רשתות, הסכם לקוח לעורך דין</span></div>
+  <div class="wk"><b>שבועות 2-3</b><span>100 פניות בשבוע, ממומן וגוגל באוויר, 2 סוכנויות שיווק לשיחה, 2 הקליניקות הראשונות (מייסדות)</span></div>
+  <div class="wk"><b>שבועות 4-6</b><span>מחקר "כמה זמן לוקח לענות" יוצא לתקשורת, וובינר ראשון, תחום שני: מרפאות שיניים</span></div>
+  <div class="wk"><b>שבועות 7-10</b><span>שותף ראשון מביא לקוחות, תחום שלישי: מטבחים ושיפוצים, סיפורי הצלחה ראשונים באתר</span></div>
+  <div class="wk"><b>שבועות 11-16</b><span>מגדילים מה שעובד, מכפילים תקציב בערוץ הכי זול, שדרוגים ל"צמיחה", 20,000 ₪</span></div>
+</section>
+
+<!-- 11 -->
+<section>
+  <span class="n">11</span>
+  <h2>מה יכול להשתבש</h2>
+  <div class="warn"><b>עוסק פטור:</b> תקרה של בערך 120,000 ₪ בשנה. עוברים אותה במרץ. רואה חשבון השבוע, ומעבר לעוסק מורשה או חברה. אז המחירים "+ מע"מ".</div>
+  <div class="warn"><b>חוק הספאם:</b> בלי הודעות פרסום בלי הסכמה. טלפון, הודעת רשות אחת, ומי שאמר לא, לא פונים אליו שוב.</div>
+  <div class="warn"><b>פרטיות ומידע רפואי:</b> קליניקות ומרפאות מעבירות מידע רגיש. צריך הסכם עיבוד מידע ותנאי שימוש שעורך דין עבר עליהם, לפני הלקוח הראשון מהתחום.</div>
+  <div class="warn"><b>ערבויות:</b> "15 טיפולים" ו"לפי תוצאה" מחכות לאליה ולעורך דין. "זמן תגובה" בשליטה שלנו.</div>
+  <div class="warn"><b>עומס הקמות:</b> Claude מכין כל הקמה (הגדרות, נוסחים, בדיקות). אתם מדברים עם הלקוח. לא מקבלים יותר מ-2 הקמות בשבוע.</div>
+  <div class="warn"><b>מטא:</b> המספר האישי לפניות לא חורג מ-20 שיחות חדשות ביום, כדי שלא ייחסם.</div>
+</section>
+
+<!-- 12 -->
+<section>
+  <span class="n">12</span>
+  <h2>מה Claude בונה, לפי הסדר</h2>
+  <div class="ask"><ol class="steps" style="border:0">
+    <li><b>מכונת דמו:</b> שם עסק + קישור לאינסטגרם ← דמו בשם שלו תוך 15 דקות.</li>
+    <li><b>רשימת 300 עסקים:</b> קליניקות, מרפאות שיניים ומטבחים במרכז, עם מי מפרסם עכשיו.</li>
+    <li><b>מחולל דוח לקוח סמוי:</b> מכניסים זמנים ותשובות, יוצא דוח של עמוד אחד.</li>
+    <li><b>3 הצעות מחיר מעוצבות:</b> קליניקות, שיניים, שיפוצים, עם מחסנית הערך.</li>
+    <li><b>תסריט שיחה + 15 ההתנגדויות</b> בכרטיס אחד לטלפון.</li>
+    <li><b>מודעות חדשות</b> לכל תחום, וקמפיין גוגל.</li>
+    <li><b>תוכנית שותפים:</b> דף, הסכם קצר, ומעקב עמלות.</li>
+    <li><b>דפים באתר:</b> חבילות, "בדוק את העסק שלך", תוצאות.</li>
+    <li><b>הגדרת שיניים ושיפוצים</b> במערכת (מעקב אחרי הצעות מחיר). צריך "תעלה".</li>
+    <li><b>עדכון בוט המכירות</b> לחבילות החדשות. צריך "תעלה".</li>
+  </ol></div>
+</section>
+</main>
+<footer class="wrap">עונה ראשון · ספר המשחק · פנימי · השווי בשוק הוא הערכה שלנו · המחירים בלי מע"מ כל עוד אנחנו עוסק פטור</footer>
+</body>
+</html>
