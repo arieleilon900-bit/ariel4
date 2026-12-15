@@ -1,0 +1,34 @@
+name: Agency website (onerishon)
+
+# Publishes only the agency's own website (website-builder/clients/oneh-rishon-2027) to Cloudflare Pages.
+# Static files only. No bot, no WhatsApp, no messages. Nothing to do with Hanan's bot or the clinic bot.
+on:
+  push:
+    branches: [claude/bold-knuth-scehxs]
+    paths:
+      - 'website-builder/clients/oneh-rishon-2027/**'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create the Pages project (once)
+        run: npx -y wrangler@3 pages project create onerishon --production-branch main || echo "exists"
+      - name: Publish
+        run: npx -y wrangler@3 pages deploy website-builder/clients/oneh-rishon-2027 --project-name onerishon --branch main --commit-dirty=true
+      - name: Check the site answers
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://onerishon.pages.dev/ || true)
+            echo "try $i: $code"; [ "$code" = "200" ] && exit 0; sleep 10
+          done
+          echo "::warning::onerishon.pages.dev did not answer 200 yet (a new project can take a few minutes, or the name got a suffix: see the Publish step)"

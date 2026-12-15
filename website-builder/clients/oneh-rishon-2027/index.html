@@ -312,6 +312,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 .mcta.hide{transform:translateY(140%)}
 @media(max-width:760px){.mcta{display:block}}
 
+
+/* owner phone: what she gets */
+.owner{background:var(--bone2)}
+.owner .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:60px}
+.wa-card{border-radius:26px;background:#DED3C5;padding:18px;box-shadow:0 30px 60px -30px rgba(29,23,20,.35)}
+.wa-card .h{display:flex;justify-content:space-between;font-size:13px;color:var(--inkdim);padding:2px 6px 12px}
+.wa-card .h b{color:var(--ink);font-weight:700}
+.wa-msg{background:#DCF8C6;border-radius:14px;border-top-right-radius:4px;padding:14px 16px 24px;font-size:15px;line-height:1.55;color:#1b1b1b;white-space:pre-line;position:relative}
+.wa-msg em{position:absolute;left:12px;bottom:6px;font-style:normal;font-family:var(--mono);font-size:11px;color:#7a8a72}
+.wa-card p.cap{font-size:15px;color:var(--ink);padding:16px 6px 4px;font-weight:600}
+@media(max-width:900px){.owner .grid{grid-template-columns:minmax(0,1fr)}}
+/* founders */
+.founders{background:var(--bone2)}
+.founders .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);margin-top:50px;align-items:start}
+.founders .letter{font-family:var(--display);font-size:clamp(26px,2.4vw,34px);line-height:1.3}
+.founders .letter p+p{margin-top:20px}
+.founders .sig{margin-top:30px;font-size:16px;color:var(--inkdim)}
+.founders .sig b{display:block;font-family:var(--display);font-size:34px;color:var(--ink);font-weight:400}
+.promise{list-style:none;border-top:1px solid var(--line)}
+.promise li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.promise li span{font-family:var(--mono);color:var(--rose2);font-size:14px;padding-top:4px}
+.promise li b{display:block;font-size:19px}
+.promise li small{display:block;color:var(--inkdim);font-size:15px;margin-top:4px}
+@media(max-width:900px){.founders .grid{grid-template-columns:minmax(0,1fr)}}
+/* hero video */
+.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.9) contrast(1.05);opacity:0;transition:opacity 1.4s}
+.hero-img video.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero-img video{display:none}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal],.lines .l>span{opacity:1;transform:none}}
 </style>
 </head>
@@ -339,6 +368,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
       <li><a href="#try">לנסות בעצמך</a></li>
       <li><a href="#calc">מחשבון</a></li>
       <li><a href="#price">מחיר</a></li>
+      <li><a href="#about">מי אנחנו</a></li>
       <li><a href="#faq">שאלות</a></li>
     </ul>
     <a class="btn sm" data-magnetic data-wa="היי, אשמח לבדיקה חינם לקליניקה שלי" href="#">בדיקה חינם</a>
@@ -349,7 +379,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-img" id="heroPx"><img src="hero.jpg" srcset="hero-sm.jpg 900w, hero.jpg 1800w" sizes="100vw" alt="חדר טיפולים בקליניקה, אור רך"></div>
+  <div class="hero-img" id="heroPx"><img src="hero.jpg" srcset="hero-sm.jpg 900w, hero.jpg 1800w" sizes="100vw" alt="חדר טיפולים בקליניקה, אור רך"><video id="heroVid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="wrap">
     <h1 id="h1" class="lines" data-reveal><span class="l"><span>היא כתבה</span></span><span class="l"><span>ב-<em class="num" style="font-family:var(--display)">22:40</em>.</span></span><span class="l"><span>ענינו תוך 6 שניות.</span></span></h1>
     <div class="hero-row">
@@ -419,6 +449,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
       <article class="eng"><div><span class="n">מנוע 02</span><h3>תזכורות וביטולים שמתמלאים לבד</h3><p>יום לפני: תזכורת עם שלושה כפתורים. מי שמבטלת משחררת שעה, והשעה מוצעת מיד לממתינות. מי שלוחצת ראשונה מקבלת.</p></div><div class="vis"><span class="pill">מגיעה ✓</span><span class="pill">לבטל</span><span class="pill">לשנות מועד</span><span class="pill go"><b>3 דק׳</b> עד שהביטול התמלא</span></div></article>
       <article class="eng"><div><span class="n">מנוע 03</span><h3>לקוחות ותיקות חוזרות</h3><p>שולחים לנו את קובץ האקסל מהתוכנה שלך. מי שלא הגיעה חצי שנה ואישרה לקבל הודעות, מקבלת הודעה אישית בשמך. בגלים קטנים, ועוצרת לבד אם צריך.</p></div><div class="vis"><span class="pill">"היי דנה, מתגעגעות 🙂"</span><span class="pill go"><b>כן, אשמח</b> ← תור</span></div></article>
       <article class="eng"><div><span class="n">מנוע 04</span><h3>בוקר, אחרי טיפול, וראשון</h3><p>07:30 רשימת התורים להיום. אחרי טיפול: הוראות, הזמנה לטיפול הבא בסדרה ובקשת ביקורת בגוגל. בראשון: כמה כסף המערכת הכניסה.</p></div><div class="vis"><span class="pill"><b>07:30</b> התורים להיום</span><span class="pill">⭐ ביקורת בגוגל</span><span class="pill go"><b>₪</b> דוח שבועי</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER: what lands on her phone -->
+<section class="cover sec owner" id="owner" aria-labelledby="howner">
+  <div class="wrap">
+    <div class="kick">מה מגיע אלייך</div>
+    <h2 id="howner" class="lines" data-reveal><span class="l"><span>את לא בודקת כלום.</span></span><span class="l"><span>הכל מגיע אלייך.</span></span></h2>
+    <p class="sub">שלוש הודעות בוואטסאפ, בדיוק בפורמט שהמערכת שולחת. השמות והמספרים כאן לדוגמה.</p>
+    <div class="grid">
+      <div class="wa-card" data-reveal><div class="h"><b>עונה ראשון</b><span>ברגע שנקבע</span></div>
+        <div class="wa-msg">📅 <b>תור חדש נקבע</b>
+נועה ל. · הסרת שיער, בית שחי
+רביעי 17/12 ב-17:30
+טלפון: 050-0000000
+לביטול: בטל 4821<em>22:41</em></div><p class="cap">כל תור חדש, בזמן אמת</p></div>
+      <div class="wa-card" data-reveal><div class="h"><b>עונה ראשון</b><span>כל בוקר</span></div>
+        <div class="wa-msg">☀️ <b>בוקר טוב! התורים להיום (6)</b>
+✅ 09:00 שירה כ. · טיפול פנים
+✅ 10:30 מאיה א. · ייעוץ
+▫️ 12:00 דנה ל. · רגליים מלאות
+✅ 14:00 רותם ש. · בית שחי
+✅ 17:30 נועה ל. · בית שחי
+
+✅ אישרה הגעה · ▫️ עוד לא אישרה<em>07:30</em></div><p class="cap">היום שלך, לפני הקפה</p></div>
+      <div class="wa-card" data-reveal><div class="h"><b>עונה ראשון</b><span>כל יום ראשון</span></div>
+        <div class="wa-msg">📊 <b>השבוע בקליניקה</b>
+
+💰 <b>בערך 9,840 ₪ ביומן</b> מ-14 תורים שהמערכת קבעה
+• 8 מפניות חדשות
+• 3 מלקוחות ישנות שחזרו
+• 3 ביטולים שמולאו מרשימת המתנה
+🌙 11 פניות נענו מחוץ לשעות הפעילות
+⭐ 6 בקשות ביקורת בגוגל<em>09:00</em></div><p class="cap">כמה כסף היא הכניסה, בשקלים</p></div>
     </div>
   </div>
 </section>
@@ -551,6 +616,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   </div>
 </section>
 
+<!-- FOUNDERS -->
+<section class="cover sec founders" id="about" aria-labelledby="habout">
+  <div class="wrap">
+    <div class="kick">מי אנחנו</div>
+    <h2 id="habout" class="lines" data-reveal><span class="l"><span>שני שותפים.</span></span><span class="l"><span>טלפון אחד שעונה.</span></span></h2>
+    <div class="grid">
+      <div class="letter" data-reveal>
+        <p>התחלנו ממנעולן אחד בנתניה, שהפסיד עבודות כי היה על סולם כשלקוחות כתבו לו.</p>
+        <p>היום המערכת עונה לכל הלקוחות שלו, ואנחנו בונים את אותו הדבר לקליניקות: כל הודעה נענית, כל שעה פנויה מתמלאת.</p>
+        <div class="sig"><b>אריאל</b>והשותף, עונה ראשון</div>
+      </div>
+      <ul class="promise" data-reveal>
+        <li><span>01</span><div><b>יש לך טלפון של בן אדם</b><small>שאלה, תקלה או שינוי: כותבת לנו, ולא לתמיכה אוטומטית.</small></div></li>
+        <li><span>02</span><div><b>כל נוסח עובר דרכך</b><small>לפני שהיא עונה ללקוחה הראשונה, את קוראת ומאשרת.</small></div></li>
+        <li><span>03</span><div><b>בודקים אותה כל בוקר</b><small>בדיקה אוטומטית של החיבור וההודעות, לפני שאת קמה.</small></div></li>
+        <li><span>04</span><div><b>אפשר לעצור בכל רגע</b><small>אחרי 3 החודשים הראשונים, מחודש לחודש. המספר והלקוחות נשארים שלך.</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="cover sec faq" id="faq" aria-labelledby="hfaq">
   <div class="wrap grid">
@@ -645,6 +731,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   ctxA.addEventListener('click', function(){ ctxA.href = wa('היי, ניסיתי את המזכירה באתר' + (ctx.length ? ' (כתבתי לה: "' + ctx.slice(-1)[0] + '")' : '') + ' ואני רוצה כזו בקליניקה שלי'); });
   ctxA.href = wa('היי, ניסיתי את המזכירה באתר ואני רוצה כזו בקליניקה שלי');
 
+
+  /* hero video: only on decent connections, after the page is up */
+  (function(){ var v = document.getElementById('heroVid'), c = navigator.connection;
+    if (!v || reduce || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+    addEventListener('load', function(){ setTimeout(function(){ v.src = innerWidth < 760 ? 'hero-sm.mp4' : 'hero.mp4'; v.addEventListener('canplay', function(){ v.play().then(function(){ v.classList.add('on'); }).catch(function(){}); }, {once:true}); v.load(); }, 600); });
+  })();
   /* ---- calculator ---- */
   var $ = function(id){ return document.getElementById(id); }, meter = $('meter');
   meter.innerHTML = new Array(21).join('<i></i>');
