@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>עונה ראשון</title>
+<meta name="claude:search" content="אתר של סוכנות עונה ראשון: מערכת וואטסאפ עם AI לקליניקות לייזר ואסתטיקה שעונה לכל פנייה תוך שניות, קובעת תורים, ממלאת ביטולים ומחזירה לקוחות. בעמוד יש מרוץ בין שני טלפונים, יום שלם בקליניקה לפי שעון, מחשבון הכנסה שהולכת לאיבוד, הדגמת שיחות, מחיר ושאלות נפוצות. עיצוב בשזיף עמוק, ורוד עדין וירוק של הודעה שנענתה.">
+<meta name="description" content="עונה ראשון: מזכירה בוואטסאפ לקליניקות לייזר ואסתטיקה. עונה לכל לקוחה תוך שניות, קובעת ביומן, ממלאת ביטולים מרשימת המתנה ומחזירה לקוחות ותיקות. 500 ₪ הקמה, 2,500 ₪ בחודש.">
+<meta name="theme-color" content="#2B0F23">
+<meta property="og:title" content="עונה ראשון | היומן המלא לקליניקות">
+<meta property="og:description" content="הלקוחה כתבה ב-22:40. אנחנו ענינו לה אחרי 6 שניות וקבענו לה תור.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B0F23'/%3E%3Ccircle cx='32' cy='35' r='18' fill='none' stroke='%2334D27B' stroke-width='5'/%3E%3Cpath d='M32 35V24M27 10h10' stroke='%2334D27B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--plum:#2B0F23;--plum2:#3D1733;--wine:#6E2350;--blush:#F7E6EB;--paper:#FFFBFA;--ink:#22121C;--mute:#6E5A66;--line:#EAD7DE;--go:#34D27B;--go-ink:#0B3D22;--lost:#E0475E;--gold:#E9C49A;
+--d:'Frank Ruhl Libre',Georgia,serif;--b:'IBM Plex Sans Hebrew',Arial,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--b);overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.band{padding-block:clamp(56px,8vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:1.05;letter-spacing:-.5px}
+h2{font-size:clamp(34px,5vw,58px);max-width:18ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:58ch;margin-top:18px}
+.num{font-family:var(--m);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;border-radius:6px;background:var(--go);color:var(--go-ink);font-weight:700;font-size:18px;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(52,210,123,.35)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:22px;height:22px}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.ghost:hover{box-shadow:none}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(43,15,35,.92);backdrop-filter:saturate(1.4) blur(10px);color:#fff;padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--plum);z-index:21}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--d);font-weight:900;font-size:24px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;opacity:.8}
+nav a:hover{opacity:1}
+header .btn{min-height:44px;padding:9px 18px;font-size:16px}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden;padding-top:clamp(40px,6vw,88px)}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(closest-side,rgba(233,196,154,.16),transparent);pointer-events:none}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,5.6vw,78px)}
+.hero h1 span{display:block;color:var(--gold);font-weight:500}
+.hero .lead{color:#E4CFD9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero small{display:block;margin-top:16px;color:#B99AAA;font-size:14px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ph{background:#120710;border-radius:34px;padding:10px;box-shadow:0 0 0 1.5px #4d2443,0 40px 80px rgba(0,0,0,.45)}
+.scr{background:#EFE7DE;border-radius:26px;overflow:hidden;height:min(560px,70vh);min-height:440px;display:flex;flex-direction:column}
+.bar{background:#5B2346;color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+.bar i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F7C9DB,var(--gold));flex:none}
+.bar b{font-size:15px;display:block;line-height:1.2}
+.bar small{font-size:12px;opacity:.75}
+.feed{flex:1;padding:14px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.msg{max-width:88%;padding:8px 11px 18px;border-radius:12px;font-size:14px;line-height:1.4;position:relative;color:#1b1b1b;animation:pop .5s var(--ease) both}
+.msg em{position:absolute;bottom:3px;left:9px;font-size:10px;color:#8a8a8a;font-style:normal;font-family:var(--m)}
+.msg.c{background:#fff;align-self:flex-start;border-top-right-radius:3px}
+.msg.b{background:#D9FDD3;align-self:flex-end;border-top-left-radius:3px}
+.msg.sys{align-self:center;background:#FFF3C4;font-size:12px;padding:5px 10px;border-radius:8px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.clock{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;color:#fff;padding-inline:6px}
+.clock span{font-size:13px;color:#C9AFBD}
+.clock b{font-family:var(--m);font-size:26px}
+.ph.us .clock b{color:var(--go)}
+.ph.them .clock b{color:#FF8C9C}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;margin:0 6px 10px}
+.ph.us .tag{background:var(--go);color:var(--go-ink)}
+.ph.them .tag{background:#4d2443;color:#F3D3DD}
+.replay{margin-top:16px;background:none;border:0;color:#E4CFD9;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
+@media(max-width:560px){.race{grid-template-columns:minmax(0,1fr)}.scr{height:400px;min-height:0}}
+
+/* proof strip */
+.strip{background:var(--blush);padding-block:26px}
+.strip .in{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;font-size:16px}
+.strip b{font-family:var(--d);font-size:22px;color:var(--wine)}
+
+/* day */
+.day .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px)}
+.day .side{position:sticky;top:110px;align-self:start}
+.big{font-family:var(--m);font-weight:600;font-size:clamp(64px,10vw,140px);line-height:1;color:var(--wine);margin-top:28px;transition:color .4s}
+.big small{display:block;font-family:var(--b);font-size:16px;font-weight:600;color:var(--mute);margin-top:10px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding-block:28px;border-top:1px solid var(--line);opacity:.45;transition:opacity .6s var(--ease)}
+.ev.on{opacity:1}
+.ev .t{font-family:var(--m);font-weight:600;font-size:20px;color:var(--wine)}
+.ev h3{font-size:26px;margin-bottom:6px}
+.ev p{color:var(--mute)}
+.ev .chip{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:4px;background:var(--blush);color:var(--wine)}
+@media(max-width:860px){.day .in{grid-template-columns:minmax(0,1fr)}.day .side{position:static}.ev{opacity:1}.big{display:none}}
+
+/* calculator */
+.calc{background:var(--plum2);color:#fff}
+.calc .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.calc .lead{color:#D9C2CE}
+.f{margin-top:26px}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+.f label output{font-family:var(--m);color:var(--gold)}
+.f input{width:100%;margin-top:10px;accent-color:var(--go);height:28px}
+.res{background:var(--plum);border-radius:8px;padding:clamp(24px,4vw,44px);box-shadow:inset 0 0 0 1px #5a2a4d}
+.res p{color:#D9C2CE}
+.res .loss{font-family:var(--m);font-size:clamp(48px,7vw,84px);font-weight:600;color:#FF8C9C;line-height:1.05;margin:8px 0 4px}
+.res .yr{font-size:18px}
+.res .yr b{font-family:var(--m);color:#fff}
+.res .bar2{height:14px;background:#4d2443;border-radius:3px;margin-top:22px;overflow:hidden;display:flex}
+.res .bar2 span{display:block;height:100%;background:var(--go);transition:width .6s var(--ease)}
+.res .bar2 span+span{background:#FF8C9C}
+.res .key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#D9C2CE;margin-top:8px}
+.res .note{font-size:13px;color:#A98A9B;margin-top:18px}
+@media(max-width:860px){.calc .in{grid-template-columns:minmax(0,1fr)}}
+
+/* demo */
+.demo .in>p{margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.tabs button{font:inherit;font-weight:600;font-size:15px;min-height:46px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.stage .ph{box-shadow:0 0 0 1.5px #d6c0c9,0 30px 60px rgba(43,15,35,.18)}
+.stage .scr{height:520px}
+.why h3{font-size:30px;margin-bottom:12px}
+.why p{color:var(--mute);margin-bottom:14px}
+.why ul{list-style:none;margin-top:10px}
+.why li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.why li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--go);margin-top:8px}
+.why .muted{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+/* report */
+.report{background:var(--blush)}
+.report .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.paper{background:#fff;border-radius:8px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px rgba(110,35,80,.14);transform:rotate(-1.2deg)}
+.paper h4{font-family:var(--d);font-size:24px;margin-bottom:4px}
+.paper .sub{font-size:13px;color:var(--mute);margin-bottom:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-top:1px dashed var(--line);font-size:15px}
+.row b{font-family:var(--m)}
+.row.tot{border-top:2px solid var(--ink);font-weight:700;font-size:17px}
+.row.tot b{color:var(--wine);font-size:22px}
+.paper .ex{font-size:12px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.report .in{grid-template-columns:minmax(0,1fr)}.paper{transform:none}}
+
+/* live */
+.live .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+.quote{font-family:var(--d);font-size:clamp(26px,3.2vw,40px);line-height:1.25;font-weight:500}
+.facts{display:grid;gap:0}
+.facts div{padding:18px 0;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:var(--m);font-size:30px;color:var(--wine);line-height:1.1}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.live .in{grid-template-columns:minmax(0,1fr)}}
+
+/* price */
+.price{background:var(--plum);color:#fff}
+.price .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.price .lead{color:#D9C2CE}
+.card{background:#fff;color:var(--ink);border-radius:8px;padding:clamp(24px,4vw,44px)}
+.card .amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .amt b{font-family:var(--m);font-size:clamp(48px,6vw,72px);font-weight:600;color:var(--wine);line-height:1}
+.card .amt span{color:var(--mute)}
+.card .setup{margin-top:6px;font-weight:600}
+.card ul{list-style:none;margin:22px 0}
+.card li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.card .small{font-size:13px;color:var(--mute);margin-top:12px}
+.card .btn{width:100%;justify-content:center}
+.offer{margin-top:28px;border-inline-start:4px solid var(--gold);padding:6px 18px;color:#F1DDE6}
+.cmp{margin-top:30px;width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:start;padding:10px 8px;border-bottom:1px solid #5a2a4d}
+.cmp th{color:#C9AFBD;font-weight:600}
+.cmp td:last-child{font-family:var(--m)}
+@media(max-width:860px){.price .in{grid-template-columns:minmax(0,1fr)}}
+
+/* trust */
+.trust .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:40px}
+.trust .grid div{padding:22px 0;border-top:1px solid var(--line)}
+.trust h3{font-size:22px;margin-bottom:6px}
+.trust p{color:var(--mute);font-size:16px}
+@media(max-width:760px){.trust .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{background:var(--blush)}
+.ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;counter-reset:s}
+.ol div{position:relative;padding-top:56px}
+.ol div::before{counter-increment:s;content:"יום " counter(s);position:absolute;top:0;right:0;font-family:var(--m);font-weight:600;font-size:14px;background:var(--plum);color:#fff;padding:5px 10px;border-radius:4px}
+.ol div:nth-child(2)::before{content:"יום 2"}
+.ol div:nth-child(3)::before{content:"יום 3-6"}
+.ol div:nth-child(4)::before{content:"יום 7"}
+.ol h3{font-size:22px;margin-bottom:8px}
+.ol p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ol{grid-template-columns:minmax(0,1fr)}}
+
+/* us */
+.us2 .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.us2 p{margin-bottom:16px;font-size:18px}
+.sign{font-family:var(--d);font-size:28px;color:var(--wine)}
+.also{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px}
+.also h3{font-size:24px;margin-bottom:8px}
+.also p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.us2 .in{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq details{border-top:1px solid var(--line);padding-block:4px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:600;font-size:19px;min-height:64px;padding-block:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--m);font-size:26px;color:var(--wine);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding-bottom:20px;max-width:70ch}
+.faq .in{max-width:880px}
+
+/* end */
+.end{background:var(--plum);color:#fff;text-align:center}
+.end h2{margin:0 auto;max-width:16ch}
+.end .lead{color:#D9C2CE;margin-inline:auto}
+.end .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.end .tel{margin-top:22px;color:#C9AFBD;font-size:15px}
+footer{background:#1E0A18;color:#A98A9B;font-size:14px;padding-block:30px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.wa{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--go);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.wa svg{width:32px;height:32px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#top" aria-label="עונה ראשון">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20" fill="none" stroke="#34D27B" stroke-width="5"/><path d="M32 36V24M26 9h12" stroke="#34D27B" stroke-width="5" stroke-linecap="round"/></svg>
+      עונה ראשון
+    </a>
+    <nav aria-label="ניווט">
+      <a href="#day">מה זה עושה</a>
+      <a href="#calc">מחשבון</a>
+      <a href="#demo">הדגמה</a>
+      <a href="#price">מחיר</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <a class="btn" data-wa="היי, אשמח לבדיקה חינם לקליניקה שלי" href="#">לבדיקה חינם</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero band" aria-labelledby="h1">
+  <div class="in">
+    <div>
+      <h1 id="h1">הלקוחה כתבה ב-22:40.<span>מי עונה לה ראשון, קובע לה תור.</span></h1>
+      <p class="lead">עונה ראשון מחברים לוואטסאפ של הקליניקה מזכירה עם AI. היא עונה לכל פנייה תוך שניות, קובעת ביומן שלך, ממלאת ביטולים מרשימת המתנה ומחזירה לקוחות שלא הגיעו חצי שנה. את מקבלת בבוקר רשימה של התורים להיום, ובראשון דוח בשקלים.</p>
+      <div class="acts">
+        <a class="btn" data-wa="היי, אשמח לבדיקה חינם לקליניקה שלי" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>בדיקה חינם בוואטסאפ</a>
+        <a class="btn ghost" href="#demo">לראות שיחה אמיתית</a>
+      </div>
+      <small>הבדיקה: אנחנו שולחים פנייה לקליניקה שלך כמו לקוחה רגילה, מודדים כמה זמן לקח לענות, ושולחים לך את התוצאה. בלי התחייבות.</small>
+    </div>
+
+    <div>
+      <div class="race" aria-label="הדגמה: שני טלפונים מקבלים אותה הודעה">
+        <div class="ph us">
+          <span class="tag">עם עונה ראשון</span>
+          <div class="scr"><div class="bar"><i></i><div><b>קליניקת אור</b><small>מענה מיידי</small></div></div><div class="feed" id="fUs"></div></div>
+          <div class="clock"><span>זמן עד תשובה</span><b id="cUs">00:00</b></div>
+        </div>
+        <div class="ph them">
+          <span class="tag">בלי</span>
+          <div class="scr"><div class="bar"><i></i><div><b>קליניקה אחרת</b><small>בטיפול</small></div></div><div class="feed" id="fThem"></div></div>
+          <div class="clock"><span>זמן עד תשובה</span><b id="cThem">00:00</b></div>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">להריץ שוב</button> <span style="font-size:13px;color:#B99AAA">הדגמה. הקליניקות והשמות לדוגמה.</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip band" aria-label="עובדות">
+  <div class="in">
+    <span><b>24/7</b> גם בשבת בלילה, ולא שולחת הודעות יזומות בשבת</span>
+    <span><b>וואטסאפ רשמי</b> דרך החיבור העסקי של מטא</span>
+    <span><b>בעברית</b> ובאנגלית, ערבית ורוסית</span>
+  </div>
+</div>
+
+<section class="day band" id="day" aria-labelledby="hday">
+  <div class="in">
+    <div class="side">
+      <h2 id="hday">יום אחד בקליניקה, כשמישהי עונה תמיד.</h2>
+      <p class="lead">ארבעה מנועים שעובדים ביחד. את רואה רק את התוצאה: יומן מלא והודעה קצרה כשצריך אותך.</p>
+      <div class="big" aria-hidden="true"><span id="bigT">07:30</span><small id="bigL">רשימת הבוקר</small></div>
+    </div>
+    <div id="events"></div>
+  </div>
+</section>
+
+<section class="calc band" id="calc" aria-labelledby="hcalc">
+  <div class="in">
+    <div>
+      <h2 id="hcalc">כמה כסף הולך היום למכון ממול?</h2>
+      <p class="lead">שלושה מספרים מהקליניקה שלך. החשבון מתעדכן מיד.</p>
+      <div class="f"><label for="leads">פניות חדשות בשבוע <output id="oLeads"></output></label><input id="leads" type="range" min="5" max="120" step="1" value="25"></div>
+      <div class="f"><label for="lost">כמה מהן לא נענות בזמן <output id="oLost"></output></label><input id="lost" type="range" min="5" max="60" step="1" value="20"></div>
+      <div class="f"><label for="val">שווי לקוחה חדשה (סדרת טיפולים) <output id="oVal"></output></label><input id="val" type="range" min="300" max="6000" step="100" value="1800"></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <p>הולך לאיבוד בכל חודש, בערך</p>
+      <div class="loss num" id="loss">0 ₪</div>
+      <div class="yr">בשנה: <b class="num" id="year">0 ₪</b></div>
+      <div class="bar2" aria-hidden="true"><span id="bKeep"></span><span id="bLost"></span></div>
+      <div class="key"><span>ירוק: פניות שנענו</span><span>אדום: פניות שהלכו</span></div>
+      <p class="note">זו הערכה לפי המספרים שהזנת, לא הבטחה. בבדיקה החינמית אנחנו מודדים את זמן התגובה האמיתי שלך.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo band" id="demo" aria-labelledby="hdemo">
+  <div class="in">
+    <h2 id="hdemo">ככה זה נשמע בוואטסאפ.</h2>
+    <p class="lead">שיחות לדוגמה שנכתבו לפי שיחות בדיקה של המערכת עם AI אמיתי. הקליניקה והשמות לדוגמה.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="stage">
+      <div class="ph"><div class="scr"><div class="bar"><i></i><div><b>קליניקת אור</b><small>מענה מיידי</small></div></div><div class="feed" id="fDemo"></div></div></div>
+      <div class="why" id="why"></div>
+    </div>
+  </div>
+</section>
+
+<section class="report band" aria-labelledby="hrep">
+  <div class="in">
+    <div>
+      <h2 id="hrep">כל יום ראשון: כמה כסף המערכת הכניסה.</h2>
+      <p class="lead">לא "הודעות שנשלחו". שקלים. כמה תורים נקבעו דרך הוואטסאפ, כמה ביטולים התמלאו, כמה לקוחות ותיקות חזרו, ומה זה שווה לפי המחירון שלך.</p>
+    </div>
+    <div class="paper" aria-label="דוח שבועי לדוגמה">
+      <h4>הדוח השבועי של קליניקת אור</h4>
+      <div class="sub">7-13 בדצמבר · נשלח בוואטסאפ ביום ראשון ב-09:00</div>
+      <div class="row"><span>תורים חדשים שנקבעו בוואטסאפ</span><b>14</b></div>
+      <div class="row"><span>מתוכם בערב ובלילה</span><b>6</b></div>
+      <div class="row"><span>ביטולים שהתמלאו מרשימת ההמתנה</span><b>3</b></div>
+      <div class="row"><span>לקוחות ותיקות שחזרו</span><b>4</b></div>
+      <div class="row"><span>לא הגיעו (אחרי תזכורת)</span><b>1</b></div>
+      <div class="row tot"><span>שווי לפי המחירון</span><b class="num">8,640 ₪</b></div>
+      <p class="ex">מספרים לדוגמה בלבד.</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps band" aria-labelledby="hsteps">
+  <div class="in">
+    <h2 id="hsteps">שבוע אחד מהשיחה הראשונה עד שזה עובד.</h2>
+    <div class="ol">
+      <div><h3>שיחה של 20 דקות</h3><p>טיפולים, מחירון, מטפלות, שעות, ואיך את מדברת עם לקוחות. את זה המערכת לומדת.</p></div>
+      <div><h3>חיבור המספר</h3><p>מחברים את הוואטסאפ הקיים שלך. את ממשיכה לענות מהטלפון כרגיל, ומתי שאת עונה בעצמך המערכת שותקת.</p></div>
+      <div><h3>בדיקות</h3><p>אנחנו כותבים לה כמו לקוחות אמיתיות: שאלות מחיר, הריון, ביטול, תלונה. את מאשרת כל נוסח.</p></div>
+      <div><h3>באוויר</h3><p>מהיום הזה כל פנייה נענית. בבוקר מגיעה רשימת התורים, ובראשון הדוח הראשון.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="live band" aria-labelledby="hlive">
+  <div class="in">
+    <div>
+      <h2 id="hlive">זה כבר עובד אצל עסק אמיתי.</h2>
+      <p class="quote" style="margin-top:26px">מנעולן מנתניה. מאז 21 באוקטובר 2026 המערכת שלנו עונה לכל לקוח שכותב לו, מסדרת את הפרטים, ושולחת לו סיכום אחד במייל.</p>
+      <p class="lead">היא גם שולחת ללקוחות את הקבלות לבד, ומבקשת ביקורת בגוגל אחרי עבודה. כל בוקר אנחנו מקבלים דוח בדיקה, כדי לדעת שהכל תקין לפני שהוא קם.</p>
+    </div>
+    <div class="facts">
+      <div><b class="num">2,055</b><span>אנשי קשר שמורים בטלפון שלו. להם המערכת לא עונה, הוא מדבר איתם בעצמו</span></div>
+      <div><b>כל יום</b><span>בדיקה אוטומטית של החיבור, המיילים והתבניות</span></div>
+      <div><b>מייל אחד</b><span>לכל פנייה, בעברית, עם כל מה שהלקוח אמר</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="price band" id="price" aria-labelledby="hprice">
+  <div class="in">
+    <div>
+      <h2 id="hprice">מחיר אחד. בלי הפתעות.</h2>
+      <p class="lead">מזכירה בחצי משרה עולה בישראל בסביבות 4,000 ₪ בחודש, ועונה רק בשעות העבודה. המערכת עונה כל הזמן, בכל השפות, ולא שוכחת לשלוח תזכורת.</p>
+      <div class="offer">לשתי הקליניקות הראשונות שמצטרפות: חודש ראשון בחצי מחיר, תמורת עדות קצרה אם אתן מרוצות.</div>
+      <div style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th>מה צריך כדי לא לפספס פניות</th><th>בערך בחודש</th></tr></thead>
+        <tbody>
+          <tr><td>מזכירה בחצי משרה</td><td>4,000 ₪</td></tr>
+          <tr><td>לקוחה אחת שהלכה למכון אחר (סדרה)</td><td>1,800 ₪</td></tr>
+          <tr><td>עונה ראשון</td><td>2,500 ₪</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="font-size:13px;color:#A98A9B;margin-top:10px">עלות המזכירה היא הערכה לפי שכר מינימום ועלויות מעסיק. שווי הסדרה הוא דוגמה.</p>
+    </div>
+    <div class="card">
+      <div class="amt"><b class="num">2,500 ₪</b><span>לחודש</span></div>
+      <div class="setup">הקמה: 500 ₪ · התחייבות ל-3 חודשים · שנה מראש: 12 חודשים במחיר 10</div>
+      <ul>
+        <li>מענה לכל פנייה בוואטסאפ תוך שניות, 24/7</li>
+        <li>קביעת תורים ביומן (גוגל או יומן פנימי), כמה מטפלות ומכשירים</li>
+        <li>שאלות התאמה לפני טיפול ראשון, ושאלה רפואית עוברת אלייך</li>
+        <li>תזכורות עם כפתורים: מגיעה, לבטל, לשנות מועד</li>
+        <li>רשימת המתנה שממלאת ביטולים לבד</li>
+        <li>החזרת לקוחות ותיקות מקובץ האקסל שלך, רק למי שהסכימה לקבל</li>
+        <li>שיחה שלא נענתה הופכת להודעת וואטסאפ</li>
+        <li>הוראות אחרי טיפול, הזמנה לטיפול הבא, בקשת ביקורת בגוגל</li>
+        <li>רשימת בוקר ודוח שבועי בשקלים</li>
+      </ul>
+      <a class="btn" data-wa="היי, אשמח לשמוע על החבילה לקליניקה" href="#">לדבר איתנו בוואטסאפ</a>
+      <p class="small">אנחנו עוסק פטור: המחיר סופי, בלי מע"מ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust band" aria-labelledby="htrust">
+  <div class="in">
+    <h2 id="htrust">מה המערכת לא תעשה אף פעם.</h2>
+    <div class="grid">
+      <div><h3>לא תמציא מחיר או שעה</h3><p>מחירים רק מהמחירון שלך. שעות רק ממה שבאמת פנוי ביומן, ונבדק שוב ברגע הקביעה.</p></div>
+      <div><h3>לא תענה על שאלה רפואית</h3><p>הריון, תרופות, תגובה אחרי טיפול: עובר אלייך מיד, ודחוף מסומן כדחוף.</p></div>
+      <div><h3>לא תתערב כשאת עונה</h3><p>כתבת ללקוחה בעצמך? המערכת שותקת בשיחה הזו.</p></div>
+      <div><h3>לא תשלח פרסום בלי הסכמה</h3><p>לפי חוק הספאם. מי שכותבת "הסר" לא מקבלת יותר כלום, וזה נבדק בקוד ולא רק ב-AI.</p></div>
+      <div><h3>לא תכתוב בשבת או בלילה</h3><p>תזכורות והודעות יזומות רק בשעות סבירות, לא בשבת ולא בחג. עונה רק למי שפנתה.</p></div>
+      <div><h3>לא תעמיד פנים שהיא בן אדם</h3><p>מי ששואלת מקבלת תשובה כנה, ותמיד אפשר לבקש לדבר איתך.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="us2 band" aria-labelledby="hus">
+  <div class="in">
+    <div>
+      <h2 id="hus">מי אנחנו.</h2>
+      <p style="margin-top:22px">אנחנו שני שותפים שבונים מערכות וואטסאפ לעסקים קטנים בישראל. התחלנו מבעלי מקצוע, ראינו כמה לקוחות הולכים לאיבוד רק כי לא ענו להם בזמן, ובנינו את מה שהיינו רוצים שיהיה לנו.</p>
+      <p>אנחנו לא מוכרים תוכנה ונעלמים. כל מערכת נבדקת כל בוקר, ואם משהו לא תקין אנחנו יודעים לפני שאת יודעת.</p>
+      <p class="sign">אריאל</p>
+    </div>
+    <div class="also">
+      <h3>לא קליניקה?</h3>
+      <p>אותה מערכת עובדת גם לבעלי מקצוע: מנעולנים, אינסטלטורים, חשמלאים. היא אוספת את הפרטים מהלקוח, מזהה מקרה דחוף ושולחת לך סיכום אחד. כתבו לנו ונספר איך זה ייראה אצלכם.</p>
+      <p style="margin-top:18px"><a class="btn ghost" style="color:var(--wine)" data-wa="היי, יש לי עסק שירות ואשמח לשמוע על המערכת" href="#">לעסקי שירות</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq" aria-labelledby="hfaq">
+  <div class="in">
+    <h2 id="hfaq">שאלות שבעלות קליניקות שואלות.</h2>
+    <div style="margin-top:34px" id="faqs"></div>
+  </div>
+</section>
+
+<section class="end band" aria-labelledby="hend">
+  <div class="in">
+    <h2 id="hend">נבדוק כמה זמן לוקח לך לענות היום.</h2>
+    <p class="lead">שולחים לקליניקה שלך פנייה כמו לקוחה רגילה, ומחזירים לך את התוצאה עם הצעה מה לשפר. חינם, גם אם לא תצטרפי.</p>
+    <div class="acts"><a class="btn" data-wa="היי, אשמח לבדיקה חינם לקליניקה שלי" href="#">לבדיקה חינם בוואטסאפ</a></div>
+    <p class="tel">או בטלפון: <span class="num">052-4666175</span> (אריאל)</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>עונה ראשון · מערכות וואטסאפ עם AI לעסקים קטנים</span><span>עוסק פטור · ישראל · 2026</span></div></footer>
+<a class="wa" data-wa="היי, הגעתי מהאתר" href="#" aria-label="לכתוב לנו בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B3D22" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+{
+const WA='972524666175';
+for(const a of document.querySelectorAll('[data-wa]'))a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bubble=(k,t,time)=>`<div class="msg ${k}">${esc(t)}${time?`<em>${time}</em>`:''}</div>`;
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h?`${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`};
+
+/* race: virtual seconds, played fast */
+const RACE={
+  us:[[0,'c','היי, כמה עולה לייזר לבית שחי? ואפשר לקבוע השבוע?','22:40'],[6,'b','היי! בית שחי זה 180 ₪ לטיפול, 20 דקות. השבוע יש לי ברביעי ב-17:30 או בחמישי ב-19:00. מה נוח לך?','22:40'],[40,'c','רביעי מעולה','22:41'],[46,'b','קבעתי לך רביעי 17/12 ב-17:30 ✨ אשלח תזכורת יום לפני. השם המלא?','22:41'],[70,'c','נועה לוי','22:41'],[74,'sys','נכנס ליומן · נשלחה הודעה לבעלת הקליניקה','']],
+  them:[[0,'c','היי, כמה עולה לייזר לבית שחי? ואפשר לקבוע השבוע?','22:40'],[4340,'b','היי מאמי! סליחה על העיכוב, הייתי בטיפול. 180 ₪ 🙂','23:52'],[4400,'c','תודה, כבר קבעתי במקום אחר','23:53']]
+};
+let raceT=[];
+function race(){
+  raceT.forEach(clearTimeout);raceT=[];
+  const fU=document.getElementById('fUs'),fT=document.getElementById('fThem'),cU=document.getElementById('cUs'),cT=document.getElementById('cThem');
+  fU.innerHTML='';fT.innerHTML='';cU.textContent='00:00';cT.textContent='00:00';
+  const speed=reduce?0:1;
+  RACE.us.forEach(([s,k,t,tm],i)=>raceT.push(setTimeout(()=>{fU.insertAdjacentHTML('beforeend',bubble(k,t,tm));if(i===1)cU.textContent=fmt(6)},speed*(i===0?400:600+i*1100))));
+  // them: the clock runs, first answer after 1:12:20
+  const start=performance.now()+400;let done=false;
+  raceT.push(setTimeout(()=>fT.insertAdjacentHTML('beforeend',bubble('c',RACE.them[0][2],'22:40')),speed*400));
+  const tick=()=>{if(done)return;const e=(performance.now()-start)/1000;const v=Math.min(4340,Math.max(0,e<1.5?e*4:6+(e-1.5)*900));cT.textContent=fmt(v);
+    if(v>=4340){done=true;fT.insertAdjacentHTML('beforeend',bubble('b',RACE.them[1][2],'23:52'));raceT.push(setTimeout(()=>fT.insertAdjacentHTML('beforeend',bubble('c',RACE.them[2][2],'23:53')),900));return}
+    raceT.push(setTimeout(tick,50))};
+  if(reduce){RACE.us.forEach(([s,k,t,tm])=>fU.insertAdjacentHTML('beforeend',bubble(k,t,tm)));cU.textContent=fmt(6);fT.innerHTML=RACE.them.map(([s,k,t,tm])=>bubble(k,t,tm)).join('');cT.textContent=fmt(4340);}
+  else raceT.push(setTimeout(tick,400));
+}
+document.getElementById('replay').addEventListener('click',race);
+race();
+
+/* day */
+const EV=[
+  ['07:30','רשימת הבוקר','לפני שאת מגיעה: כל התורים של היום, מי אישרה ומי עוד לא ענתה לתזכורת.','רשימה בוואטסאפ'],
+  ['10:12','ביטול התמלא לבד','מיכל ביטלה את ה-14:00. המערכת הציעה את השעה לראשונה ברשימת ההמתנה, והיא קבעה תוך שלוש דקות.','רשימת המתנה'],
+  ['13:05','שיחה שלא נענתה','את באמצע טיפול והטלפון מצלצל. דקה אחרי, המתקשרת מקבלת הודעת וואטסאפ: "ראינו שהתקשרת, איך אפשר לעזור?"','שיחה ← וואטסאפ'],
+  ['16:20','לקוחה ותיקה חוזרת','דנה לא הגיעה מאז מרץ. היא קיבלה הודעה אישית בשמך, לחצה "כן, אשמח" וקבעה טיפול פנים.','החזרת לקוחות'],
+  ['19:00','תזכורת עם כפתורים','כל מי שיש לה תור מחר מקבלת תזכורת. מגיעה, לבטל או לשנות מועד בלחיצה. מי שלא ענתה מופיעה ברשימה שלך.','תזכורות'],
+  ['22:40','פנייה חדשה מהמודעה','שאלה על לייזר, כמה שאלות התאמה, ותור לרביעי. בזמן שאת ישנה.','מענה 24/7'],
+  ['ראשון','הדוח השבועי','כמה תורים נקבעו, כמה ביטולים התמלאו, כמה לקוחות חזרו, וכמה זה בשקלים.','דוח בשקלים']
+];
+const evBox=document.getElementById('events');
+evBox.innerHTML=EV.map(([t,h,p,c],i)=>`<div class="ev${i===0?' on':''}" data-i="${i}"><div class="t">${t}</div><div><h3>${h}</h3><p>${p}</p><span class="chip">${c}</span></div></div>`).join('');
+const bigT=document.getElementById('bigT'),bigL=document.getElementById('bigL');
+const evObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=+e.target.dataset.i;document.querySelectorAll('.ev').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));bigT.textContent=EV[i][0];bigL.textContent=EV[i][1]}},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.ev').forEach(x=>evObs.observe(x));
+
+/* calculator */
+const $=id=>document.getElementById(id);
+const nis=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
+function calc(){
+  const L=+$('leads').value,P=+$('lost').value,V=+$('val').value;
+  $('oLeads').textContent=L;$('oLost').textContent=P+'%';$('oVal').textContent=nis(V);
+  const lostPerMonth=L*4.3*P/100;
+  const closeRate=.35; // only some lost leads would have booked anyway
+  const m=lostPerMonth*closeRate*V;
+  $('loss').textContent=nis(m);$('year').textContent=nis(m*12);
+  $('bKeep').style.width=(100-P)+'%';$('bLost').style.width=P+'%';
+}
+['leads','lost','val'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+/* demo */
+const DEMO=[
+  {k:'new',name:'פנייה חדשה בלילה',chat:[['c','היי אפשר לקבוע טיפול פנים?'],['b','היי! בשמחה 🙂 טיפול פנים מעמיק, 60 דקות, 380 ₪. מתי נוח לך?'],['c','השבוע אחרי 17:00'],['b','יש לי שלישי ב-17:30 או חמישי ב-18:00. מה מתאים?'],['c','שלישי'],['b','מעולה. מה השם המלא?'],['c','שירה כהן'],['b','קבעתי, שירה! שלישי 15/12 ב-17:30, רחוב הרצל 12. כדאי להגיע בלי איפור. אשלח תזכורת יום לפני ✨']],
+   why:['השעות מגיעות מהיומן האמיתי, ונבדקות שוב ברגע הקביעה','המחיר מהמחירון שלך, מילה במילה','בעלת הקליניקה מקבלת הודעה: תור חדש, מי, מתי']},
+  {k:'med',name:'שאלה רפואית',chat:[['c','אני לוקחת אנטיביוטיקה השבוע, זה בסדר לעשות לייזר ביום חמישי?'],['b','שאלה חשובה, ותודה שבדקת. על תרופות חשוב שהמטפלת תענה לך בעצמה, אז העברתי לה את השאלה עכשיו והיא תחזור אלייך היום.'],['c','אוקיי תודה'],['b','בינתיים שמרתי לך את חמישי ב-11:00 כאפשרות. אם היא תאשר, נקבע סופית 🙂']],
+   why:['המערכת לא נותנת אישור רפואי אף פעם','בעלת הקליניקה מקבלת את השאלה עם כל הפרטים','נבדק בשיחה אמיתית עם ה-AI לפני כל עדכון']},
+  {k:'cancel',name:'ביטול ← רשימת המתנה',chat:[['sys','תזכורת נשלחה: מחר 14:00 טיפול פנים'],['c','[לחצה: לבטל]'],['b','ביטלתי, הדס. רוצה שנמצא מועד אחר?'],['sys','השעה 14:00 הוצעה לראשונה ברשימת ההמתנה'],['sys','רותם קבעה את 14:00 אחרי 3 דקות']],
+   why:['כפתורים בתוך התזכורת, בלי לכתוב','השעה שהתפנתה מוצעת מיד לממתינות לפי הסדר','מי שלוחצת ראשונה מקבלת, השנייה מקבלת הודעה מנומסת']},
+  {k:'bot',name:'"את בוט?"',chat:[['c','רגע, אני מדברת עם בן אדם או עם בוט?'],['b','אני העוזרת הדיגיטלית של הקליניקה 🙂 אני יכולה לקבוע תור, לענות על שאלות ולהעביר הודעה למיכל. אם את מעדיפה לדבר איתה ישירות, אעביר לה עכשיו.'],['c','לא, בסדר. מה השעות בשישי?'],['b','בשישי אנחנו פתוחות 08:30 עד 13:30.']],
+   why:['כנות מלאה, וזה גם הכלל של וואטסאפ','תמיד יש דרך לבן אדם','עונה בעברית, אנגלית, ערבית ורוסית']}
+];
+const tabs=document.getElementById('tabs'),fD=document.getElementById('fDemo'),why=document.getElementById('why');
+tabs.innerHTML=DEMO.map((d,i)=>`<button type="button" role="tab" id="t${d.k}" aria-selected="${i===0}">${d.name}</button>`).join('');
+let dT=[];
+function play(i){
+  dT.forEach(clearTimeout);dT=[];fD.innerHTML='';
+  tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const d=DEMO[i];
+  why.innerHTML=`<h3>${d.name}</h3><ul>${d.why.map(w=>`<li><span>${w}</span></li>`).join('')}</ul><p class="muted">השיחה מקוצרת. קליניקה, שמות ושעות לדוגמה.</p>`;
+  d.chat.forEach(([k,t],j)=>{const add=()=>fD.insertAdjacentHTML('beforeend',bubble(k,t,''));reduce?add():dT.push(setTimeout(add,j*900))});
+}
+tabs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>play(i)));
+play(0);
+
+/* faq */
+const FAQ=[
+  ['זה חוקי? מטא לא חסמה בוטים בוואטסאפ?','מטא חוסמת עוזרי AI כלליים, כמו ChatGPT בתוך וואטסאפ. בתנאים שלה כתוב שהחסימה חלה רק כשה-AI הוא המוצר עצמו, ולא כשהוא משני לשירות של העסק. מערכת שעונה ללקוחות של הקליניקה וקובעת תורים מותרת, ואנחנו מתחברים דרך החיבור העסקי הרשמי של וואטסאפ.'],
+  ['הלקוחות ירגישו שזו מכונה?','המערכת כותבת בסגנון שלך, קצר וחם, לפי דוגמאות של הודעות שלך. מי ששואלת ישירות מקבלת תשובה כנה, ותמיד יכולה לבקש לדבר איתך.'],
+  ['אני ממשיכה להשתמש בוואטסאפ שלי?','כן. אותו מספר, אותה אפליקציה. את רואה את כל השיחות, ואם את כותבת ללקוחה בעצמך המערכת לא מתערבת בשיחה הזו.'],
+  ['מה עם שאלות רפואיות?','הריון, תרופות, רגישות, תגובה אחרי טיפול: המערכת לא עונה עליהן. היא מעבירה אלייך מיד, ותגובה מדאיגה אחרי טיפול מסומנת כדחופה.'],
+  ['איך זה מתחבר ליומן שלי?','ליומן גוגל של הקליניקה, או ליומן פנימי שלנו אם אין לך. אפשר כמה מטפלות, מכשיר לייזר משותף, הפסקות וחסימות.'],
+  ['מה קורה עם הרשימה של הלקוחות הישנות?','את שולחת קובץ אקסל מהתוכנה שלך. המערכת שולחת הודעה אישית רק למי שהסכימה לקבל הודעות, בגלים קטנים, ועוצרת לבד אם יותר מדי מבקשות הסרה.'],
+  ['כמה זמן ההתחייבות?','שלושה חודשים. אחר כך מחודש לחודש. שנה מראש: 12 חודשים במחיר 10.'],
+  ['מה אם משהו נשבר?','אנחנו מקבלים בדיקה אוטומטית כל בוקר. אם ה-AI לא זמין, הלקוחה מקבלת תשובה מנומסת ואת מקבלת את הפנייה, כך שאף פנייה לא נעלמת.']
+];
+document.getElementById('faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
