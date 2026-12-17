@@ -147,6 +147,13 @@
     document.querySelectorAll('.grp[id]').forEach(function(s){so.observe(s);});
   }
 
+  // service tabs
+  var tabs=document.querySelectorAll('.tabs [role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);
+      var pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on;});
+  });});
+
   // lead form -> WhatsApp
   var f=document.getElementById('lead');
   if(f){f.addEventListener('submit',function(ev){

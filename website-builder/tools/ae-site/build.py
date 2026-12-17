@@ -138,7 +138,14 @@ PAGES = [
      'ספרו לנו על העסק ונחזור אליכם בוואטסאפ. אפשר גם להתקשר: 052-466-6175.', False),
 ]
 
+PLANS = ['מזכירה', 'צמיחה', 'מחלקה מלאה']
+
+def plan_tags(m):
+    return ''.join('<span%s>%s</span>' % (' class="on"' if f == '1' else '', n)
+                   for f, n in zip(m.group(1), PLANS))
+
 def render(text, p):
+    text = re.sub(r'\{PL:([01]{3})\}', plan_tags, text)
     text = re.sub(r'\{FACE:([a-z#0-9]+):?(-?[0-9.]*):?([0-9]*)\}', face, text)
     return (text.replace('{P}', p).replace('{WA}', ICON_WA).replace('{AR}', ICON_AR)
                 .replace('{TICKS}', TICKS).replace('{TRIAL}', TRIAL))
