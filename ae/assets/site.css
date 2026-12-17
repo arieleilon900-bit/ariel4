@@ -636,3 +636,19 @@ svg.ar{width:18px;height:18px;flex:none}
 .scarce b{display:block;font-size:clamp(19px,1.7vw,23px);font-weight:900;color:#fff;margin-bottom:6px}
 .scarce span{color:var(--td2);font-size:16px}
 @media (max-width:700px){.scarce{grid-template-columns:1fr}.qbtn .btn{flex:1 1 30%;min-width:0!important;padding:16px 8px}}
+
+/* client reviews (rendered only when reviews.json has real entries) */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.rev{margin:0;background:var(--white);padding:30px 28px 26px;display:flex;flex-direction:column;gap:18px;border-top:6px solid var(--ink);position:relative}
+.rev::before{content:"”";position:absolute;top:14px;left:24px;font-size:90px;line-height:1;font-weight:900;color:var(--paper)}
+.rev:nth-child(3n+1){border-top-color:var(--coral)}.rev:nth-child(3n+2){border-top-color:var(--yellow)}.rev:nth-child(3n){border-top-color:var(--green)}
+.stars{display:flex;gap:4px;position:relative}
+.stars i{width:16px;height:16px;background:#d6d4ce;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stars i.on{background:var(--yellow)}
+.rev blockquote{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.6;font-weight:500;position:relative}
+.rev figcaption{display:flex;flex-direction:column;gap:2px;padding-top:16px;border-top:1px solid var(--line)}
+.rev figcaption b{font-size:17px}
+.rev figcaption span{font-size:15px;color:var(--t2)}
+.rev .rv-link{margin-top:8px;font-size:15px;font-weight:700;display:inline-flex;gap:8px;align-items:center;align-self:flex-start;border-bottom:2px solid currentColor}
+@media (max-width:1000px){.revs{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.rev{flex:0 0 84%;scroll-snap-align:center}}
