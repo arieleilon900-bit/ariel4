@@ -69,45 +69,43 @@
     window.addEventListener('scroll',upd,{passive:true});upd();
   });
 
-  // mood faces, scroll linked: sad -> happy
+  // mood faces: always fully sad or fully happy, never in between at rest
   var band=document.querySelector('.mood-band');
   var faces=[].slice.call(document.querySelectorAll('.face-m'));
   function setMood(svg,m){
     var p=svg.querySelector('.mouth');if(!p)return;
-    var x1=+svg.dataset.x1||20,x2=+svg.dataset.x2||80,y=+svg.dataset.y||72,tilt=+svg.dataset.tilt||0;
-    var y1=y+tilt*(1-m)*0.5,y2=y-tilt*(1-m)*0.5;
-    var cy=y+m*30;
-    p.setAttribute('d','M'+x1+' '+y1+' Q50 '+cy+' '+x2+' '+y2);
+    var y=72,cy=y+m*30;
+    p.setAttribute('d','M20 '+y+' Q50 '+cy+' 80 '+y);
   }
-  if(faces.length){
-    faces.forEach(function(f){setMood(f,-1);});
-    var bandFaces=band?[].slice.call(band.querySelectorAll('.face-m')):[];
+  function flip(f,from,to,delay){
+    if(f._raf)cancelAnimationFrame(f._raf);clearTimeout(f._t);
+    if(reduce){setMood(f,to);return;}
+    f._t=setTimeout(function(){var t0=null;f._raf=requestAnimationFrame(function step(ts){
+      if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/650),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      setMood(f,from+(to-from)*e);if(k<1)f._raf=requestAnimationFrame(step);
+    });},delay||0);
+  }
+  faces.forEach(function(f){setMood(f,-1);});
+  var bandFaces=band?[].slice.call(band.querySelectorAll('.face-m')):[];
+  if(band){
+    var happy=false;
     function moodScroll(){
-      if(band){
-        var r=band.getBoundingClientRect(),vh=window.innerHeight;
-        var p=(vh*0.7-r.top)/(r.height*0.75);p=Math.max(0,Math.min(1,p));
-        bandFaces.forEach(function(f,i){
-          var start=i*0.09,loc=Math.max(0,Math.min(1,(p-start)/0.45));
-          setMood(f,-1+2*loc);
-        });
-        band.classList.toggle('happy',p>0.62);
+      var r=band.getBoundingClientRect(),vh=window.innerHeight;
+      var run=r.height-vh,p=run>0?(-r.top)/run:(r.top<vh*0.3?1:0);
+      var h=p>0.62;
+      if(h!==happy){
+        happy=h;band.classList.toggle('happy',h);
+        bandFaces.forEach(function(f,i){flip(f,h?-1:1,h?1:-1,i*90);});
       }
     }
-    if(reduce){faces.forEach(function(f){setMood(f,1);});if(band)band.classList.add('happy');}
-    else {window.addEventListener('scroll',moodScroll,{passive:true});moodScroll();}
-    // other faces (people photo): turn happy when visible
-    var others=faces.filter(function(f){return bandFaces.indexOf(f)<0;});
-    var io2=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!e.isIntersecting)return;io2.unobserve(e.target);
-      var f=e.target,t0=null,delay=(+f.dataset.d||0)*180;
-      if(reduce){setMood(f,1);return;}
-      setTimeout(function(){requestAnimationFrame(function step(ts){
-        if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900),e2=1-Math.pow(1-k,3);
-        setMood(f,-1+2*e2);if(k<1)requestAnimationFrame(step);
-      });},600+delay);
-    });},{threshold:.5});
-    others.forEach(function(f){io2.observe(f);});
+    window.addEventListener('scroll',moodScroll,{passive:true});window.addEventListener('resize',moodScroll);moodScroll();
   }
+  var others=faces.filter(function(f){return bandFaces.indexOf(f)<0;});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io2.unobserve(e.target);
+    flip(e.target,-1,1,700+(+e.target.dataset.d||0)*180);
+  });},{threshold:.6});
+  others.forEach(function(f){io2.observe(f);});
 
   // typewriter
   document.querySelectorAll('[data-type]').forEach(function(el){
