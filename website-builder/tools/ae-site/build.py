@@ -7,10 +7,12 @@ Placeholders in pages/*.html:
   {TRIAL}  trial WhatsApp text
   {FACE:color:tilt:delay}  geometric mood face (sad -> happy, animated in site.js)
 """
-import pathlib, re
+import pathlib, re, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[3] / 'ae'
 SRC = pathlib.Path(__file__).parent / 'pages'
+# cache-busting: browsers must fetch new CSS/JS whenever they change
+VER = hashlib.sha1((ROOT / 'assets/site.css').read_bytes() + (ROOT / 'assets/site.js').read_bytes()).hexdigest()[:8]
 
 NAV = [('services/', 'שירותים'), ('pricing/', 'חבילות ומחירים'), ('work/', 'פרויקטים ותוצאות'),
        ('how/', 'איך זה עובד'), ('contact/', 'צור קשר')]
@@ -45,7 +47,7 @@ def head(title, desc, p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v={VER}">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -115,7 +117,7 @@ def footer(p):
   <a class="btn" data-wa="{TRIAL}" href="https://wa.me/972524666175">{ICON_WA}שבוע ניסיון בחינם</a>
   <a class="tel" href="tel:+972524666175">חיוג</a>
 </div>
-<script src="{p}assets/site.js"></script>
+<script src="{p}assets/site.js?v={VER}"></script>
 </body>
 </html>
 '''
