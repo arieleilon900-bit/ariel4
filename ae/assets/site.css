@@ -620,3 +620,19 @@ svg.ar{width:18px;height:18px;flex:none}
 .legal ul{padding-inline-start:22px}
 .legal li{margin-bottom:6px}
 .legal a{text-decoration:underline;text-underline-offset:3px}
+
+/* persuasion round: one-question quiz, honesty line, real scarcity */
+.quiz-sec{background:var(--yellow);padding:clamp(56px,7vw,90px) 0}
+.quiz{text-align:center}
+.quiz h2{font-size:clamp(26px,3.2vw,44px);font-weight:900;max-width:900px;margin:0 auto}
+.qbtn{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.quiz .btn.line{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);min-width:150px;justify-content:center;font-size:19px}
+.quiz .btn.line:hover{background:var(--ink);color:var(--yellow)}
+.quiz p{margin-top:20px;font-size:16px;color:#3a3628}
+.honest{margin-top:40px;font-size:clamp(18px,1.6vw,21px);font-weight:700;border-inline-start:6px solid var(--green);padding-inline-start:16px;max-width:760px}
+.scarce{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.scarce div{background:var(--ink);color:var(--td);padding:22px 24px;border-top:6px solid var(--coral)}
+.scarce div+div{border-top-color:var(--yellow)}
+.scarce b{display:block;font-size:clamp(19px,1.7vw,23px);font-weight:900;color:#fff;margin-bottom:6px}
+.scarce span{color:var(--td2);font-size:16px}
+@media (max-width:700px){.scarce{grid-template-columns:1fr}.qbtn .btn{flex:1 1 30%;min-width:0!important;padding:16px 8px}}
