@@ -102,7 +102,8 @@ def footer(p):
         <li><a href="{p}pricing/">חבילות ומחירים</a></li>
         <li><a href="{p}work/">פרויקטים ותוצאות</a></li>
         <li><a href="{p}how/">איך זה עובד</a></li>
-        <li><a href="{p}privacy/">מדיניות פרטיות</a></li></ul></div>
+        <li><a href="{p}privacy/">מדיניות פרטיות</a></li>
+        <li><a href="{p}accessibility/">הצהרת נגישות</a></li></ul></div>
       <div><h4>דברו איתנו</h4><ul>
         <li><a data-wa="{TRIAL}" href="https://wa.me/972524666175">וואטסאפ</a></li>
         <li><a class="num" href="tel:+972524666175">052-466-6175</a></li>
@@ -134,6 +135,10 @@ PAGES = [
      'מספרים אמיתיים מהיומן של מנעולן בנתניה, הבוט לדירות נופש, ואתרים שבנינו לעסקים בישראל.', True),
     ('how.html', 'how/index.html', 'how/', 'איך זה עובד | A.E Automations',
      'מהשיחה הראשונה ועד הסיכום השבועי: המזכירה באוויר תוך 72 שעות, ומה קורה בחודש הראשון.', True),
+    ('privacy.html', 'privacy/index.html', 'privacy/', 'מדיניות פרטיות | A.E Automations',
+     'איזה מידע נשמר כשפונים לעסק שעובד עם A.E Automations, למה, ואיך מוחקים אותו.', False),
+    ('accessibility.html', 'accessibility/index.html', 'accessibility/', 'הצהרת נגישות | A.E Automations',
+     'מה עשינו כדי שהאתר יהיה נגיש, ואיך פונים אלינו אם נתקלתם בבעיה.', False),
     ('contact.html', 'contact/index.html', 'contact/', 'צור קשר | A.E Automations',
      'ספרו לנו על העסק ונחזור אליכם בוואטסאפ. אפשר גם להתקשר: 052-466-6175.', False),
 ]
