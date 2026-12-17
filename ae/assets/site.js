@@ -153,6 +153,10 @@
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);
       var pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on;});
   });});
+  // open the tab named in the URL (#answer, #brand, #reach, #return)
+  function openHash(){var h=location.hash.slice(1),b=document.getElementById('b-'+h);
+    if(b){b.click();var t=document.querySelector('.tabs');if(t)setTimeout(function(){t.scrollIntoView({block:'start'});scrollBy(0,-100);},30);}}
+  if(tabs.length){openHash();window.addEventListener('hashchange',openHash);}
 
   // lead form -> WhatsApp
   var f=document.getElementById('lead');
