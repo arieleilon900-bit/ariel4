@@ -585,3 +585,15 @@ svg.ar{width:18px;height:18px;flex:none}
   .you,.nogrid{grid-template-columns:1fr}
   .legend a{margin-inline-start:0;width:100%}
 }
+
+/* mobile: case cards stack one over the other, each fits the screen */
+@media (max-width:900px){
+  .stack{gap:18px}
+  .case{position:sticky;top:78px;height:calc(100svh - 78px - 126px);max-height:640px;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:22px 20px 20px;border-radius:22px;overflow:hidden}
+  .case p{display:none}
+  .case .tag{margin-bottom:8px}
+  .case h3{font-size:clamp(28px,8vw,36px)}
+  .case h4{font-size:17px;margin:12px 0 0;padding-top:12px}
+  .case .vis,.case .vis{min-height:0;flex:1 1 auto;order:2}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.case{position:relative;top:auto;height:auto}}
