@@ -20,6 +20,7 @@ a{display:inline-block;background:#8DBB6B;color:#121212;font-weight:800;padding:
 <p>אבל אנחנו כן, ועונים מהר.</p>
 <a id="home" href="/ae/">לדף הבית</a>
 </main>
-<script>var b=location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]:'';document.getElementById('home').href=b+'/ae/';</script>
+<script>var h=location.hostname,a=document.getElementById('home');
+a.href=h.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/ae/':(h.endsWith('pages.dev')||h.indexOf('onerishon')>-1)?'/':'/ae/';</script>
 </body>
 </html>
