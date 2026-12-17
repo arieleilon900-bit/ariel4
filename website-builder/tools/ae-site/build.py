@@ -1,16 +1,31 @@
 #!/usr/bin/env python3
-"""Assemble the A.E Automations multi-page site from page bodies + shared header/footer."""
-import pathlib, sys
+"""Assemble the A.E Automations site (v4) from page bodies + shared header/footer.
+
+Placeholders in pages/*.html:
+  {P}      path prefix ('' on home, '../' on subpages)
+  {WA}     WhatsApp icon      {AR} arrow icon     {TICKS} blue double tick
+  {TRIAL}  trial WhatsApp text
+  {FACE:color:tilt:delay}  geometric mood face (sad -> happy, animated in site.js)
+"""
+import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[3] / 'ae'
 SRC = pathlib.Path(__file__).parent / 'pages'
 
-NAV = [('', 'בית'), ('services/', 'שירותים'), ('how/', 'איך זה עובד'), ('results/', 'תוצאות'),
-       ('pricing/', 'מחירים'), ('work/', 'עבודות'), ('contact/', 'צור קשר')]
+NAV = [('services/', 'שירותים'), ('pricing/', 'חבילות ומחירים'), ('work/', 'פרויקטים ותוצאות'),
+       ('how/', 'איך זה עובד'), ('contact/', 'צור קשר')]
 
 ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+ICON_AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>'
 TICKS = '<svg viewBox="0 0 17 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 9l1 1 7-8" fill="none" stroke="#34B7F1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TRIAL = 'היי, ראיתי את האתר של A.E Automations ואשמח לשבוע ניסיון'
+COLORS = {'coral': '#E2703A', 'pink': '#EDB7AF', 'yellow': '#E8C54A', 'green': '#8DBB6B', 'blue': '#4A6EA9', 'ink': '#121212', 'white': '#FAFAF7'}
+
+def face(m):
+    c = COLORS.get(m.group(1), m.group(1)); tilt = m.group(2) or '0'; d = m.group(3) or '0'
+    return (f'<svg class="face-m" viewBox="0 0 100 100" data-tilt="{tilt}" data-d="{d}" aria-hidden="true">'
+            f'<rect x="25" y="26" width="13" height="13" fill="{c}"/><rect x="62" y="26" width="13" height="13" fill="{c}"/>'
+            f'<path class="mouth" d="M20 72 Q50 42 80 72" fill="none" stroke="{c}" stroke-width="12"/></svg>')
 
 def head(title, desc, p):
     return f'''<!doctype html>
@@ -24,15 +39,16 @@ def head(title, desc, p):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:image" content="https://arieleilon900-bit.github.io/ariel4/ae/img/ph/owners.jpg">
-<meta name="theme-color" content="#0E3B2C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E3B2C'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='%23C6F16A' text-anchor='middle'%3EA.E%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://arieleilon900-bit.github.io/ariel4/ae/img/hf/hero-barber.jpg">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Crect x='16' y='18' width='9' height='9' fill='%238DBB6B'/%3E%3Crect x='39' y='18' width='9' height='9' fill='%238DBB6B'/%3E%3Cpath d='M14 40 Q32 56 50 40' fill='none' stroke='%238DBB6B' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@700;800&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 '''
 
 def header(cur, p):
@@ -42,7 +58,7 @@ def header(cur, p):
         for href, label in NAV)
     return f'''<header class="site-head">
   <div class="wrap">
-    <a class="brand" href="{p}"><i>A.E</i>Automations</a>
+    <a class="brand" href="{p}" aria-label="A.E Automations, לדף הבית"><i>A.E</i>Automations</a>
     <ul class="menu" id="menu">{items}</ul>
     <div class="head-cta">
       <a class="btn sm" data-wa="{TRIAL}" href="https://wa.me/972524666175">שבוע ניסיון בחינם</a>
@@ -52,18 +68,17 @@ def header(cur, p):
 </header>
 '''
 
-def final(p, img='phone-woman.jpg'):
+def final(p):
     return f'''<section class="final">
+  <img src="{p}img/hf/street.jpg" alt="" loading="lazy" width="1920" height="1080">
   <div class="wrap">
-    <div class="final-box rv">
-      <div class="txt">
-        <h2>שבוע אחד בחינם. בסופו תדע כמה לקוחות פספסת.</h2>
-        <p>המזכירה עונה ללקוחות שלך שבוע שלם. בסוף השבוע תקבל דוח עם כל הפניות, ואז תחליט.</p>
-        <a class="btn" data-wa="{TRIAL}" href="https://wa.me/972524666175">{ICON_WA}להתחיל שבוע ניסיון</a>
-        <div class="alt">מעדיף לדבר? אריאל עונה בעצמו: <a class="num" href="tel:+972524666175">052-466-6175</a></div>
-      </div>
-      <div class="img"><img src="{p}img/ph/{img}" alt="בעלת עסק קוראת הודעה בטלפון" loading="lazy" width="1000" height="563"></div>
+    <h2 class="rv"><span class="l">שבוע אחד בחינם.</span>בסופו תדע כמה לקוחות פספסת.</h2>
+    <p class="rv d1">המזכירה עונה ללקוחות שלך שבוע שלם. בסוף השבוע מקבלים דוח עם כל הפניות, ואז מחליטים.</p>
+    <div class="row rv d2">
+      <a class="btn" data-wa="{TRIAL}" href="https://wa.me/972524666175">{ICON_WA}להתחיל שבוע ניסיון</a>
+      <a class="btn line" href="{p}contact/">להשאיר פרטים</a>
     </div>
+    <div class="alt rv d3">מעדיפים לדבר? <a class="num" href="tel:+972524666175">052-466-6175</a></div>
   </div>
 </section>
 '''
@@ -74,26 +89,28 @@ def footer(p):
     <div class="cols">
       <div>
         <a class="brand" href="{p}"><i>A.E</i>Automations</a>
-        <p>מזכירה בוואטסאפ ומחלקת שיווק לעסקים קטנים. אריאל ואליה, ישראל.</p>
+        <p class="quote">לקוח שכתב לך ב-23:00 לא יחכה לבוקר. הוא יכתוב למתחרה.</p>
       </div>
       <div><h4>שירותים</h4><ul>
         <li><a href="{p}services/#answer">מזכירה בוואטסאפ</a></li>
         <li><a href="{p}services/#brand">אתר ומיתוג</a></li>
-        <li><a href="{p}services/#reach">גוגל, תוכן וסושיאל</a></li>
+        <li><a href="{p}services/#reach">גוגל, תוכן ורשתות</a></li>
         <li><a href="{p}services/#return">ביקורות ולקוחות חוזרים</a></li></ul></div>
-      <div><h4>החברה</h4><ul>
+      <div><h4>A.E Automations</h4><ul>
+        <li><a href="{p}pricing/">חבילות ומחירים</a></li>
+        <li><a href="{p}work/">פרויקטים ותוצאות</a></li>
         <li><a href="{p}how/">איך זה עובד</a></li>
-        <li><a href="{p}results/">תוצאות</a></li>
-        <li><a href="{p}work/">אתרים שבנינו</a></li>
-        <li><a href="{p}pricing/">מחירים</a></li></ul></div>
+        <li><a href="{p}privacy/">מדיניות פרטיות</a></li></ul></div>
       <div><h4>דברו איתנו</h4><ul>
         <li><a data-wa="{TRIAL}" href="https://wa.me/972524666175">וואטסאפ</a></li>
         <li><a class="num" href="tel:+972524666175">052-466-6175</a></li>
-        <li><a href="{p}contact/">טופס פנייה</a></li></ul></div>
+        <li><a href="{p}contact/">טופס פנייה</a></li>
+        <li>אריאל ואליה, ישראל</li></ul></div>
     </div>
-    <div class="bottom"><span>© 2026 A.E Automations</span><span><a href="{p}privacy/">מדיניות פרטיות</a></span></div>
+    <div class="bottom"><span>© 2026 A.E Automations</span><span>מזכירה בוואטסאפ ומחלקת שיווק לעסקים קטנים</span></div>
   </div>
 </footer>
+<a class="fab" data-wa="{TRIAL}" href="https://wa.me/972524666175" aria-label="לכתוב לנו בוואטסאפ">{ICON_WA}</a>
 <div class="mbar">
   <a class="btn" data-wa="{TRIAL}" href="https://wa.me/972524666175">{ICON_WA}שבוע ניסיון בחינם</a>
   <a class="tel" href="tel:+972524666175">חיוג</a>
@@ -104,28 +121,42 @@ def footer(p):
 '''
 
 PAGES = [
-    # (file in pages/, output path, nav key, title, description, final image or None)
-    ('home.html', 'index.html', '', 'A.E Automations | מזכירה בוואטסאפ ומחלקת שיווק לעסק שלך',
-     'כל לקוח שפונה לעסק שלך מקבל תשובה תוך 3 שניות. מזכירה בוואטסאפ, אתר, גוגל, ביקורות וסושיאל בתשלום חודשי אחד. שבוע ניסיון בחינם.', 'phone-woman.jpg'),
+    # (source, output, nav key, title, description, final CTA?)
+    ('home.html', 'index.html', '', 'A.E Automations | מזכירה בוואטסאפ ומחלקת שיווק לעסקים קטנים',
+     'מזכירה בוואטסאפ שעונה לכל לקוח, גם ב-2 בלילה, ומחלקת שיווק שדואגת שימצאו אותך: אתר, גוגל, ביקורות ורשתות. שבוע ניסיון בחינם.', True),
     ('services.html', 'services/index.html', 'services/', 'שירותים | A.E Automations',
-     'מה אנחנו בונים לעסק שלך: מזכירה בוואטסאפ, זימון תורים, הצעות מחיר וגבייה, אתר, גוגל, ביקורות, תוכן וסושיאל.', 'cafe.jpg'),
+     '20 שירותים בארבעה תחומים: מזכירה בוואטסאפ, זימון תורים, הצעות מחיר וגבייה, אתר, גוגל, ביקורות, תוכן ורשתות.', True),
+    ('pricing.html', 'pricing/index.html', 'pricing/', 'חבילות ומחירים | A.E Automations',
+     'שלוש חבילות במחיר חודשי קבוע, השוואה מלאה, ההתחייבויות שלנו בחוזה ושאלות נפוצות.', True),
+    ('work.html', 'work/index.html', 'work/', 'פרויקטים ותוצאות | A.E Automations',
+     'מספרים אמיתיים מהיומן של מנעולן בנתניה, הבוט לדירות נופש, ואתרים שבנינו לעסקים בישראל.', True),
     ('how.html', 'how/index.html', 'how/', 'איך זה עובד | A.E Automations',
-     'מהשיחה הראשונה ועד הסיכום השבועי: המזכירה באוויר תוך 72 שעות, ומה קורה בחודש הראשון.', 'phone-cafe.jpg'),
-    ('results.html', 'results/index.html', 'results/', 'תוצאות | A.E Automations',
-     'מספרים אמיתיים מהיומן של מנעולן בנתניה: 19 פניות נענו ו-11 חשבוניות יצאו בארבעת הימים הראשונים.', 'phone-woman.jpg'),
-    ('pricing.html', 'pricing/index.html', 'pricing/', 'מחירים | A.E Automations',
-     'שלוש חבילות במחיר חודשי קבוע, השוואה מלאה, ההתחייבויות שלנו בחוזה ושאלות נפוצות.', 'owners.jpg'),
-    ('work.html', 'work/index.html', 'work/', 'אתרים שבנינו | A.E Automations',
-     'אתרים שבנינו לעסקים בישראל: מנעולנים, דירות אירוח, אדריכלות, עיצוב פנים ופרויקטים.', 'phone-cafe.jpg'),
+     'מהשיחה הראשונה ועד הסיכום השבועי: המזכירה באוויר תוך 72 שעות, ומה קורה בחודש הראשון.', True),
     ('contact.html', 'contact/index.html', 'contact/', 'צור קשר | A.E Automations',
-     'ספר לנו על העסק שלך ונחזור אליך בוואטסאפ. אפשר גם להתקשר: 052-466-6175.', None),
+     'ספרו לנו על העסק ונחזור אליכם בוואטסאפ. אפשר גם להתקשר: 052-466-6175.', False),
 ]
+
+def render(text, p):
+    text = re.sub(r'\{FACE:([a-z#0-9]+):?(-?[0-9.]*):?([0-9]*)\}', face, text)
+    return (text.replace('{P}', p).replace('{WA}', ICON_WA).replace('{AR}', ICON_AR)
+                .replace('{TICKS}', TICKS).replace('{TRIAL}', TRIAL))
 
 for src, out, key, title, desc, fin in PAGES:
     p = '' if out == 'index.html' else '../'
-    body = (SRC / src).read_text().replace('{P}', p).replace('{WA}', ICON_WA).replace('{TICKS}', TICKS).replace('{TRIAL}', TRIAL)
-    html = head(title, desc, p) + header(key, p) + '<main>\n' + body + (final(p, fin) if fin else '') + '</main>\n' + footer(p)
+    body = render((SRC / src).read_text(), p)
+    html = (head(title, desc, p) + header(key, p) + '<main id="main">\n' + body +
+            (final(p) if fin else '') + '</main>\n' + footer(p))
+    html = render(html, p)
     dest = ROOT / out
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
-    print('wrote', dest, len(html))
+    print('wrote', dest.relative_to(ROOT.parent), len(html))
+
+# old URL from v3: /ae/results/ now lives in /ae/work/#results
+(ROOT / 'results').mkdir(exist_ok=True)
+(ROOT / 'results' / 'index.html').write_text('''<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תוצאות | A.E Automations</title>
+<meta http-equiv="refresh" content="0; url=../work/#results"><link rel="canonical" href="../work/">
+</head><body><a href="../work/#results">התוצאות עברו לעמוד הפרויקטים</a></body></html>
+''')
+print('wrote results redirect')

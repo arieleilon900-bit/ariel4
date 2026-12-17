@@ -371,3 +371,11 @@
 **רכיבים חדשים שנוספו לספרייה (אם יש):** ...
 **הערות למי שיבנה את הבא בתור:** ...
 ```
+
+## 2026-12-17: A.E Automations, v4 rebuild (ae/)
+- Rebuilt from scratch after studying three reference sites: scpg.tv (full-bleed video hero with progress tabs, works mosaic, full-image CTA), cqisense.com/old (ink and light-grey sections, five colored geometric "mood faces" that turn from sad to happy, channels diagram with typewriter box, corner-handle frame, word-by-word scroll reveal) and stgltd.ai/solutions (structure: tall "where you lose money" cards, sticky stacked case cards with glow and UI mockups, dashed-wave 3-step process).
+- Imagery generated in Higgsfield (seedream 5.5 stills, 3 short hero loops from grok video lite), stored in ae/img/hf/.
+- Pages: home, services, pricing, work (results + sites), how, contact. /ae/results/ redirects to /ae/work/#results.
+- Font Heebo. Palette: ink #121212, paper #E7E6E2, coral, pink, yellow, green, blue. Square buttons, green primary CTA.
+- Facts only from package/PACKAGE.md and the real Hanan log. No testimonials (none exist yet).
+- Build: `python3 website-builder/tools/ae-site/build.py`.
