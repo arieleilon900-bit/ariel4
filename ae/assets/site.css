@@ -597,3 +597,12 @@ svg.ar{width:18px;height:18px;flex:none}
   .case .vis,.case .vis{min-height:0;flex:1 1 auto;order:2}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.case{position:relative;top:auto;height:auto}}
+/* short screens: keep every case card inside the viewport */
+@media (min-width:901px){.case .vis{min-height:min(470px,calc(100vh - 250px))}}
+@media (min-width:901px) and (max-height:620px){.case{top:86px;padding:22px 30px}.case h4{margin:12px 0 8px;padding-top:12px}.case .vis{min-height:calc(100vh - 150px)}}
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape){
+  .case{flex-direction:row;align-items:stretch;top:66px;height:calc(100svh - 66px - 76px);max-height:none;padding:16px 18px;gap:18px}
+  .case>div:first-child{flex:0 0 42%;overflow:hidden}
+  .case h3{font-size:26px}.case h4{font-size:15px}
+  .case .vis{flex:1 1 auto}
+}
