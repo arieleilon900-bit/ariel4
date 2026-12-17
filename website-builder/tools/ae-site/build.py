@@ -7,7 +7,8 @@ Placeholders in pages/*.html:
   {TRIAL}  trial WhatsApp text
   {FACE:color:tilt:delay}  geometric mood face (sad -> happy, animated in site.js)
 """
-import pathlib, re, hashlib
+import pathlib, re, hashlib, json, os
+from html import escape as html_escape
 
 ROOT = pathlib.Path(__file__).resolve().parents[3] / 'ae'
 SRC = pathlib.Path(__file__).parent / 'pages'
@@ -143,6 +144,56 @@ PAGES = [
      'ספרו לנו על העסק ונחזור אליכם בוואטסאפ. אפשר גם להתקשר: 052-466-6175.', False),
 ]
 
+
+# Client reviews. Only real reviews with written permission go in reviews.json.
+# Each entry: name, business, city, stars (1-5), text, consent (date the client
+# agreed, e.g. "2026-12-20"), source (where it was written), optional link.
+# With no reviews the section is not rendered at all.
+REQUIRED = ('name', 'business', 'city', 'stars', 'text', 'consent', 'source')
+
+def load_reviews():
+    path = os.environ.get('AE_REVIEWS') or (pathlib.Path(__file__).parent / 'reviews.json')
+    data = json.loads(pathlib.Path(path).read_text())
+    for i, r in enumerate(data):
+        missing = [k for k in REQUIRED if not str(r.get(k, '')).strip()]
+        if missing:
+            raise SystemExit(f'reviews.json entry {i + 1} is missing {missing}: no review goes live without them')
+        if not 1 <= int(r['stars']) <= 5:
+            raise SystemExit(f'reviews.json entry {i + 1}: stars must be 1 to 5')
+    return data
+
+REVIEWS = load_reviews()
+
+def reviews_html(p):
+    if not REVIEWS:
+        return ''
+    e = html_escape
+    cards = []
+    for i, r in enumerate(REVIEWS):
+        n = int(r['stars'])
+        stars = '<span class="stars" aria-label="%d מתוך 5">%s%s</span>' % (
+            n, '<i class="on"></i>' * n, '<i></i>' * (5 - n))
+        link = r.get('link', '').strip()
+        if link and not link.startswith('http'):
+            link = p + link
+        more = f'<a class="rv-link" href="{e(link)}">לאתר שבנינו {ICON_AR}</a>' if link else ''
+        cards.append(
+            f'<figure class="rev rv d{i % 3}">{stars}'
+            f'<blockquote>{e(r["text"])}</blockquote>'
+            f'<figcaption><b>{e(r["name"])}</b><span>{e(r["business"])}, {e(r["city"])}</span>{more}</figcaption></figure>')
+    count = len(REVIEWS)
+    title = 'מה אומרים בעלי העסקים' if count > 1 else 'מה אומר בעל העסק'
+    return f'''<section class="sec paper reviews" id="reviews">
+  <div class="wrap">
+    <div class="split2" style="align-items:end;margin-bottom:50px">
+      <h2 class="h-l rv">{title}</h2>
+      <p class="lead rv d1">במילים שלהם, ובאישור שלהם.</p>
+    </div>
+    <div class="revs">{''.join(cards)}</div>
+  </div>
+</section>
+'''
+
 PLANS = ['מזכירה', 'צמיחה', 'מחלקה מלאה']
 
 def plan_tags(m):
@@ -150,6 +201,7 @@ def plan_tags(m):
                    for f, n in zip(m.group(1), PLANS))
 
 def render(text, p):
+    text = text.replace('{REVIEWS}', reviews_html(p))
     text = re.sub(r'\{PL:([01]{3})\}', plan_tags, text)
     text = re.sub(r'\{FACE:([a-z#0-9]+):?(-?[0-9.]*):?([0-9]*)\}', face, text)
     return (text.replace('{P}', p).replace('{WA}', ICON_WA).replace('{AR}', ICON_AR)
