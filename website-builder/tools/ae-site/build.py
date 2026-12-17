@@ -194,6 +194,65 @@ def reviews_html(p):
 </section>
 '''
 
+# The three plans, in one place for home and pricing. Prices must match package/PACKAGE.md.
+PLAN_DATA = [
+    dict(key='full', name='מחלקה מלאה', face='green', hot=False, monthly=2990, per_day='פחות מ-₪100 ליום',
+         setup='הקמה ₪1,000', term='התחייבות לשנה',
+         who='לעסק שרוצה מחלקת שיווק בלי להעסיק אחת',
+         items=['מזכירה בוואטסאפ 24/7, עם תורים ותזכורות',
+                'הצעות מחיר, חשבוניות וגבייה',
+                'אתר שעובר לבעלותך אחרי שנה, ומייל עסקי',
+                'גוגל: פרופיל, 2 מאמרים בחודש וביקורות',
+                'רשתות: 12 פוסטים ו-8 רילסים בחודש, ועריכת תמונות',
+                'לוגו, מיתוג, מצגת וכרטיס ביקור דיגיטלי ולדפוס',
+                'וואטסאפ עסקי, קטלוג, רשימת תפוצה ומועדון לקוחות',
+                'פגישה חודשית, דוח מתחרים וסיכום כל ראשון'],
+         cta='לקבוע שיחת היכרות', wa='היי, מעניינת אותי חבילת מחלקה מלאה'),
+    dict(key='growth', name='צמיחה', face='coral', hot=True, monthly=1490, per_day='פחות מ-₪50 ליום',
+         setup='הקמה לפי היקף העסק', term='התחייבות לשנה',
+         who='לעסק שרוצה שימצאו אותו בגוגל ויבחרו בו',
+         items=['מזכירה בוואטסאפ 24/7, עם תורים ותזכורות',
+                'הצעות מחיר, חשבוניות וגבייה',
+                'אתר שעובר לבעלותך אחרי שנה, ומייל עסקי',
+                'גוגל: פרופיל, 2 מאמרים בחודש וביקורות',
+                'קטלוג ורשימת תפוצה בוואטסאפ',
+                'וואטסאפ עסקי מסודר וכרטיס ביקור דיגיטלי',
+                'סיכום כל יום ראשון'],
+         cta='לדבר איתנו על צמיחה', wa='היי, מעניינת אותי חבילת צמיחה'),
+    dict(key='sec', name='מזכירה', face='blue', hot=False, monthly=690, per_day='פחות מ-₪25 ליום',
+         setup='הקמה לפי היקף העסק', term='התחייבות לחצי שנה',
+         who='לעסק של אדם אחד שמפספס הודעות באמצע עבודה',
+         items=['מזכירה בוואטסאפ 24/7, גם בהודעות קוליות',
+                'שיחה שלא ענית הופכת להודעה בוואטסאפ',
+                'זימון תורים ותזכורת יום לפני',
+                'הצעות מחיר, חשבוניות וגבייה',
+                'וואטסאפ עסקי מסודר וכרטיס ביקור דיגיטלי',
+                'סיכום כל יום ראשון'],
+         cta='להתחיל בשבוע ניסיון', wa='היי, מעניינת אותי חבילת מזכירה'),
+]
+
+def plans_html(pricing):
+    out = []
+    for i, d in enumerate(PLAN_DATA):
+        delay = f' d{i}' if i else ''
+        m = d['monthly']
+        num = f'<b class="num" data-m="{m}">₪{m:,}</b>' if pricing else f'<b class="num">₪{m:,}</b>'
+        note = '<span data-annual-note hidden> · בתשלום שנתי מראש</span>' if pricing else ''
+        badge = '<span class="badge">הכי מתאימה לרוב העסקים</span>' if d['hot'] else ''
+        items = ''.join(f'<li>{x}</li>' for x in d['items'])
+        btn = 'btn' if d['hot'] else 'btn line'
+        out.append(f'''      <div class="plan{' hot' if d['hot'] else ''} rv{delay}">
+        {badge}<div class="pc">{{FACE:{d['face']}:0}}</div>
+        <h3>{d['name']}</h3><p class="who">{d['who']}</p>
+        <div class="price">{num}<small>לחודש</small></div>
+        <div class="perday">{d['per_day']}</div>
+        <div class="setup">{d['setup']} · {d['term']}{note}</div>
+        <ul>{items}</ul>
+        <a class="{btn}" data-wa="{d['wa']}" href="https://wa.me/972524666175">{d['cta']}</a>
+      </div>
+''')
+    return '<div class="plans">\n' + ''.join(out) + '    </div>'
+
 PLANS = ['מזכירה', 'צמיחה', 'מחלקה מלאה']
 
 def plan_tags(m):
@@ -201,6 +260,7 @@ def plan_tags(m):
                    for f, n in zip(m.group(1), PLANS))
 
 def render(text, p):
+    text = text.replace('{PLANS:home}', plans_html(False)).replace('{PLANS:pricing}', plans_html(True))
     text = text.replace('{REVIEWS}', reviews_html(p))
     text = re.sub(r'\{PL:([01]{3})\}', plan_tags, text)
     text = re.sub(r'\{FACE:([a-z#0-9]+):?(-?[0-9.]*):?([0-9]*)\}', face, text)

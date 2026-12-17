@@ -652,3 +652,5 @@ svg.ar{width:18px;height:18px;flex:none}
 .rev .rv-link{margin-top:8px;font-size:15px;font-weight:700;display:inline-flex;gap:8px;align-items:center;align-self:flex-start;border-bottom:2px solid currentColor}
 @media (max-width:1000px){.revs{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.rev{flex:0 0 84%;scroll-snap-align:center}}
+.plan .perday{display:inline-block;align-self:flex-start;width:max-content;margin-top:8px;font-size:14px;font-weight:800;color:var(--ink);background:var(--yellow);padding:4px 10px}
+.plan ul li{font-size:15.5px}
