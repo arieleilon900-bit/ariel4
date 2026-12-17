@@ -336,7 +336,7 @@ button{font:inherit;cursor:pointer}
 .compare{width:100%;border-collapse:collapse;min-width:640px;font-size:15.5px}
 .compare th,.compare td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}
 .compare th:first-child,.compare td:first-child{text-align:right}
-.compare thead th{font-size:18px;font-weight:900;position:sticky;top:76px;background:var(--paper)}
+.compare thead th{font-size:18px;font-weight:900;padding-top:20px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
 .compare .g-row td{background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-align:right}
 .compare .y{color:#3d8a26;font-weight:900}.compare .n{color:#aaa}
 
