@@ -477,7 +477,7 @@ svg.ar{width:18px;height:18px;flex:none}
 @media (max-width:900px){.show{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
 
 /* mood band: pinned while scrolling; all faces sad, then all flip to happy */
-.mood-band{height:280vh;padding:0;position:relative}
+.mood-band{height:160vh;padding:0;position:relative}
 .mood-band .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
 .mood-band .pin .wrap{width:100%}
 .mood-band .h-xl{margin-bottom:clamp(40px,6vw,80px)}

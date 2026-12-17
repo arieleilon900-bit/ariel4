@@ -92,7 +92,7 @@
     function moodScroll(){
       var r=band.getBoundingClientRect(),vh=window.innerHeight;
       var run=r.height-vh,p=run>0?(-r.top)/run:(r.top<vh*0.3?1:0);
-      var h=p>0.62;
+      var h=p>0.35;
       if(h!==happy){
         happy=h;band.classList.toggle('happy',h);
         bandFaces.forEach(function(f,i){flip(f,h?-1:1,h?1:-1,i*90);});
