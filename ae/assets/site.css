@@ -486,3 +486,17 @@ svg.ar{width:18px;height:18px;flex:none}
 .happy .faces-cap .c2{opacity:1}
 .happy .faces-cap .c1{opacity:.35}
 @media (prefers-reduced-motion:reduce){.mood-band{height:auto}.mood-band .pin{position:static;height:auto;padding:var(--sec) 0}}
+
+/* bigger labels everywhere */
+.subnav a{font-size:18px;padding:20px 18px;gap:10px}
+.subnav a i{width:13px;height:13px}
+.grp-h .k{font-size:20px;gap:12px}
+.grp-h .k i{width:16px;height:16px}
+.case .tag{font-size:17px;font-weight:600}
+.case .tag i{width:14px;height:14px}
+.crumb{font-size:16px}
+.sh small{font-size:16px}
+.lc .fix{font-size:15px}
+.faces-cap{font-size:17px}
+.item .in-p{font-size:13.5px}
+@media (max-width:600px){.subnav a{font-size:16px;padding:16px 12px}}
