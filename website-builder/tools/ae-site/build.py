@@ -75,7 +75,7 @@ def final(p):
   <img src="{p}img/hf/street.jpg" alt="" loading="lazy" width="1920" height="1080">
   <div class="wrap">
     <h2 class="rv"><span class="l">שבוע אחד בחינם.</span>בסופו תדע כמה לקוחות פספסת.</h2>
-    <p class="rv d1">המזכירה עונה ללקוחות שלך שבוע שלם. בסוף השבוע מקבלים דוח עם כל הפניות, ואז מחליטים.</p>
+    <p class="rv d1">קודם אנחנו עובדים בשבילך שבוע שלם, בחינם. בסופו מקבלים דוח עם כל הפניות, ורק אז מחליטים.</p>
     <div class="row rv d2">
       <a class="btn" data-wa="{TRIAL}" href="https://wa.me/972524666175">{ICON_WA}להתחיל שבוע ניסיון</a>
       <a class="btn line" href="{p}contact/">להשאיר פרטים</a>
