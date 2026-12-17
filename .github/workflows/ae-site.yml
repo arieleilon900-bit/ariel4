@@ -1,0 +1,51 @@
+name: A.E site to Cloudflare Pages
+
+# Publishes the A.E Automations website (ae/) to the Cloudflare Pages project
+# "ae-automations" (https://ae-automations.pages.dev). Static files only: no bots,
+# no messages. The three showcase sites the pages link to are copied in so their
+# links keep working. GitHub Pages (pages.yml) keeps serving the same files too.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ae/**'
+      - 'website-builder/clients/aven-residences/**'
+      - 'website-builder/clients/dan-eilon/**'
+      - 'website-builder/clients/yael-zohar-kol-interior-design/**'
+      - '.github/workflows/ae-site.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ae-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site
+        run: |
+          mkdir -p dist/website-builder/clients
+          cp -r ae/. dist/
+          for s in aven-residences dan-eilon yael-zohar-kol-interior-design; do
+            cp -r "website-builder/clients/$s" dist/website-builder/clients/
+          done
+          cp 404.html dist/404.html
+      - name: Create the Pages project (once)
+        run: npx -y wrangler@3 pages project create ae-automations --production-branch main || echo "exists"
+      - name: Publish
+        run: npx -y wrangler@3 pages deploy dist --project-name ae-automations --branch main --commit-dirty=true
+      - name: Check the site answers
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://ae-automations.pages.dev/ || true)
+            echo "try $i: $code"; [ "$code" = "200" ] && exit 0; sleep 10
+          done
+          echo "::warning::ae-automations.pages.dev did not answer 200 yet"
