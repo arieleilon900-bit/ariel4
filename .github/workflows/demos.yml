@@ -51,7 +51,8 @@ jobs:
       - name: Add the private plan page (link only, not indexed)
         run: |
           mkdir -p ../public/plan-5ffd271efc
-          cp ../../marketing/plan-2027/{index.html,playbook.html,growth-plan.html,leads.html,leads.xlsx,meet.html} ../public/plan-5ffd271efc/
+          cp ../../marketing/plan-2027/{index.html,playbook.html,growth-plan.html,leads.html,leads.xlsx,meet.html,packages.html} ../public/plan-5ffd271efc/
+          cp ../../marketing/plan-2027/packages.html ../public/packages.html
       - name: Publish the general demos
         run: npx wrangler pages deploy ../public --project-name onerishon-demo --branch main --commit-dirty=true
       - name: Publish David's demo

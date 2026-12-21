@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>עונה ראשון: החבילות</title>
+<meta property="og:title" content="עונה ראשון: שלוש חבילות">
+<meta property="og:description" content="מזכירה בוואטסאפ, שיווק, או הכל כלול. מה מקבלים בכל חבילה.">
+<meta property="og:image" content="https://onerishon.pages.dev/hero-sm.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EEE6;--ink:#2A211B;--mute:#76675B;--line:#E3D8CB;--card:#FFFDF9;--acc:#B5694A;--acc2:#8E4D33;--p1:#5E7B6A;--p2:#B5694A;--p3:#2A211B;--soft:#F3E9DE}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px;color:var(--mute)}
+.top b{color:var(--ink);font-weight:800}
+.hero{padding:26px 0 10px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:1.05;margin:0 0 14px;letter-spacing:-.5px;max-width:15ch}
+h1 em{font-style:normal;color:var(--acc2)}
+.lede{color:var(--mute);font-size:18px;max-width:58ch;margin:0}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;line-height:1.15}
+.sub{color:var(--mute);margin:0 0 20px;max-width:60ch}
+section{padding:44px 0 6px}
+/* three cards */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;display:flex;flex-direction:column;position:relative}
+.pk .n{font-size:13px;font-weight:800;letter-spacing:.3px;color:#fff;border-radius:99px;padding:3px 11px;align-self:flex-start}
+.pk h3{font-family:"Frank Ruhl Libre",serif;font-size:30px;margin:12px 0 2px;line-height:1.1}
+.pk .t{font-weight:700;margin:0 0 10px}
+.pk p{margin:0 0 12px;color:var(--mute)}
+.pk .for{font-size:14.5px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:auto}
+.pk .for b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.pk a.go{display:block;text-align:center;margin-top:14px;border-radius:99px;padding:11px;font-weight:700;text-decoration:none;border:1.5px solid currentColor}
+.pk.p1 .n{background:var(--p1)}.pk.p1 a.go{color:var(--p1)}
+.pk.p2 .n{background:var(--p2)}.pk.p2 a.go{color:var(--p2)}
+.pk.p2{border:2px solid var(--p2);box-shadow:0 20px 40px -28px rgba(142,77,51,.6)}
+.pk.p2 .star{position:absolute;top:-12px;left:18px;background:var(--p2);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px}
+.pk.p3{background:var(--p3);color:#F4EEE6;border-color:var(--p3)}
+.pk.p3 p{color:#cbbfb2}.pk.p3 .n{background:#F4EEE6;color:var(--p3)}
+.pk.p3 .for{background:#3a2f27;color:#d9cdbf}.pk.p3 .for b{color:#fff}
+.pk.p3 a.go{color:#F4EEE6}
+/* base */
+.base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+.b i{font-style:normal;font-size:22px;display:block;margin-bottom:4px}
+.b b{display:block;margin-bottom:2px}.b span{color:var(--mute);font-size:14.5px}
+/* package detail */
+.pd{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 24px;margin-top:18px}
+.pd.dark{background:var(--p3);color:#F4EEE6;border-color:var(--p3)}
+.pd.dark .sub,.pd.dark .g li span{color:#cbbfb2}
+.pd.dark .g h4{color:#E8B9A2}
+.pd.dark .inc{background:#3a2f27;color:#e9ded2}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:13px;font-weight:800;color:#fff;border-radius:99px;padding:3px 11px}
+.inc{background:var(--soft);border-radius:14px;padding:12px 14px;margin:4px 0 18px;font-weight:500}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.g h4{margin:14px 0 6px;font-size:15px;letter-spacing:.2px;color:var(--acc2)}
+.g ul{list-style:none;margin:0;padding:0}
+.g li{padding:7px 0 7px 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:22px 1fr;gap:6px}
+.pd.dark .g li{border-color:#4a3d33}
+.g li::before{content:"✓";font-weight:800;color:var(--acc)}
+.pd.dark .g li::before{color:#E8B9A2}
+.g li b{display:block;font-weight:700}
+.g li span{display:block;color:var(--mute);font-size:14.5px;grid-column:2}
+.g li b{grid-column:2;grid-row:1}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:right}
+.cmp thead th{background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.cmp tr.sec td{background:var(--soft);font-weight:800;color:var(--acc2);text-align:right;font-size:14px}
+.cmp td.y{color:var(--p1);font-weight:800}.cmp td.no{color:#c5b8aa}
+.cmp tbody tr:last-child td{border-bottom:0}
+/* addons, steps, promises */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:8px}
+.st b{display:block}.st span{color:var(--mute);font-size:14.5px}
+.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 2px;color:var(--mute)}
+.cta{margin:46px 0 30px;background:var(--ink);color:#F4EEE6;border-radius:26px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.cta h2{color:#fff;margin:0 0 4px}.cta p{margin:0;color:#cbbfb2}
+.cta a{background:#25D366;color:#0b2b16;text-decoration:none;font-weight:800;border-radius:99px;padding:14px 24px;white-space:nowrap}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 18px 34px}
+@media (max-width:900px){.three{grid-template-columns:1fr}.base{grid-template-columns:1fr 1fr}.g{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.prom{grid-template-columns:1fr}}
+@media (max-width:560px){.base{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:8px 6px}.pd{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span><b>עונה ראשון</b> · מזכירה עם AI בוואטסאפ</span><span>החבילות</span></div>
+
+<header class="hero">
+  <h1>שלוש חבילות. אותה מטרה: <em>אף לקוח לא הולך לאיבוד.</em></h1>
+  <p class="lede">מתחילים במזכירה שעונה לכל פנייה תוך שניות. מוסיפים שיווק שמביא עוד פניות. או שאנחנו לוקחים על עצמנו את כל הדרך, מהמודעה ועד הלקוח שחוזר. כל חבילה כוללת את כל מה שבחבילה שלפניה.</p>
+</header>
+
+<div class="three">
+  <article class="pk p1">
+    <span class="n">חבילה 1</span>
+    <h3>עונה</h3>
+    <p class="t">המזכירה</p>
+    <p>מזכירה בוואטסאפ שעונה לכל לקוח, בשם העסק ובסגנון שלך, 24 שעות ביממה. קובעת, מזכירה, ושולחת לך סיכום אחד מסודר.</p>
+    <div class="for"><b>מתאים למי ש:</b>כבר יש לו פניות, ומפספס אותן כי הוא באמצע עבודה, בטיפול או על סולם.</div>
+    <a class="go" href="#p1">מה כלול</a>
+  </article>
+  <article class="pk p2">
+    <span class="star">הכי מבוקשת</span>
+    <span class="n">חבילה 2</span>
+    <h3>עונה + צמיחה</h3>
+    <p class="t">המזכירה והשיווק</p>
+    <p>כל מה שבחבילה 1, ואנחנו גם מביאים לך פניות חדשות: מודעות, סרטונים, גוגל וביקורות, והחזרת לקוחות ותיקים.</p>
+    <div class="for"><b>מתאים למי ש:</b>רוצה יותר לקוחות, לא רק לא לפספס את אלה שכבר כותבים.</div>
+    <a class="go" href="#p2">מה כלול</a>
+  </article>
+  <article class="pk p3">
+    <span class="n">חבילה 3</span>
+    <h3>הכל כלול</h3>
+    <p class="t">אנחנו המחלקה שלך</p>
+    <p>כל מה שבחבילות 1 ו-2, ועוד אתר, ניהול רשתות מלא, אסטרטגיה חודשית ואיש קשר צמוד. אתה עובד, אנחנו דואגים לכל השאר.</p>
+    <div class="for"><b>מתאים למי ש:</b>רוצה לגדול מהר, ולא רוצה לנהל ספקים, קמפיינים ותוכן בעצמו.</div>
+    <a class="go" href="#p3">מה כלול</a>
+  </article>
+</div>
+
+<section>
+  <h2>בכל חבילה, מהיום הראשון</h2>
+  <p class="sub">הבסיס שלא משתנה, באיזו חבילה שלא תבחר.</p>
+  <div class="base">
+    <div class="b"><i>📱</i><b>המספר שלך נשאר שלך</b><span>אותו מספר וואטסאפ, אותה אפליקציה. הלקוחות לא מרגישים שום שינוי.</span></div>
+    <div class="b"><i>✅</i><b>חיבור רשמי של Meta</b><span>דרך שותף רשמי של וואטסאפ. בלי תוכנות פיראטיות ובלי סכנת חסימה.</span></div>
+    <div class="b"><i>🗣️</i><b>מדברת כמוך</b><span>לומדים את הסגנון, המילים והכללים שלך. מה שאתה לא אומר, גם היא לא אומרת.</span></div>
+    <div class="b"><i>⚡</i><b>באוויר תוך שבוע</b><span>אנחנו מקימים הכל. אתה עונה על כמה שאלות ובודק שיחות לדוגמה.</span></div>
+    <div class="b"><i>🤫</i><b>יודעת מתי לשתוק</b><span>לא עונה לאנשי הקשר השמורים שלך, ושותקת בשיחה שבה אתה עונה בעצמך.</span></div>
+    <div class="b"><i>🕯️</i><b>שומרת על השעות</b><span>הודעות יזומות רק בשעות סבירות, לא בשבת ולא בחג.</span></div>
+    <div class="b"><i>🔒</i><b>המידע שלך</b><span>הלקוחות והשיחות שייכים לך. לא משתמשים בהם לשום דבר אחר.</span></div>
+    <div class="b"><i>🛠️</i><b>אנחנו מתחזקים</b><span>בדיקה אוטומטית כל בוקר, ותיקון לפני שאתה בכלל שם לב.</span></div>
+  </div>
+</section>
+
+<section id="p1">
+  <div class="pd">
+    <div class="head"><span class="tag" style="background:var(--p1)">חבילה 1</span><h2>עונה: המזכירה</h2></div>
+    <p class="sub">מזכירה שלא הולכת הביתה, לא חולה ולא שוכחת. עונה לכל פנייה תוך שניות, ושולחת לך רק את מה שחשוב.</p>
+    <div class="g">
+      <div><h4>עונה לכל פנייה</h4><ul>
+        <li><b>תשובה תוך שניות, 24/7</b><span>גם בלילה, גם בשבת, גם כשאתה באמצע עבודה.</span></li>
+        <li><b>וואטסאפ ואינסטגרם</b><span>מי שכותב בהודעה פרטית באינסטגרם מקבל תשובה באותה רמה.</span></li>
+        <li><b>עונה על השאלות שחוזרות כל יום</b><span>"כמה זה עולה?", "איפה אתם?", "זה כואב?", "יש חניה?". לפי התשובות שלך בלבד.</span></li>
+        <li><b>מבינה עברית של אמת</b><span>הודעות קוליות, קיצורים, שגיאות כתיב ותמונות. עונה גם באנגלית, ערבית ורוסית.</span></li>
+        <li><b>מחירים רק כמו שאתה רוצה</b><span>מחירון מלא, "החל מ", או בלי מחירים בכלל. אתה מחליט.</span></li>
+        <li><b>מזהה דחוף</b><span>מקרה דחוף מגיע אליך מיד, עם כל הפרטים.</span></li>
+        <li><b>מסננת ספאם</b><span>הודעות זבל לא מגיעות אליך בכלל.</span></li>
+      </ul></div>
+      <div><h4>קובעת ומזכירה</h4><ul>
+        <li><b>קובעת תורים ביומן הגוגל שלך</b><span>מציעה רק שעות פנויות באמת, לפי השעות, ההפסקות והעובדים שלך.</span></li>
+        <li><b>תזכורת עם כפתורים</b><span>יום לפני: "מאשר הגעה / רוצה לשנות / מבטל". פחות לקוחות שלא מגיעים.</span></li>
+        <li><b>רשימת המתנה</b><span>מישהו ביטל? היא מציעה את המקום למי שחיכה, לבד.</span></li>
+        <li><b>שיחה שלא נענתה הופכת לוואטסאפ</b><span>מי שהתקשר ולא ענית לו מקבל הודעה תוך דקה (עם ספק טלפוניה מתאים).</span></li>
+        <li><b>שאלות לפני תור</b><span>מה שחשוב לך לדעת מראש, נשאל לפני שקובעים.</span></li>
+      </ul>
+      <h4>אתה מקבל הכל מסודר</h4><ul>
+        <li><b>סיכום אחד לכל פנייה</b><span>מי, מה הוא צריך, מתי ואיפה. בוואטסאפ או במייל. בלי לגלול שיחות.</span></li>
+        <li><b>רשימת בוקר</b><span>כל בוקר: מי מגיע היום ומה מחכה לך.</span></li>
+        <li><b>תזכורת כשלא חזרת ללקוח</b><span>אחרי שעה ואחרי שעתיים, ולקוח שמחכה מקבל הודעת הרגעה.</span></li>
+        <li><b>שליטה מהטלפון</b><span>"מחר", "חסום יום רביעי", "בטל תור". כותבים לה כמו לעובד.</span></li>
+      </ul></div>
+      <div><h4>אחרי שהעבודה נגמרה</h4><ul>
+        <li><b>קבלות וחשבוניות נשלחות לבד</b><span>מתחבר ליש חשבונית. הפקת מסמך, והלקוח מקבל אותו בוואטסאפ.</span></li>
+        <li><b>הצעות מחיר נשלחות ונבדקות</b><span>מי שקיבל הצעה ולא ענה מקבל תזכורת עדינה.</span></li>
+        <li><b>בקשת ביקורת בגוגל</b><span>בזמן הנכון, ללקוחות מרוצים. ככה מצטברים כוכבים.</span></li>
+        <li><b>הוראות אחרי טיפול או עבודה</b><span>נשלחות אוטומטית, כדי שלא יתקשרו לשאול.</span></li>
+        <li><b>תזכורת לפעם הבאה</b><span>"הגיע הזמן לטיפול הבא" או "עברה שנה מההתקנה". לקוח שחוזר בלי שעשית כלום.</span></li>
+      </ul></div>
+      <div><h4>יודעים מה קורה</h4><ul>
+        <li><b>דוח שבועי בשקלים</b><span>כמה פניות, כמה נקבעו, וכמה כסף נכנס דרך המזכירה.</span></li>
+        <li><b>טבלת לקוחות</b><span>כל מי שפנה, במקום אחד, עם מה שהוא ביקש.</span></li>
+        <li><b>שיחת בדיקה אחרי 30 יום</b><span>עוברים יחד על המספרים ומשפרים תשובות.</span></li>
+        <li><b>עדכונים בלי הגבלה</b><span>מחיר השתנה? שירות חדש? כותבים לנו ומעדכנים.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="pd" style="border:2px solid var(--p2)">
+    <div class="head"><span class="tag" style="background:var(--p2)">חבילה 2</span><h2>עונה + צמיחה: המזכירה והשיווק</h2></div>
+    <p class="sub">המזכירה דואגת שאף פנייה לא תלך לאיבוד. השיווק דואג שיהיו הרבה יותר פניות. ביחד זה עובד הרבה יותר טוב מכל אחד לבד.</p>
+    <div class="inc">✦ כל מה שבחבילה 1, ועוד:</div>
+    <div class="g">
+      <div><h4>פרסום ממומן</h4><ul>
+        <li><b>ניהול מודעות בפייסבוק ובאינסטגרם</b><span>בונים, מעלים, בודקים מה עובד ומשפרים כל שבוע. תקציב הפרסום משולם ישירות למטא.</span></li>
+        <li><b>מודעה שנגמרת בוואטסאפ</b><span>מי שלוחץ מגיע ישר למזכירה ומקבל תשובה תוך שניות, לא לטופס ששוכחים.</span></li>
+        <li><b>פרסום חוזר</b><span>מי שנכנס ולא כתב רואה אותך שוב.</span></li>
+        <li><b>מעקב אחרי המתחרים</b><span>מה הם מפרסמים, באילו מחירים, ומה אפשר לעשות טוב מהם.</span></li>
+      </ul>
+      <h4>תוכן</h4><ul>
+        <li><b>סרטונים קצרים כל חודש</b><span>לרילס ולטיקטוק, מהתמונות והעבודות שלך, מוכנים לפרסום.</span></li>
+        <li><b>פוסטים ועיצובים</b><span>מבצעים, לפני ואחרי, חגים ועונות.</span></li>
+        <li><b>כתיבה בשבילך</b><span>טקסטים למודעות, לפוסטים ולאינסטגרם, בסגנון שלך.</span></li>
+      </ul></div>
+      <div><h4>גוגל</h4><ul>
+        <li><b>כרטיס גוגל מסודר</b><span>שעות, תמונות, שירותים ותשובות לשאלות, כדי שתופיע ראשון במפות.</span></li>
+        <li><b>מכונת ביקורות</b><span>בקשות ביקורת אחרי כל עבודה, ותשובות מנומסות לכל ביקורת.</span></li>
+        <li><b>דף נחיתה לקמפיין</b><span>דף אחד, מהיר ויפה, שכל כולו נועד להביא פנייה.</span></li>
+      </ul>
+      <h4>לקוחות ותיקים</h4><ul>
+        <li><b>קמפיין החזרת לקוחות</b><span>שולחים לך את רשימת הלקוחות, והמזכירה מחזירה את מי שלא הגיע מזמן. רק ללקוחות שלך, ובהתאם לחוק.</span></li>
+        <li><b>חבר מביא חבר</b><span>לקוח מרוצה מקבל הצעה להביא חבר.</span></li>
+        <li><b>מבצעים לעונות ולחגים</b><span>מוכנים מראש, יוצאים בזמן.</span></li>
+      </ul></div>
+      <div><h4>מדידה</h4><ul>
+        <li><b>דוח חודשי מלא</b><span>כמה עלה הפרסום, כמה פניות הגיעו, כמה נסגרו, וכמה כל לקוח עלה לך.</span></li>
+        <li><b>בדיקת לקוח סמוי</b><span>אנחנו כותבים לך ולמתחרים כמו לקוחות, ומראים לך מי עונה מהר יותר.</span></li>
+        <li><b>שיחת תוצאות חודשית</b><span>מה עבד, מה לא, ומה עושים בחודש הבא.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="pd dark">
+    <div class="head"><span class="tag" style="background:#F4EEE6;color:var(--p3)">חבילה 3</span><h2 style="color:#fff">הכל כלול: אנחנו המחלקה שלך</h2></div>
+    <p class="sub">מחלקת שיווק ושירות לקוחות שלמה, בלי לגייס אף עובד. אתה מתעסק בעבודה עצמה, ואנחנו בכל מה שמסביב.</p>
+    <div class="inc">✦ כל מה שבחבילות 1 ו-2, ועוד:</div>
+    <div class="g">
+      <div><h4>נוכחות מלאה ברשת</h4><ul>
+        <li><b>אתר חדש ברמה הכי גבוהה</b><span>עיצוב מיוחד לעסק שלך, מהיר בטלפון, עם המזכירה בתוכו. כמו האתר שלנו.</span></li>
+        <li><b>ניהול אינסטגרם ופייסבוק מלא</b><span>פוסטים, סטוריז וסרטונים בקביעות. לוח תוכן חודשי שאתה רק מאשר.</span></li>
+        <li><b>יותר סרטונים ותוכן</b><span>כמות כפולה מחבילה 2, כולל סרטוני הסבר על השירותים שלך.</span></li>
+        <li><b>שאלות נפוצות ומאמרים באתר</b><span>כדי שגוגל ימצא אותך כשמחפשים את מה שאתה עושה, באזור שלך.</span></li>
+      </ul>
+      <h4>פרסום בכל מקום</h4><ul>
+        <li><b>גם קמפיינים בגוגל</b><span>מי שמחפש עכשיו את מה שאתה עושה, מגיע אליך.</span></li>
+        <li><b>ניסויים כל חודש</b><span>מודעות, קהלים והצעות חדשות. מה שמנצח נשאר.</span></li>
+      </ul></div>
+      <div><h4>ליווי צמוד</h4><ul>
+        <li><b>איש קשר אישי</b><span>מספר אחד, בן אדם אחד שמכיר את העסק שלך. תשובה באותו יום.</span></li>
+        <li><b>פגישת אסטרטגיה חודשית</b><span>יעדים, מספרים, ותוכנית לחודש הבא.</span></li>
+        <li><b>תוכנית שיווק לרבעון</b><span>מה עושים, מתי, ולמה. כתוב ומוסכם מראש.</span></li>
+        <li><b>עדיפות בכל דבר</b><span>שינויים ותיקונים לפני כולם.</span></li>
+      </ul>
+      <h4>הכל מחובר</h4><ul>
+        <li><b>לוח בקרה אחד</b><span>כל הפניות, התורים, הקמפיינים והכסף, במסך אחד בטלפון.</span></li>
+        <li><b>אוטומציות לפי העסק שלך</b><span>יום הולדת, ליווי בסדרת טיפולים, הצעה לשדרוג, כל מה שחוזר על עצמו אצלך.</span></li>
+        <li><b>כמה סניפים ומספרים</b><span>כל סניף עם המזכירה שלו, ודוח אחד שמחבר הכל.</span></li>
+        <li><b>הדרכה לצוות</b><span>העובדים שלך יודעים איך לעבוד עם המזכירה ועם הלוח.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>ההשוואה המלאה</h2>
+  <p class="sub">ממה כל חבילה בנויה, בטבלה אחת.</p>
+  <div style="overflow-x:auto">
+  <table class="cmp">
+    <thead><tr><th></th><th>עונה</th><th>עונה + צמיחה</th><th>הכל כלול</th></tr></thead>
+    <tbody>
+      <tr class="sec"><td colspan="4">המזכירה</td></tr>
+      <tr><td>תשובה תוך שניות 24/7, וואטסאפ ואינסטגרם</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>קביעת תורים, תזכורות, רשימת המתנה</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>שיחה שלא נענתה ← וואטסאפ</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>קבלות, הצעות מחיר וביקורות לבד</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>סיכום לכל פנייה, רשימת בוקר, דוח שבועי</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr class="sec"><td colspan="4">השיווק</td></tr>
+      <tr><td>ניהול מודעות בפייסבוק ובאינסטגרם</td><td class="no">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>סרטונים ופוסטים כל חודש</td><td class="no">·</td><td class="y">✓</td><td class="y">כפול</td></tr>
+      <tr><td>כרטיס גוגל, ביקורות, דף נחיתה</td><td class="no">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>החזרת לקוחות ותיקים, חבר מביא חבר</td><td class="no">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>דוח חודשי ושיחת תוצאות</td><td class="no">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr class="sec"><td colspan="4">הכל כלול</td></tr>
+      <tr><td>אתר חדש</td><td class="no">·</td><td class="no">·</td><td class="y">✓</td></tr>
+      <tr><td>ניהול רשתות מלא וקמפיינים בגוגל</td><td class="no">·</td><td class="no">·</td><td class="y">✓</td></tr>
+      <tr><td>איש קשר אישי ופגישת אסטרטגיה</td><td class="no">·</td><td class="no">·</td><td class="y">✓</td></tr>
+      <tr><td>לוח בקרה ואוטומציות לפי העסק</td><td class="no">·</td><td class="no">·</td><td class="y">✓</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>תוספות לכל חבילה</h2>
+  <p class="sub">אפשר להוסיף בכל שלב, לפי מה שהעסק צריך.</p>
+  <div class="chips">
+    <span>סניף או מספר נוסף</span><span>אתר בלבד</span><span>קמפיין החזרת לקוחות חד-פעמי</span><span>יום צילום סרטונים</span><span>מזכירה גם למייל ולטופס באתר</span><span>חיבור למערכת שכבר יש לך</span><span>שפה נוספת</span><span>הדרכה לעובד חדש</span>
+  </div>
+</section>
+
+<section>
+  <h2>איך מתחילים</h2>
+  <p class="sub">שבוע אחד מהשיחה ועד שהמזכירה עונה ללקוחות שלך.</p>
+  <div class="steps">
+    <div class="st"><b>שיחת היכרות</b><span>20 דקות: מה העסק, מאיפה מגיעות הפניות, ומה הכי כואב היום.</span></div>
+    <div class="st"><b>דמו בשם העסק שלך</b><span>בונים מזכירה עם השם, השירותים והסגנון שלך, ואתה כותב לה כמו לקוח.</span></div>
+    <div class="st"><b>הקמה</b><span>מחברים את הוואטסאפ, היומן והחשבוניות. אתה מאשר את התשובות.</span></div>
+    <div class="st"><b>באוויר</b><span>המזכירה עונה. אחרי 30 יום עוברים יחד על המספרים.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>מה אנחנו מתחייבים</h2>
+  <div class="prom">
+    <div class="b"><b>שקיפות מלאה</b><span>כל שיחה וכל מספר פתוחים לך. אין קופסה שחורה.</span></div>
+    <div class="b"><b>אתה שולט</b><span>אפשר לכבות את המזכירה בכל רגע, ולענות בעצמך.</span></div>
+    <div class="b"><b>בלי ספאם</b><span>לא שולחים פרסום למי שלא הסכים. העסק שלך שומר על שם טוב.</span></div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>שאלות שחוזרות</h2>
+  <details><summary>הלקוחות ירגישו שזה בוט?</summary><p>היא כותבת קצר, חם ובסגנון שלך. אם מישהו שואל ישירות, היא לא משקרת, ואומרת שהיא עונה בשמך ושאתה רואה הכל.</p></details>
+  <details><summary>מה אם היא לא יודעת לענות?</summary><p>היא אומרת "אני בודקת ומעדכנת", ושולחת לך את השאלה. אף פעם לא ממציאה.</p></details>
+  <details><summary>אני צריך להחליף מספר או אפליקציה?</summary><p>לא. אותו מספר, אותה אפליקציית וואטסאפ ביזנס. אתה ממשיך לראות את כל השיחות ולענות מתי שתרצה.</p></details>
+  <details><summary>אפשר להתחיל בחבילה 1 ולעבור אחר כך?</summary><p>כן. רוב העסקים מתחילים במזכירה, ועוברים לשיווק כשהם רואים כמה פניות הם כבר מצליחים לסגור.</p></details>
+  <details><summary>מה עם תקציב הפרסום?</summary><p>בחבילות 2 ו-3 אנחנו מנהלים את הפרסום. התקציב עצמו משולם ישירות למטא או לגוגל, ואתה רואה כל שקל.</p></details>
+</section>
+
+<div class="cta"><div><h2>רוצה לראות איך זה נראה אצלך?</h2><p>נבנה לך דמו בשם העסק שלך, בלי התחייבות.</p></div><a href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A8%D7%99%D7%90%D7%9C%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA%20%D7%95%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">לדבר עם אריאל בוואטסאפ</a></div>
+</div>
+<footer>עונה ראשון · <a href="https://onerishon.pages.dev">onerishon.pages.dev</a></footer>
+</body>
+</html>
