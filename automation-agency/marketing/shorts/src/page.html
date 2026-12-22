@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:M;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2) format('woff2');font-weight:900}
+@font-face{font-family:M;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2) format('woff2');font-weight:700}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{display:block}
+.lbl{position:absolute;left:0;top:0;font-family:M;font-weight:800;letter-spacing:4px;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85);will-change:transform}
+.lbl small{display:block;text-align:center;font-weight:700;letter-spacing:2px;opacity:.85}
+.txt{position:absolute;left:0;right:0;text-align:center;font-family:M;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.9)}
+.big{font-weight:900;font-size:78px;letter-spacing:3px;line-height:1.1;padding:0 70px}
+.day{bottom:200px;left:auto;right:70px;text-align:right;font-weight:800;font-size:58px;letter-spacing:8px;color:#d9d9d9}
+.end{top:330px;font-weight:900;font-size:76px;line-height:1.12;letter-spacing:1px;padding:0 80px}
+.sub2{font-weight:700;font-size:40px;letter-spacing:3px;color:#bbb}
+</style></head>
+<body><div id="stage"></div>
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="engine.js"></script>
+<script id="scene-script"></script>
+<script>
+const s=document.createElement('script');s.src=new URLSearchParams(location.search).get('s')+'.js';
+s.onload=()=>{window.READY=true};document.body.appendChild(s);
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+# סרטוני שורטס: משמעת ומוטיבציה (ערוץ חדש, באנגלית)
+
+סגנון: דמויות לבנות על רקע כהה, מטאפורה אחת, 15-20 שניות, אנכי 1080x1920, בלי סאונד (מוסיפים צליל טרנדי באפליקציה).
+נבנה בתלת-ממד במחשב, לא ב-AI. ההגדרה "נוצר ב-AI" לא חובה.
+
+## לוח העלאה (2 ביום, 12:00 ו-20:00 שעון ישראל)
+| # | קובץ | מתי | כותרת |
+|---|---|---|---|
+| 1 | 01-plus1-vs-minus1.mp4 | 22/12 20:00 | 1% better every day vs 1% worse. Which one are you? |
+| 2 | 02-intensity-vs-consistency.mp4 | 23/12 12:00 | 10 blocks in one day or 1 block every day? |
+| 3 | 03-comfort-zone.mp4 | 23/12 20:00 | Nothing grows in your comfort zone. |
+
+האשטגים לכולם: #discipline #selfimprovement #motivation #habits #mindset #shorts
+
+## איפה
+- טיקטוק: מחובר דרך Higgsfield (חשבון "tiktok"). כל פרסום דורש אישור של אריאל בטופס.
+- יוטיוב ואינסטגרם: עוד אין חיבור. מתזמנים ידנית: YouTube Studio ו-Meta Business Suite.
+
+## איך מכינים סרטון חדש
+`src/`: מנוע תלת-ממד (three.js) + סצנה לכל סרטון. `node shoot.cjs v1 --video` מרנדר (צריך three ו-@fontsource/montserrat ב-node_modules).
