@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SOS Clean, ההצעה שלך</title>
+<meta property="og:title" content="SOS Clean, ההצעה שלך">
+<meta property="og:description" content="100 פניות בחודש לניקוי ספות במרכז. מעונה ראשון.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EE;--ink:#1E272C;--mute:#646C70;--line:#DDD7CE;--paper:#FFFEFB;--ice:#2B7192;--ice-s:#E4EFF3;--warm:#BD6B3B;--warm-s:#F5E7DC}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Hebrew",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:780px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.top b{color:var(--ink)}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.1;margin:44px 0 18px}
+h2{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 14px}
+.sign{color:var(--mute);font-size:15.5px}
+section{margin-top:60px}
+.m{color:var(--mute)}
+/* year */
+.year{margin:22px 0 10px;padding:20px 18px 14px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:120px}
+.bars i{display:block;border-radius:3px 3px 0 0;background:#C6DCE5}
+.bars i.h{background:var(--warm)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;font-size:11.5px;color:var(--mute);text-align:center;margin-top:5px}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+/* chat + summary */
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;margin:26px 0}
+.phone{background:#E8E1D6;border:7px solid var(--ink);border-radius:26px;padding:12px;overflow:hidden}
+.ph{background:#1E5446;color:#fff;margin:-12px -12px 10px;padding:11px 14px;font-weight:700;font-size:15px}
+.ph small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.b{max-width:85%;padding:7px 10px;border-radius:9px;margin:5px 0;font-size:14px;line-height:1.45}
+.b.c{background:#fff;margin-left:auto}
+.b.r{background:#D7F5C6;margin-right:auto}
+.b.pic{padding:4px}.b.pic span{display:grid;place-items:center;height:58px;border-radius:6px;background:#263035;color:#9FE0A6;font:700 20px ui-monospace,monospace}
+.note{background:var(--paper);border:1px solid var(--line);border-right:4px solid #3F8A62;border-radius:6px;padding:16px 18px}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15.5px}
+.note dt{color:var(--mute)}.note dd{margin:0}
+/* plain two-col list */
+.list{columns:2;column-gap:34px;margin:8px 0 0;padding:0;list-style:none}
+.list li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-weight:700}
+.list span{color:var(--mute);font-size:15.5px}
+/* organic */
+.ideas{margin:10px 0 0;padding:0;list-style:none;counter-reset:i}
+.ideas li{padding:9px 0;border-top:1px dashed var(--line);display:flex;gap:14px}
+.ideas li::before{counter-increment:i;content:counter(i);font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--warm);min-width:16px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px;background:var(--paper)}
+th,td{text-align:right;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--warm-s);font-weight:700}
+.money{background:var(--ink);color:#E9EFF1;border-radius:6px;padding:22px 24px;margin-top:16px}
+.save td:not(:first-child){white-space:nowrap;font-weight:700}.save small{font-weight:400;color:var(--mute);font-size:13px}
+.money h2{color:#fff}
+.money .n{font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,5vw,42px);color:#fff;line-height:1;margin:6px 0 10px}
+.money p{color:#B9C7CC}
+.end{margin:60px 0 30px;padding-top:30px;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:#1F9D55;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:13px 22px;margin-top:6px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto}.list{columns:1}.months{font-size:9.5px}.bars,.months{gap:3px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span><b>עונה ראשון</b></span><span>הצעה ל-SOS Clean · דצמבר 2026</span></div>
+
+<h1>100 פניות בחודש לניקוי ספות במרכז</h1>
+<p>שאלת כמה עולה ליד ואם אפשר להגיע ל-15-20 ₪. ריכזתי כאן תשובה כנה: כמה זה עולה בכל ערוץ, איפה המחיר הזה באמת אפשרי, ומה צריך כדי שליד זול יהפוך לעבודה ולא ילך לאיבוד.</p>
+<p class="sign">אריאל, עונה ראשון</p>
+
+<section>
+  <h2>כמה עולה ליד במרכז</h2>
+  <p>ניקוי ספות במרכז הוא תחום עם הרבה מתחרים, אז המחיר תלוי מאוד באיפה מפרסמים. אלה מספרים משוערים מהשוק, ואת המחיר האמיתי שלך נראה אחרי שבועיים של פרסום.</p>
+  <table>
+    <tr><th>איפה</th><th>ליד עולה בערך</th><th>100 לידים בחודש</th></tr>
+    <tr><td><b>פייסבוק ואינסטגרם</b><br><span class="m">סרטוני לפני ואחרי</span></td><td>15-30 ₪</td><td>1,500-3,000 ₪ תקציב</td></tr>
+    <tr><td><b>גוגל ממומן</b><br><span class="m">מי שמחפש עכשיו "ניקוי ספות"</span></td><td>30-60 ₪</td><td>3,000-6,000 ₪ תקציב</td></tr>
+    <tr><td><b>גוגל מפות</b><br><span class="m">הפרופיל העסקי שלך</span></td><td>כמעט חינם</td><td>לא יביא 100 לבד, אבל מוסיף פניות כל חודש</td></tr>
+  </table>
+  <p class="cap">התקציב משולם ישר לפייסבוק או לגוגל. הוא לא כולל את הניהול שלנו.</p>
+  <p style="margin-top:18px">את ה-15-20 ₪ שאלת עליהם מקבלים בדרך כלל בפייסבוק ובאינסטגרם. ספה מלוכלכת שהופכת לנקייה בעשר שניות זה בדיוק סוג הסרטון שאנשים עוצרים עליו. הלידים שם זולים יותר, אבל חלקם רק "בודקים מחיר". לכן מה שקורה אחרי שהם כותבים חשוב לא פחות מכמה שילמת עליהם.</p>
+</section>
+
+<section>
+  <h2>מי שעונה ראשון סוגר</h2>
+  <p>מי שמחפש ניקוי ספות שולח הודעה לשלושה או ארבעה עסקים ביחד, ובדרך כלל סוגר עם הראשון שחוזר אליו עם תשובה ברורה. אם אתה באמצע עבודה ועונה אחרי שעה, שילמת על ליד שכבר הלך למישהו אחר.</p>
+  <p>בשביל זה יש את המזכירה שלנו. היא עונה בוואטסאפ תוך שניות, בכל שעה, אוספת את כל מה שצריך, ושולחת לך סיכום אחד מסודר.</p>
+  <div class="duo">
+    <div class="phone" aria-hidden="true">
+      <div class="ph">SOS Clean<small>מקוון</small></div>
+      <div class="b c">היי, כמה עולה ניקוי לספה תלת מושבית?</div>
+      <div class="b r">היי! תודה שפנית ל-SOS Clean 😊 כדי לתת לך מחיר מדויק: הספה מבד או מעור? ואפשר תמונה שלה?</div>
+      <div class="b c">בד, יש כתמים של קפה</div>
+      <div class="b c pic"><span>תמונה</span></div>
+      <div class="b r">מעולה, קיבלתי. באיזו עיר אתם, ומתי נוח לכם?</div>
+      <div class="b c">רמת גן, יום חמישי אחה"צ</div>
+      <div class="b r">סגור. העברתי את הכל, ותקבלי מחיר ושעה מדויקת תוך כמה דקות.</div>
+    </div>
+    <div class="note">
+      <b>מה מגיע אליך</b>
+      <dl>
+        <dt>מה</dt><dd>ספה תלת מושבית, בד, כתמי קפה</dd>
+        <dt>תמונה</dt><dd>מצורפת</dd>
+        <dt>איפה</dt><dd>רמת גן</dd>
+        <dt>מתי</dt><dd>חמישי אחר הצהריים</dd>
+        <dt>טלפון</dt><dd>מהוואטסאפ</dd>
+      </dl>
+      <p class="cap">אתה רק שולח מחיר ושעה. אם הלקוחה לא עונה, המזכירה מזכירה לה בעצמה.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>מה אנחנו עושים בשבילך</h2>
+  <ul class="list">
+    <li><b>מזכירה בוואטסאפ</b><span>עונה לכל פנייה תוך שניות, גם בלילה ובשבת, ומסננת את מי שלא רציני.</span></li>
+    <li><b>קמפיין בפייסבוק ובאינסטגרם</b><span>מקימים, כותבים, מכוונים לערים שאתה עובד בהן, ומשפרים כל שבוע.</span></li>
+    <li><b>הפרופיל בגוגל מפות</b><span>תמונות, שעות, שירותים ובקשת ביקורת מכל לקוח מרוצה. ככה עולים בחיפוש במפה.</span></li>
+    <li><b>סרטוני לפני ואחרי</b><span>אתה מצלם בטלפון בעבודה, אנחנו עורכים ומעלים לרשתות.</span></li>
+    <li><b>תזכורות ללקוחות</b><span>מי שביקש מחיר ונעלם מקבל הודעה אחת קצרה אחרי שעה ואחרי יום.</span></li>
+    <li><b>לקוחות חוזרים</b><span>אחרי חצי שנה, הודעה ללקוחות הקודמים שהגיע הזמן לנקות שוב.</span></li>
+    <li><b>דוח שבועי</b><span>כמה פניות היו, כמה עלתה כל אחת, וכמה מהן הפכו לעבודה.</span></li>
+    <li><b>גוגל ממומן, אם צריך</b><span>מוסיפים אחרי שהפייסבוק עובד, למי שמחפש "ניקוי ספות" באותו רגע.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>איך מגיעים ל-100</h2>
+  <table>
+    <tr><th>שלב</th><th>מה קורה</th><th>תקציב פרסום</th></tr>
+    <tr><td><b>שבוע 1</b></td><td>מקימים מזכירה, פרופיל בגוגל, ואתה מצלם 5-6 עבודות</td><td>0 ₪</td></tr>
+    <tr><td><b>שבועות 2-3</b></td><td>קמפיין בדיקה בפייסבוק ובאינסטגרם. רואים כמה באמת עולה ליד אצלך</td><td>כ-1,000 ₪</td></tr>
+    <tr><td><b>מהחודש השני</b></td><td>מגדילים את מה שעובד, עד 100 פניות בחודש</td><td>לפי המחיר שיצא</td></tr>
+  </table>
+  <p class="cap">לא מגדילים תקציב לפני שרואים מספרים. אם הליד יוצא יקר, משנים סרטון, ערים או הצעה, ולא שופכים עוד כסף.</p>
+</section>
+
+<section>
+  <h2>ממך צריך</h2>
+  <p>לצלם בטלפון כמה שניות לפני ואחרי בכל עבודה (בלי פנים של לקוחות), ולשלוח לנו. בערך עשר דקות בשבוע. ולענות במחיר לסיכומים שהמזכירה שולחת לך, כמה שיותר מהר.</p>
+</section>
+
+<section>
+  <div class="money">
+    <h2>חשבון קטן</h2>
+    <p>נגיד שמגיעות 100 פניות בחודש ועבודה ממוצעת שווה 350 ₪. אם בזכות תשובה מהירה סוגרים 30 עבודות במקום 20, אלה 10 עבודות נוספות בחודש.</p>
+    <div class="n">כ-3,500 ₪ נוספים בחודש</div>
+    <p>מאותו תקציב פרסום בדיוק. המספרים כאן הם דוגמה, ואת שלך נבדוק יחד.</p>
+  </div>
+</section>
+
+<div class="end">
+  <h2>מה הלאה</h2>
+  <p>את המחיר של הניהול והמזכירה אגיד לך בשיחה קצרה, אחרי שנבין כמה עבודות אתה רוצה בחודש ובאילו ערים. עשר דקות בטלפון ואפשר להתחיל כבר השבוע.</p>
+  <a class="btn" href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A8%D7%99%D7%90%D7%9C%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94">לכתוב לי בוואטסאפ</a>
+</div>
+<footer>עונה ראשון · המחירים בדף הם הערכות שוק ולא התחייבות</footer>
+</div>
+</body></html>
