@@ -9,6 +9,7 @@
 | 1 | 01-plus1-vs-minus1.mp4 | 22/12 20:00 | 1% better every day vs 1% worse. Which one are you? |
 | 2 | 02-intensity-vs-consistency.mp4 | 23/12 12:00 | 10 blocks in one day or 1 block every day? |
 | 3 | 03-comfort-zone.mp4 | 23/12 20:00 | Nothing grows in your comfort zone. |
+| 4 | 04-one-more-swing.mp4 | 24/12 12:00 | He quit one swing away. How close are you? |
 
 האשטגים לכולם: #discipline #selfimprovement #motivation #habits #mindset #shorts
 
