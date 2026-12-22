@@ -19,3 +19,9 @@
 
 ## איך מכינים סרטון חדש
 `src/`: מנוע תלת-ממד (three.js) + סצנה לכל סרטון. `node shoot.cjs v1 --video` מרנדר (צריך three ו-@fontsource/montserrat ב-node_modules).
+
+## ערוץ היוטיוב (22/12)
+studio.youtube.com/channel/UCQtNJBISQy2k_twTE3WUOcg. ל-Claude אין גישה לסטודיו (צריך התחברות של אריאל).
+מיתוג מוצע: שם ONE STEP DAILY, תמונה `yt-profile.jpg`, באנר `yt-banner.jpg`.
+תיאור: Small habits. Big results. A new short every day about discipline, consistency and not giving up.
+העלאה אוטומטית דרך ה-API של יוטיוב: אפשרי, אבל עד שגוגל מאשרת את האפליקציה (בדיקה של כמה שבועות) כל סרטון שעולה כך נשאר פרטי.
