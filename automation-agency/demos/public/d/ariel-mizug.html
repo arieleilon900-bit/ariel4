@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אריאל מיזוג אוויר: הדגמה אישית</title>
+<meta name="description" content="ככה אריאל מיזוג אוויר עונה ללקוחות בוואטסאפ תוך שניות. נסו בעצמכם.">
+<meta property="og:title" content="אריאל מיזוג אוויר: ככה זה נראה כשעונים לכל פנייה תוך שניות">
+<meta property="og:description" content="הדגמה אישית שבנינו בשבילכם. כתבו הודעה ותראו.">
+<meta property="og:image" content="https://onerishon.pages.dev/hero-sm.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EEE6;--ink:#2A211B;--mute:#7A6B5F;--line:#E3D8CB;--card:#FFFDF9;--acc:#B5694A;--acc2:#8E4D33;--wa:#E7DDD2;--me:#D9F0C9;--ok:#2F7A4C}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;padding:18px 20px;font-size:14px;color:var(--mute)}
+.top b{color:var(--ink);font-weight:800;letter-spacing:-.2px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12.5px}
+header{max-width:1120px;margin:0 auto;padding:18px 20px 8px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:0 0 12px;letter-spacing:-.5px;max-width:16ch}
+h1 em{font-style:normal;color:var(--acc2)}
+.lede{color:var(--mute);max-width:56ch;margin:0;font-size:17px}
+main{max-width:1120px;margin:22px auto 0;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#1d1916;border-radius:40px;padding:10px;box-shadow:0 30px 60px -30px rgba(60,35,20,.45)}
+.screen{background:var(--wa);border-radius:31px;overflow:hidden;display:flex;flex-direction:column;height:min(640px,78vh)}
+.bar{background:#F7F2EC;display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+.bar small{display:block;color:var(--mute);font-size:12px}
+.bar .nm{font-weight:700;font-size:15px;line-height:1.2}
+#log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:82%;padding:7px 11px 8px;border-radius:12px;font-size:15px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 0 rgba(0,0,0,.06);animation:in .18s ease-out}
+.m.them{background:#fff;align-self:flex-start;border-top-right-radius:4px}
+.m.me{background:var(--me);align-self:flex-end;border-top-left-radius:4px}
+.m.sys{align-self:center;background:#FFF6DA;font-size:12.5px;color:#6b5a2b;text-align:center;max-width:92%}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:none}
+.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#aaa;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.quick button{border:1px solid #c9d9c0;background:#fff;color:#2c5b33;border-radius:99px;padding:5px 11px;font:500 13.5px Heebo,sans-serif;cursor:pointer}
+form{display:flex;gap:8px;padding:8px 10px 12px;background:#F7F2EC}
+input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:11px 15px;font:16px Heebo,sans-serif;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--acc);outline-offset:0}
+form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:19px;cursor:pointer;flex:none}
+form button:disabled{opacity:.5}
+.side h2{font-family:"Frank Ruhl Libre",serif;font-size:25px;margin:0 0 6px}
+.side p.s{color:var(--mute);margin:0 0 14px}
+.tries{display:grid;gap:8px;margin-bottom:26px}
+.try{text-align:right;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:500 15.5px Heebo,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+.try:hover{border-color:var(--acc);transform:translateX(-2px)}
+.try::before{content:"💬 ";}
+.owner{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px}
+.owner h3{margin:0 0 2px;font-size:17px}
+.owner .hint{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+.row span:first-child{color:var(--mute)}
+.row span:last-child{font-weight:500;min-height:1.4em}
+.row.fresh span:last-child{animation:hl 1.2s ease-out}
+@keyframes hl{from{background:#FBE7C8}}
+.status{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:#F2ECE4;color:var(--mute);font-size:14.5px}
+.status.ok{background:#E2F2E7;color:var(--ok);font-weight:700}
+.cta{max-width:1120px;margin:0 auto 50px;padding:0 20px}
+.cta div{background:var(--ink);color:#F4EEE6;border-radius:24px;padding:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h2{font-family:"Frank Ruhl Libre",serif;font-size:26px;margin:0 0 4px}
+.cta p{margin:0;color:#cbbfb2}
+.cta a{background:#25D366;color:#0b2b16;text-decoration:none;font-weight:800;border-radius:99px;padding:13px 22px;white-space:nowrap}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 20px 30px}
+@media (max-width:860px){main{grid-template-columns:1fr}.phone{order:1}.side{order:2}.tries{grid-template-columns:1fr}.screen{height:72vh}}
+</style>
+</head>
+<body data-biz="אריאל מיזוג אוויר" data-bot="p-ariel-mizug">
+<div class="top"><span><b>עונה ראשון</b> · מזכירה עם AI בוואטסאפ</span><span class="tag">דמו אישי לאריאל. השם, השעות והשירותים לדוגמה, נעדכן לפי העסק שלך</span></div>
+<header>
+  <h1>ככה <em>אריאל מיזוג אוויר</em> עונה לכל פנייה, תוך שניות.</h1>
+  <p class="lede">בנינו את זה בשבילכם. זה לא סרטון: כתבו הודעה כמו לקוח אמיתי ותראו איך המזכירה עונה, שואלת את השאלות הנכונות וקובעת. ובכרטיס "מה אריאל מקבל" רואים מה מגיע לבעל העסק בסוף.</p>
+</header>
+<main>
+  <section class="phone" aria-label="שיחת וואטסאפ לדוגמה">
+    <div class="screen">
+      <div class="bar"><div class="av">א</div><div><div class="nm">אריאל מיזוג אוויר</div><small id="st">מחובר/ת</small></div></div>
+      <div id="log" aria-live="polite"><div class="m sys">הדגמה. אפשר לכתוב כל מה שלקוח אמיתי היה כותב.</div><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+      <div class="quick" id="quick"></div>
+      <form id="f" autocomplete="off"><input id="t" placeholder="כתבו הודעה..." maxlength="600" aria-label="הודעה"><button id="send" aria-label="שליחה">➤</button></form>
+    </div>
+  </section>
+  <aside class="side">
+    <h2>נסו לשאול</h2>
+    <p class="s">לחיצה שולחת את השאלה לשיחה. או פשוט כתבו מה שבא לכם.</p>
+    <div class="tries"><button type="button" class="try">המזגן לא מקרר</button><button type="button" class="try">המזגן מטפטף מים</button><button type="button" class="try">יש לי קוד שגיאה E1</button><button type="button" class="try">כמה עולה ניקוי?</button><button type="button" class="try">אפשר להתקין מזגן חדש?</button></div>
+    <div class="owner">
+      <h3>מה אריאל מקבל בוואטסאפ</h3>
+      <p class="hint">מתמלא תוך כדי השיחה. בסוף מגיעה הודעה אחת מסודרת.</p>
+      <div class="status" id="status">⏳ מחכה לפנייה...</div>
+      <div id="lead"></div>
+    </div>
+  </aside>
+</main>
+<section class="cta"><div><div><h2>רוצים את זה אצלכם בוואטסאפ האמיתי?</h2><p>הקמה תוך שבוע. בלי אפליקציה חדשה, בלי מספר חדש.</p></div><a id="wa" href="https://wa.me/972524666175" target="_blank" rel="noopener">לדבר עם אריאל בוואטסאפ</a></div></section>
+<footer>נבנה על ידי עונה ראשון · ההדגמה משתמשת במידע ציבורי ובפרטים לדוגמה, ואינה מחוברת לעסק עצמו · <a href="https://onerishon.pages.dev">onerishon.pages.dev</a></footer>
+<script>
+(() => {
+  const BOT = document.body.dataset.bot, BIZ = document.body.dataset.biz;
+  const LABELS = { name: 'שם', service: 'מה מעניין', details: 'פרטים', firstTime: 'פעם ראשונה?', slot: 'מועד', questions: 'שאלות פתוחות' };
+  const log = document.getElementById('log'), typing = document.getElementById('typing'), t = document.getElementById('t'), send = document.getElementById('send');
+  const quick = document.getElementById('quick'), leadEl = document.getElementById('lead'), status = document.getElementById('status'), st = document.getElementById('st');
+  document.getElementById('wa').href = 'https://wa.me/972524666175?text=' + encodeURIComponent('היי אריאל, ראיתי את ההדגמה של ' + BIZ + ' ורוצה לשמוע עוד');
+  const msgs = []; let busy = false, last = {};
+  const add = (cls, text) => { const d = document.createElement('div'); d.className = 'm ' + cls; d.textContent = text; log.insertBefore(d, typing); log.scrollTop = log.scrollHeight; };
+  function renderLead(lead, ready) {
+    leadEl.innerHTML = '';
+    for (const k of Object.keys(LABELS)) {
+      const v = (lead && lead[k]) || '';
+      const r = document.createElement('div'); r.className = 'row' + (v && v !== last[k] ? ' fresh' : '');
+      const a = document.createElement('span'), b = document.createElement('span'); a.textContent = LABELS[k]; b.textContent = v || '·';
+      r.append(a, b); leadEl.append(r);
+    }
+    last = { ...(lead || {}) };
+    if (ready) { status.className = 'status ok'; status.textContent = '✅ הכל נאסף. נשלח לבעל העסק בהודעה אחת'; }
+    else if (lead && Object.values(lead).some(Boolean)) { status.className = 'status'; status.textContent = '✍️ אוסף פרטים...'; }
+  }
+  renderLead({}, false);
+  async function ask(text) {
+    if (busy || !text.trim()) return;
+    busy = true; send.disabled = true; quick.innerHTML = '';
+    add('me', text.trim()); msgs.push({ role: 'user', content: text.trim() });
+    const tt = setTimeout(() => { typing.style.display = 'block'; st.textContent = 'מקליד/ה...'; log.scrollTop = log.scrollHeight; }, 350);
+    let out = null;
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 45000);
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ bot: BOT, messages: msgs }), signal: ctl.signal });
+      clearTimeout(tm); if (r.ok) out = await r.json();
+    } catch {}
+    clearTimeout(tt); typing.style.display = 'none'; st.textContent = 'מחובר/ת';
+    if (out && out.reply) {
+      for (const part of out.reply.split(/\n\s*\n/).filter(Boolean)) add('them', part.trim());
+      msgs.push({ role: 'assistant', content: out.reply });
+      renderLead(out.lead, out.ready);
+      for (const b of (out.buttons || []).slice(0, 3)) { const x = document.createElement('button'); x.type = 'button'; x.textContent = b; x.onclick = () => ask(b); quick.append(x); }
+    } else {
+      msgs.pop();
+      add('sys', 'ההדגמה עמוסה כרגע. נסו שוב בעוד דקה 🙏');
+    }
+    busy = false; send.disabled = false; if (matchMedia('(min-width:861px)').matches) t.focus();
+  }
+  document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); const v = t.value; t.value = ''; ask(v); });
+  document.querySelectorAll('.try').forEach((b) => b.addEventListener('click', () => { ask(b.textContent); if (!matchMedia('(min-width:861px)').matches) document.querySelector('.phone').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+})();
+</script>
+</body>
+</html>
