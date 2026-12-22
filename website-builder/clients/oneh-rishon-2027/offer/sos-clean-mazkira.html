@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SOS Clean, המזכירה שלך בוואטסאפ</title>
+<meta property="og:title" content="SOS Clean, המזכירה שלך בוואטסאפ">
+<meta property="og:description" content="עונה לכל לקוח תוך שניות, גם כשאתה באמצע ספה. מעונה ראשון.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EE;--ink:#1E272C;--mute:#646C70;--line:#DDD7CE;--paper:#FFFEFB;--ice:#2B7192;--ice-s:#E4EFF3;--warm:#BD6B3B;--warm-s:#F5E7DC}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Hebrew",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:780px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.top b{color:var(--ink)}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.1;margin:44px 0 18px}
+h2{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 14px}
+.sign{color:var(--mute);font-size:15.5px}
+section{margin-top:60px}
+.m{color:var(--mute)}
+/* year */
+.year{margin:22px 0 10px;padding:20px 18px 14px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:120px}
+.bars i{display:block;border-radius:3px 3px 0 0;background:#C6DCE5}
+.bars i.h{background:var(--warm)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;font-size:11.5px;color:var(--mute);text-align:center;margin-top:5px}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+/* chat + summary */
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;margin:26px 0}
+.phone{background:#E8E1D6;border:7px solid var(--ink);border-radius:26px;padding:12px;overflow:hidden}
+.ph{background:#1E5446;color:#fff;margin:-12px -12px 10px;padding:11px 14px;font-weight:700;font-size:15px}
+.ph small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.b{max-width:85%;padding:7px 10px;border-radius:9px;margin:5px 0;font-size:14px;line-height:1.45}
+.b.c{background:#fff;margin-left:auto}
+.b.r{background:#D7F5C6;margin-right:auto}
+.b.pic{padding:4px}.b.pic span{display:grid;place-items:center;height:58px;border-radius:6px;background:#263035;color:#9FE0A6;font:700 20px ui-monospace,monospace}
+.note{background:var(--paper);border:1px solid var(--line);border-right:4px solid #3F8A62;border-radius:6px;padding:16px 18px}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15.5px}
+.note dt{color:var(--mute)}.note dd{margin:0}
+/* plain two-col list */
+.list{columns:2;column-gap:34px;margin:8px 0 0;padding:0;list-style:none}
+.list li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-weight:700}
+.list span{color:var(--mute);font-size:15.5px}
+/* organic */
+.ideas{margin:10px 0 0;padding:0;list-style:none;counter-reset:i}
+.ideas li{padding:9px 0;border-top:1px dashed var(--line);display:flex;gap:14px}
+.ideas li::before{counter-increment:i;content:counter(i);font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--warm);min-width:16px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px;background:var(--paper)}
+th,td{text-align:right;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--warm-s);font-weight:700}
+.money{background:var(--ink);color:#E9EFF1;border-radius:6px;padding:22px 24px;margin-top:16px}
+.save td:not(:first-child){white-space:nowrap;font-weight:700}.save small{font-weight:400;color:var(--mute);font-size:13px}
+.money h2{color:#fff}
+.money .n{font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,5vw,42px);color:#fff;line-height:1;margin:6px 0 10px}
+.money p{color:#B9C7CC}
+.end{margin:60px 0 30px;padding-top:30px;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:#1F9D55;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:13px 22px;margin-top:6px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto}.list{columns:1}.months{font-size:9.5px}.bars,.months{gap:3px}th,td{padding:8px}}
+
+.tl{margin:14px 0 0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.tl time{font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--warm);font-size:18px}
+.tl span{color:var(--mute);font-size:15.5px;display:block}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--mute)}
+.steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:12px 0 12px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.steps li::before{content:counter(s);font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:22px;color:var(--ice);min-width:20px;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span><b>עונה ראשון</b></span><span>בשביל SOS Clean · דצמבר 2026</span></div>
+
+<h1>מזכירה שעונה לכל לקוח תוך שניות, גם כשאתה באמצע ספה</h1>
+<p>אמרת שאין לך זמן לשיחה, וזה בדיוק העניין. אז כתבתי כאן הכל: מה המזכירה עושה, איך זה נראה אצל הלקוח, מה זה עושה לכסף, ואיך מתחילים בלי לדבר בכלל. שלוש דקות קריאה.</p>
+<p class="sign">אריאל, עונה ראשון</p>
+
+<section>
+  <h2>מה קורה היום</h2>
+  <p>אתה על ספה ברמת גן, הידיים במכונה. הטלפון רוטט ארבע פעמים. "כמה עולה ספה פינתית?", "אתם מגיעים לפתח תקווה?", "יש לכם מחר?". אתה עונה אחרי שעה, כשאתה כבר באוטו.</p>
+  <p>בשעה הזו שניים מהם כבר כתבו לעוד שלוש חברות וסגרו עם מי שענה קודם. לא בגלל שהוא יותר טוב ממך. בגלל שהוא ענה.</p>
+  <p>מחקר של הרווארד מצא שעסק שחוזר ללקוח תוך שעה מגיע לשיחה אמיתית איתו פי שבעה יותר מעסק שחוזר אחרי שעתיים. בניקוי ספות, שבו כולם שולחים לכמה עסקים במקביל, זה אפילו יותר חד.</p>
+</section>
+
+<section>
+  <h2>איך זה נראה אצל הלקוח</h2>
+  <div class="duo">
+    <div class="phone" aria-hidden="true">
+      <div class="ph">SOS Clean<small>מקוון</small></div>
+      <div class="b c">היי, כמה עולה ניקוי לספה פינתית?</div>
+      <div class="b r">היי! תודה שפנית ל-SOS Clean 😊 כדי לתת לך מחיר מדויק: הספה מבד או מעור? ואפשר תמונה שלה?</div>
+      <div class="b c">בד, יש כתמים מהילדים</div>
+      <div class="b c pic"><span>תמונה</span></div>
+      <div class="b r">קיבלתי, תודה. באיזו עיר אתם, ומתי נוח לכם?</div>
+      <div class="b c">פתח תקווה, מחר אחרי 16:00</div>
+      <div class="b r">מעולה. העברתי את הכל, ותקבלי מחיר ושעה מדויקת תוך כמה דקות.</div>
+    </div>
+    <div class="note">
+      <b>מה מגיע אליך, בהודעה אחת</b>
+      <dl>
+        <dt>מה</dt><dd>ספה פינתית, בד, כתמים</dd>
+        <dt>תמונה</dt><dd>מצורפת</dd>
+        <dt>איפה</dt><dd>פתח תקווה</dd>
+        <dt>מתי</dt><dd>מחר אחרי 16:00</dd>
+        <dt>טלפון</dt><dd>מהוואטסאפ</dd>
+      </dl>
+      <p class="cap">אתה כותב מחיר ושעה בשורה אחת, והיא ממשיכה משם. בלי לשאול "איזו ספה? איפה? מתי?" עשר פעמים ביום.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>מה היא עושה</h2>
+  <ul class="list">
+    <li><b>עונה תוך שניות</b><span>לכל הודעה, בכל שעה, גם כשאתה באמצע עבודה או ישן.</span></li>
+    <li><b>שואלת את השאלות הנכונות</b><span>סוג ספה, בד או עור, כמה מושבים, כתמים, תמונה, עיר ותאריך.</span></li>
+    <li><b>שולחת לך סיכום אחד</b><span>במקום עשר הודעות מבולגנות, כרטיס אחד מסודר לכל לקוח.</span></li>
+    <li><b>מסננת</b><span>מי שרק "בודק מחירים" או נמצא מחוץ לאזור שלך לא תופס לך זמן.</span></li>
+    <li><b>מזכירה ללקוח שנעלם</b><span>מי ששאל ולא חזר מקבל הודעה קצרה אחרי שעה ועוד אחת אחרי שעתיים.</span></li>
+    <li><b>מזכירה לך</b><span>אם לא חזרת ללקוח, תקבל תזכורת. ולקוח לא נשאר בלי מענה.</span></li>
+    <li><b>שותקת כשאתה עונה</b><span>ברגע שאתה כותב ללקוח בעצמך, היא יוצאת מהשיחה הזו.</span></li>
+    <li><b>לא נוגעת באנשי הקשר שלך</b><span>משפחה, חברים וספקים מדברים איתך, לא איתה.</span></li>
+    <li><b>מכניסה תורים ליומן</b><span>תור שקבעת נכנס ליומן הגוגל שלך, וביטול נמחק ממנו.</span></li>
+    <li><b>מבקשת ביקורת</b><span>אחרי עבודה, הודעה ללקוח עם קישור לביקורת בגוגל. ככה עולים במפות.</span></li>
+    <li><b>מחזירה לקוחות</b><span>אחרי חצי שנה, הודעה ללקוחות קודמים שהגיע הזמן לנקות שוב.</span></li>
+    <li><b>שיחה שלא נענתה הופכת לוואטסאפ</b><span>מי שהתקשר ולא תפס אותך מקבל הודעה ונכנס לשיחה איתה.</span></li>
+    <li><b>מדברת גם ערבית, רוסית ואנגלית</b><span>עונה ללקוח בשפה שלו, והסיכום מגיע אליך בעברית.</span></li>
+    <li><b>מכבדת שעות</b><span>הודעות יזומות רק בין 07:00 ל-21:00, לא בשבת ולא בחגים.</span></li>
+    <li><b>שולטים בה מהטלפון</b><span>"תשתקי", "תחזרי", "מה פתוח היום" בהודעה אחת.</span></li>
+    <li><b>דוח שבועי</b><span>כמה פניות היו, כמה עברו אליך, ומאיפה הגיעו.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>יום אחד איתה</h2>
+  <ul class="tl">
+    <li><time>06:40</time><div>לקוחה כותבת לפני העבודה.<span>היא עונה, מקבלת תמונה ועיר. אתה רואה סיכום כשאתה קם.</span></div></li>
+    <li><time>10:15</time><div>אתה באמצע ספה. שלוש פניות נכנסות.<span>כל אחת מקבלת תשובה תוך שניות. אתה ממשיך לעבוד.</span></div></li>
+    <li><time>13:00</time><div>הפסקה. חמש דקות עם הטלפון.<span>שלושה סיכומים מסודרים, שלושה מחירים. סגרת שתי עבודות.</span></div></li>
+    <li><time>14:00</time><div>הלקוח השלישי לא ענה על המחיר.<span>היא שולחת לו תזכורת קצרה. הוא חוזר וסוגר.</span></div></li>
+    <li><time>17:30</time><div>סיימת עבודה.<span>הלקוח מקבל בקשה לביקורת. עוד כוכב בגוגל.</span></div></li>
+    <li><time>23:40</time><div>מישהו כותב בלילה.<span>היא עונה ואוספת פרטים. בבוקר זה מחכה לך, והוא לא הלך למתחרה.</span></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>מה זה עושה לכסף</h2>
+  <table class="save">
+    <tr><th>דוגמה לחודש</th><th>בלי מזכירה</th><th>עם מזכירה</th></tr>
+    <tr><td>פניות</td><td>80</td><td>80</td></tr>
+    <tr><td>עבודות שנסגרות</td><td>20</td><td>28</td></tr>
+    <tr><td>עבודה ממוצעת</td><td>350 ₪</td><td>350 ₪</td></tr>
+    <tr><td><b>הכנסה</b></td><td>7,000 ₪</td><td>9,800 ₪</td></tr>
+  </table>
+  <div class="money">
+    <div class="n">כ-2,800 ₪ יותר בחודש</div>
+    <p>מאותן פניות בדיוק, בלי שקל נוסף על פרסום. ועוד שעה-שעתיים ביום שלא הלכו על "איזו ספה? איפה? מתי?". המספרים כאן הם דוגמה. תכניס את שלך ותראה.</p>
+  </div>
+</section>
+
+<section>
+  <h2>מה שמדאיג בדרך כלל</h2>
+  <details><summary>הלקוחות ירגישו שזה רובוט?</summary><p>היא כותבת קצר, בעברית רגילה, בסגנון שלך. אנחנו מלמדים אותה איך אתה מדבר ואילו מילים אתה משתמש בהן. ברגע שאתה נכנס לשיחה, היא יוצאת.</p></details>
+  <details><summary>המספר שלי משתנה?</summary><p>לא. המספר נשאר שלך, והוואטסאפ בטלפון ממשיך לעבוד כרגיל. החיבור רשמי דרך מטא, בלי אפליקציות פיראטיות שגורמות לחסימה.</p></details>
+  <details><summary>מה אם היא תגיד משהו לא נכון?</summary><p>היא לא ממציאה מחירים ולא מבטיחה זמנים. מה שהיא לא יודעת, היא אומרת שתחזור עם תשובה ומעבירה אליך. ואם משהו לא מתאים, אנחנו מתקנים באותו יום.</p></details>
+  <details><summary>כמה זמן לוקח להקים?</summary><p>בערך 48 שעות מרגע שקיבלנו את הפרטים. אתה לא צריך להתקין כלום.</p></details>
+  <details><summary>ואם אני רוצה להפסיק?</summary><p>שולחים לנו הודעה, והיא מפסיקה באותו יום. הוואטסאפ שלך חוזר להיות בדיוק כמו קודם.</p></details>
+</section>
+
+<section>
+  <h2>מתחילים בלי שיחה</h2>
+  <ol class="steps">
+    <li><div><b>כותבים לי "מתחילים" בוואטסאפ.</b> זה הכל לצעד הזה.</div></li>
+    <li><div><b>אני שולח לך 6 שאלות קצרות.</b> אזורים, סוגי עבודות, שעות, ואיך אתה בדרך כלל עונה ללקוח. עונים בהודעה קולית, אם נוח.</div></li>
+    <li><div><b>תוך 48 שעות היא מוכנה.</b> אני שולח לך קישור לנסות אותה בעצמך, כמו לקוח, לפני שהיא פוגשת לקוח אמיתי.</div></li>
+    <li><div><b>מאשר, ומחברים.</b> מכאן כל פנייה נענית תוך שניות.</div></li>
+  </ol>
+</section>
+
+<div class="end">
+  <h2>שאלה אחת לפני שאתה סוגר את הדף</h2>
+  <p>כמה לקוחות כתבו לך השבוע, וכמה מהם לא קיבלו תשובה תוך עשר דקות? כל אחד מהם הוא ספה שמישהו אחר ניקה.</p>
+  <a class="btn" href="https://wa.me/972524666175?text=%D7%9E%D7%AA%D7%97%D7%99%D7%9C%D7%99%D7%9D">לכתוב לי "מתחילים"</a>
+</div>
+<footer>עונה ראשון · onerishon.pages.dev</footer>
+</div>
+</body></html>
