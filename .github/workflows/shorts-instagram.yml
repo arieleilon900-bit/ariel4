@@ -1,6 +1,9 @@
 name: Shorts to Instagram
 # Posts one Reel. Run by Claude at the scheduled time (or by hand). Not related to any bot.
 on:
+  push:
+    branches: [claude/bold-knuth-scehxs]
+    paths: ['.github/workflows/shorts-instagram.yml']
   workflow_dispatch:
     inputs:
       file:
@@ -18,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Post the Reel
+        if: github.event_name == 'workflow_dispatch'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: node automation-agency/marketing/shorts/ig-upload.mjs "${{ inputs.file }}"
