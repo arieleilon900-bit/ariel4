@@ -13,6 +13,7 @@ on:
       - 'automation-agency/clients/david-vacation/demo/public/**'
       - '.github/workflows/demos.yml'
       - 'automation-agency/marketing/plan-2027/**'
+      - 'automation-agency/marketing/shorts/*.mp4'
   workflow_dispatch:
 
 jobs:
@@ -53,6 +54,7 @@ jobs:
           mkdir -p ../public/plan-5ffd271efc
           cp ../../marketing/plan-2027/{index.html,playbook.html,growth-plan.html,leads.html,leads.xlsx,meet.html,packages.html,sales-guide.html} ../public/plan-5ffd271efc/
           cp ../../marketing/plan-2027/packages.html ../public/packages.html
+          mkdir -p ../public/shorts-v && cp ../../marketing/shorts/*.mp4 ../public/shorts-v/
       - name: Publish the general demos
         run: npx wrangler pages deploy ../public --project-name onerishon-demo --branch main --commit-dirty=true
       - name: Publish David's demo

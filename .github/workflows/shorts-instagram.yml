@@ -1,0 +1,29 @@
+name: Shorts to Instagram
+# Posts one Reel. Run by Claude at the scheduled time (or by hand). Not related to any bot.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Video file name (empty = next one not yet posted)'
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency: shorts-instagram
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Post the Reel
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node automation-agency/marketing/shorts/ig-upload.mjs "${{ inputs.file }}"
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add automation-agency/marketing/shorts/ig-posted.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Shorts: record Instagram post" && git pull --rebase -q && git push)
