@@ -55,9 +55,10 @@ section{margin-top:60px}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px;background:var(--paper)}
 th,td{text-align:right;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
 th{background:var(--warm-s);font-weight:700}
-.money{background:var(--ink);color:#E9EFF1;border-radius:6px;padding:24px}
+.money{background:var(--ink);color:#E9EFF1;border-radius:6px;padding:22px 24px;margin-top:16px}
+.save td:not(:first-child){white-space:nowrap;font-weight:700}.save small{font-weight:400;color:var(--mute);font-size:13px}
 .money h2{color:#fff}
-.money .n{font-family:"Frank Ruhl Libre",serif;font-size:44px;color:#fff;line-height:1;margin:6px 0 10px}
+.money .n{font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,5vw,42px);color:#fff;line-height:1;margin:6px 0 10px}
 .money p{color:#B9C7CC}
 .end{margin:60px 0 30px;padding-top:30px;border-top:1px solid var(--line)}
 .btn{display:inline-block;background:#1F9D55;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:13px 22px;margin-top:6px}
@@ -122,21 +123,19 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px}
     <li><b>קבלות והצעות מחיר</b><span>אם אתה עובד עם יש חשבונית, המסמך נשלח ללקוח בוואטסאפ לבד.</span></li>
     <li><b>ביקורת בגוגל</b><span>אחרי עבודה שנגמרה טוב, הלקוח מקבל בקשה לכתוב ביקורת.</span></li>
     <li><b>ניקוי שנתי</b><span>באביב, לקוחות שעבדת אצלם מקבלים תזכורת לקבוע ניקוי לפני הקיץ.</span></li>
+    <li><b>עונה גם באינסטגרם</b><span>מי שכותב לך בפרטי באינסטגרם מקבל את אותה תשובה כמו בוואטסאפ.</span></li>
+    <li><b>רשימת המתנה</b><span>לקוח ביטל? היא מציעה את השעה למי שחיכה, ואין לך חור ביום.</span></li>
+    <li><b>רשימה כל בוקר</b><span>לאן אתה נוסע היום, באיזו שעה, ומה התקלה בכל בית.</span></li>
+    <li><b>שולטים בה מהטלפון</b><span>כותבים לה "תחסום את מחר" או "תבטל את 14:00", כמו לעובד.</span></li>
+    <li><b>לא עונה לאנשי הקשר שלך</b><span>משפחה, חברים וספקים מקבלים רק אותך. הודעות ספאם מסוננות.</span></li>
+    <li><b>גם בערבית, באנגלית וברוסית</b><span>היא עונה ללקוח בשפה שבה הוא כתב.</span></li>
+    <li><b>דוח שבועי</b><span>כמה פניות היו, כמה ביקורים נקבעו, וכמה כסף נכנס דרכה.</span></li>
   </ul>
 </section>
 
 <section>
   <h2>שיווק אורגני</h2>
   <p>אורגני זה שיווק שלא משלמים עליו לפי צפייה: סרטונים, פוסטים, כרטיס בגוגל וביקורות. המטרה היא שאנשים באזור יראו אותך שוב ושוב, ויכירו אותך עוד לפני שהמזגן שלהם מתקלקל. זה לוקח כמה חודשים להתחיל לעבוד, ואחר כך ממשיך להביא פניות כל שנה.</p>
-  <p>לטכנאי מזגנים יש תוכן טוב במיוחד, כי אנשים אוהבים לראות לפני ואחרי ולקבל טיפ שחוסך להם כסף. כמה דוגמאות לסרטונים שנעשה:</p>
-  <ul class="ideas">
-    <li>ככה נראה פילטר שלא נוקה שנה, ואיך הוא נראה אחרי</li>
-    <li>שלושה סימנים שחסר גז במזגן</li>
-    <li>למה המזגן מטפטף מים, ומתי זה מסוכן</li>
-    <li>26 מעלות או 18: כמה זה עולה בחשבון החשמל</li>
-    <li>יום עבודה על הגג באוגוסט</li>
-    <li>לקוח מספר מה היה ומה תוקן</li>
-  </ul>
 
   <h3>מה אנחנו עושים</h3>
   <ul class="list">
@@ -166,11 +165,20 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px}
 </section>
 
 <section>
+  <h2>כמה זמן וכסף זה חוסך לך</h2>
+  <p>החשבון למטה הוא על חודש עבודה רגיל בעונה. המספרים לדוגמה, ובשיחה נחליף אותם במספרים שלך.</p>
+  <table class="save">
+    <tr><th>מה</th><th>זמן שחוזר אליך</th><th>כסף</th></tr>
+    <tr><td>לענות לפניות ולתאם ביקורים בוואטסאפ</td><td>כ-30 שעות<br><small>שעה וחצי ביום</small></td><td></td></tr>
+    <tr><td>פניות שלא נענות מהר והולכות לטכנאי אחר</td><td></td><td>כ-4,200 ₪<br><small>12 עבודות של 350 ₪</small></td></tr>
+    <tr><td>נסיעות לבית שאף אחד לא נמצא בו</td><td>כ-3 שעות</td><td></td></tr>
+    <tr><td>קבלות, הצעות מחיר ומעקב אחריהן</td><td>כ-3 שעות</td><td></td></tr>
+    <tr><td>ניקוי שנתי ללקוחות קודמים באביב</td><td></td><td>כ-2,500 ₪<br><small>10 ניקויים של 250 ₪</small></td></tr>
+    <tr><td>סרטונים, פוסטים וגוגל שלא צריך להכין בעצמך</td><td>כ-15 שעות</td><td></td></tr>
+  </table>
   <div class="money">
-    <h2>חשבון על חודש אחד בקיץ</h2>
-    <p>נניח שמגיעות 120 פניות בחודש, ואחת מכל חמש לא מקבלת תשובה מהר. אם רק חצי מאלה הולכות לטכנאי אחר, אלה 12 עבודות. לפי 350 ₪ לעבודה:</p>
-    <div class="n">4,200 ₪ בחודש</div>
-    <p style="margin:0">המספרים כאן לדוגמה. בשיחה נחשב לפי המספרים שלך, ונוסיף גם את הזמן שאתה מבלה בערבים על וואטסאפ.</p>
+    <div class="n">כ-50 שעות וכ-6,700 ₪</div>
+    <p style="margin:0">זה מה שחוזר אליך בחודש לפי הדוגמה: שעות שאתה יכול לעבוד בהן או להיות בבית, ועבודות שהיום הולכות לאחרים או לא קורות בכלל. וזה עוד לפני הלקוחות החדשים שהשיווק יביא.</p>
   </div>
 </section>
 
