@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>קו המים, מה הבוט עושה</title>
+<meta property="og:title" content="קו המים, מה הבוט עושה">
+<meta property="og:description" content="כל מה שהבוט עושה בשבילך ובשביל האורחים שלך. מעונה ראשון.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EE;--ink:#1E272C;--mute:#646C70;--line:#DDD7CE;--paper:#FFFEFB;--ice:#2B7192;--ice-s:#E4EFF3;--warm:#BD6B3B;--warm-s:#F5E7DC}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Hebrew",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:780px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.top b{color:var(--ink)}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.1;margin:44px 0 18px}
+h2{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 14px}
+.sign{color:var(--mute);font-size:15.5px}
+section{margin-top:60px}
+.m{color:var(--mute)}
+/* year */
+.year{margin:22px 0 10px;padding:20px 18px 14px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:120px}
+.bars i{display:block;border-radius:3px 3px 0 0;background:#C6DCE5}
+.bars i.h{background:var(--warm)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;font-size:11.5px;color:var(--mute);text-align:center;margin-top:5px}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+/* chat + summary */
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;margin:26px 0}
+.phone{background:#E8E1D6;border:7px solid var(--ink);border-radius:26px;padding:12px;overflow:hidden}
+.ph{background:#1E5446;color:#fff;margin:-12px -12px 10px;padding:11px 14px;font-weight:700;font-size:15px}
+.ph small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.b{max-width:85%;padding:7px 10px;border-radius:9px;margin:5px 0;font-size:14px;line-height:1.45}
+.b.c{background:#fff;margin-left:auto}
+.b.r{background:#D7F5C6;margin-right:auto}
+.b.pic{padding:4px}.b.pic span{display:grid;place-items:center;height:58px;border-radius:6px;background:#263035;color:#9FE0A6;font:700 20px ui-monospace,monospace}
+.note{background:var(--paper);border:1px solid var(--line);border-right:4px solid #3F8A62;border-radius:6px;padding:16px 18px}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15.5px}
+.note dt{color:var(--mute)}.note dd{margin:0}
+/* plain two-col list */
+.list{columns:2;column-gap:34px;margin:8px 0 0;padding:0;list-style:none}
+.list li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-weight:700}
+.list span{color:var(--mute);font-size:15.5px}
+/* organic */
+.ideas{margin:10px 0 0;padding:0;list-style:none;counter-reset:i}
+.ideas li{padding:9px 0;border-top:1px dashed var(--line);display:flex;gap:14px}
+.ideas li::before{counter-increment:i;content:counter(i);font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--warm);min-width:16px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px;background:var(--paper)}
+th,td{text-align:right;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--warm-s);font-weight:700}
+.money{background:var(--ink);color:#E9EFF1;border-radius:6px;padding:22px 24px;margin-top:16px}
+.save td:not(:first-child){white-space:nowrap;font-weight:700}.save small{font-weight:400;color:var(--mute);font-size:13px}
+.money h2{color:#fff}
+.money .n{font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,5vw,42px);color:#fff;line-height:1;margin:6px 0 10px}
+.money p{color:#B9C7CC}
+.end{margin:60px 0 30px;padding-top:30px;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:#1F9D55;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:13px 22px;margin-top:6px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto}.list{columns:1}.months{font-size:9.5px}.bars,.months{gap:3px}th,td{padding:8px}}
+
+.tl{margin:14px 0 0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.tl time{font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--warm);font-size:18px}
+.tl span{color:var(--mute);font-size:15.5px;display:block}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--mute)}
+.steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:12px 0 12px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.steps li::before{content:counter(s);font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:22px;color:var(--ice);min-width:20px;line-height:1.3}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.vs>div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15.5px}
+.vs h3{margin:0 0 8px}
+.vs .old{color:var(--mute)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+ol.num{counter-reset:n;list-style:none;margin:10px 0 0;padding:0}
+ol.num li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.num li::before{content:counter(n);font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:20px;color:var(--warm);line-height:1.35}
+ol.num b{display:block}
+ol.num span{color:var(--mute);font-size:15.5px}
+ol.c2{counter-reset:n 12} ol.c3{counter-reset:n 24}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span><b>עונה ראשון</b></span><span>בשביל קו המים · דצמבר 2026</span></div>
+
+<h1>מה הבוט של קו המים עושה</h1>
+<p>כל מה שהבוט עושה בשבילך ובשביל האורחים שלך, במקום אחד.</p>
+<p class="sign">אריאל, עונה ראשון</p>
+
+<section>
+  <h2>בשביל האורחים שלך</h2>
+  <ol class="num">
+    <li><div><b>עונה תוך שניות, 24/7</b><span>גם בלילה, בשבת ובחגים. מי שכותב בעשר בלילה לא מחכה לבוקר ולא הולך למקום אחר.</span></div></li>
+    <li><div><b>כותב כמו שאתה כותב</b><span>קצר, חם וישיר, בסגנון שלמדנו מהשיחות שלך עם אורחים.</span></div></li>
+    <li><div><b>שואל שאלה אחת בכל פעם</b><span>מי מגיע, מאיזה תאריך ועד מתי, כמה לילות. בלי להציף.</span></div></li>
+    <li><div><b>מוודא לפני שהוא מדבר על מחיר</b><span>"רק לוודא: זוג, שישי עד ראשון, 2 לילות. נכון?" ורק אחרי אישור ממשיך.</span></div></li>
+    <li><div><b>שולח את התמונות של הדירה המתאימה</b><span>קו המים 1, 2 או 3, לפי מי שמגיע ומה חשוב לו.</span></div></li>
+    <li><div><b>ממליץ על הדירה הנכונה</b><span>זוג ליום נישואין מקבל את הסוויטה עם הג'קוזי, משפחה עם ילדים את קו המים 3.</span></div></li>
+    <li><div><b>נותן מחיר מדויק לפי המחירון שלך</b><span>אמצע שבוע, חמישי, סופ"ש, תוספת לילד. בדיוק כמו שאתה מחשב.</span></div></li>
+    <li><div><b>מציע תוספות ברגע הנכון</b><span>יום הולדת או הצעת נישואין? בלונים, יין, מסאז' או ארוחת בוקר.</span></div></li>
+    <li><div><b>עונה על השאלות שחוזרות</b><span>כניסה ויציאה, חניה, עישון, מקדמה, ביטול, כשרות, ממ"ד.</span></div></li>
+    <li><div><b>מבין הודעות קוליות ותמונות</b><span>מתמלל, עונה בכתב, ואתה מקבל את התמלול בסיכום.</span></div></li>
+    <li><div><b>עונה בשפה של האורח</b><span>עברית, אנגלית, רוסית, צרפתית ועוד. הסיכום אליך תמיד בעברית.</span></div></li>
+    <li><div><b>לקוח שמתמקח לא נעלם</b><span>מקבל מתנה, תאריך זול יותר או דירה אחרת, ותמיד רק עד הגבול שאתה קובע.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>בשבילך</h2>
+  <ol class="num c2">
+    <li><div><b>סיכום אחד מסודר לכל פנייה</b><span>שם, טלפון, דירה, תאריכים, הרכב, אירוע, תוספות ומחיר. לא צריך לשאול שוב כלום.</span></div></li>
+    <li><div><b>אתה מאשר זמינות</b><span>הבוט לא אומר "פנוי" או "תפוס" לבד. הוא כותב "אני בודק", ואתה מאשר.</span></div></li>
+    <li><div><b>אתה סוגר</b><span>מקדמה, כתובת וקוד לכספת שולחים רק כשאתה מחליט.</span></div></li>
+    <li><div><b>שותק כשאתה עונה</b><span>ענית ללקוח בעצמך? הבוט יוצא מהשיחה הזו.</span></div></li>
+    <li><div><b>לא עונה לאנשי הקשר שלך</b><span>חברים, משפחה וספקים מדברים איתך, לא איתו.</span></div></li>
+    <li><div><b>משפחה גדולה מועברת אליך</b><span>הבוט אוסף את כל הפרטים ומעביר, בלי להבטיח כלום.</span></div></li>
+    <li><div><b>תזכורת אם לא חזרת ללקוח</b><span>אחרי שעה ואחרי שעתיים, כדי שאף הזמנה לא תיפול בין הכיסאות.</span></div></li>
+    <li><div><b>לקוח שעצר באמצע מקבל תזכורת</b><span>ואם הוא לא חוזר, אתה מקבל את מה שנאסף.</span></div></li>
+    <li><div><b>תלונה של אורח בדירה מגיעה מיד</b><span>בעיה דחופה לא מחכה בתור, היא אצלך באותה שנייה.</span></div></li>
+    <li><div><b>מסנן ספאם</b><span>מוכרים ופרסומות לא מגיעים אליך כפנייה.</span></div></li>
+    <li><div><b>אם משהו משתבש, האורח לא נשאר בלי מענה</b><span>הוא מקבל "רגע אחי, אני בודק", ואתה מקבל התראה לענות.</span></div></li>
+    <li><div><b>שינוי מחיר או נוסח באותו יום</b><span>שולחים לי הודעה, ואני מעדכן.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>ועוד כמה דברים טובים</h2>
+  <ol class="num c3">
+    <li><div><b>בקשת ביקורת בגוגל אחרי השהייה</b><span>עם קישור ישיר. יותר ביקורות, יותר הזמנות ישירות.</span></div></li>
+    <li><div><b>זיהוי אורח חוזר</b><span>מי שכבר היה אצלך מקבל פנייה בשם, והבוט זוכר באיזו דירה היה.</span></div></li>
+    <li><div><b>הודעה לאורחים קודמים לפני עונה</b><span>"הקיץ מתחיל, רוצים לחזור?" רק בשעות מותרות, ורק למי שהסכים.</span></div></li>
+    <li><div><b>דוח שבועי</b><span>כל ראשון: כמה פניות, כמה הזמנות ומאיפה הגיעו.</span></div></li>
+    <li><div><b>שיחה שלא נענתה הופכת לוואטסאפ</b><span>מי שהתקשר ולא תפס אותך מקבל הודעה ונכנס לשיחה עם הבוט.</span></div></li>
+    <li><div><b>שקט בלילה ובשבת</b><span>הודעות יזומות רק בין 07:00 ל-21:00, לא בשבת ובחגים.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="money">
+    <div class="n">המספר והאפליקציה נשארים שלך</div>
+    <p>החיבור רשמי דרך Meta, החברה של וואטסאפ. אתה ממשיך לענות מהטלפון כרגיל, והבוט עובד ברקע.</p>
+  </div>
+</section>
+
+<div class="end">
+  <h2>רוצה לראות אותו עובד?</h2>
+  <p>אפשר לנסות אותו כמו אורח, לפני שהוא פוגש אורח אמיתי.</p>
+  <a class="btn" href="https://onerishon-david.pages.dev">לנסות את הבוט</a>
+</div>
+<footer>עונה ראשון · onerishon.pages.dev</footer>
+</div>
+</body></html>
