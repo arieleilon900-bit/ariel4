@@ -1,12 +1,11 @@
 diff --git a/bots/agency-bot/clients/mizug-yashir/client.js b/bots/agency-bot/clients/mizug-yashir/client.js
 new file mode 100644
-index 0000000..661edea
+index 0000000..4907c26
 --- /dev/null
 +++ b/bots/agency-bot/clients/mizug-yashir/client.js
-@@ -0,0 +1,96 @@
-+// מיזוג ישיר: אריאל, טכנאי מזגנים בהרצליה ובשרון. 050-3404595, mizugyashir10@gmail.com
-+// לפי ההצעה (automation-agency/demos/public/offer/ariel-mizug.html) ולפי האתר שלו (mizugyashir.ro-ze.com).
-+// מה שמסומן "לאשר" צריך לבדוק עם אריאל בשיחת ההקמה (20 דקות): שעות, ימים, שבת, יש חשבונית, דוגמאות משיחות אמיתיות.
+@@ -0,0 +1,107 @@
++// מיזוג ישיר: אריאל, טכנאי מזגנים בהרצליה, בשרון ובצפון תל אביב. עצמאי מ-2005. 050-3404595, mizugyashir10@gmail.com
++// לפי התשובות שלו לשאלון (automation-agency/clients/mizug-yashir/answers-bot.md) ו-6 שיחות אמיתיות (ariel-voice.md).
 +// תיק הלקוח: automation-agency/clients/mizug-yashir/client-summary.md
 +export default {
 +  business: {
@@ -14,62 +13,73 @@ index 0000000..661edea
 +    ownerNames: { en: 'Ariel', ru: 'Ариэль', ar: 'أريئيل' },
 +    shortNames: { en: 'Mizug Yashir', ru: 'Мизуг Яшир', ar: 'ميزوغ ياشير' },
 +    trade: 'טכנאי מזגנים', competitor: 'טכנאי אחר', issueLabel: 'תקלה',
-+    services: ['תיקון מזגן', 'ניקוי יסודי', 'מילוי גז', 'תיקון נזילה', 'התקנה או החלפה', 'מיני מרכזי'],
-+    areas: 'הרצליה, כפר סבא, רעננה, הוד השרון, רמת השרון והסביבה בשרון',
-+    outOfAreaMessage: 'תגיד בנימוס שאריאל עובד בעיקר בהרצליה ובשרון, ושאתה בודק איתו אם הוא מגיע גם לשם. אסוף את הפרטים כרגיל.',
-+    // לאשר: ימים ושעות
-+    hours: { days: [0, 1, 2, 3, 4, 5], from: '08:00', to: '19:00' },
++    services: ['תיקון מזגן', 'החלפת קבלים', 'החלפת חיישנים', 'החלפת פיקודים', 'מילוי גז אחרי בדיקה', 'תיקון נזילה', 'ניקוי ושטיפת מזגנים', 'מיני מרכזי', 'התקנה או החלפה'],
++    areas: 'הרצליה, הרצליה פיתוח, כפר שמריהו, רשפון, צפון תל אביב, רעננה, כפר סבא, הוד השרון, רמת השרון',
++    outOfAreaMessage: 'תגיד בנימוס שאריאל עובד בעיקר בהרצליה, בשרון ובצפון תל אביב, ושאתה בודק איתו אם הוא מגיע גם לשם. אסוף את הפרטים כרגיל.',
++    // שעות חורף (א׳-ה׳ 08:30-17:00). בקיץ (בערך מאפריל): 08:00-18:00. שישי לא עובד
++    hours: { days: [0, 1, 2, 3, 4], from: '08:30', to: '17:00' },
 +    afterHoursMessage: 'אריאל יחזור אליך {next}',
-+    shabbat: { enabled: false, message: '' },
-+    priceGuidance: 'אל תיתן מחיר. אצל אריאל המחיר נקבע אחרי שהוא רואה את המזגן ומבין מה התקלה. אם שואלים על מחיר: אריאל מסביר מה מצא ואומר את המחיר לפני שהוא מתחיל לעבוד, וההתייעצות בוואטסאפ בחינם.',
++    // "בשבת אני לא רוצה שיעבוד שום דבר בשבילי": הבוט שותק בשבת ובחג, ועונה במוצאי שבת
++    shabbat: { enabled: true, silent: true, message: '' },
++    priceGuidance: 'המחיר היחיד שמותר להגיד: ביקור טכנאי עולה 300 ₪ כולל מע״מ, והביקור יורד ממחיר התיקון אם מתקנים. כל מחיר אחר (תיקון, גז, ניקוי, חלקים, התקנה) אל תיתן, גם לא טווח: אריאל נותן מחיר אחרי שהוא רואה תמונה או את המזגן. בניקוי: המחיר לכל מזגן יורד כשמנקים כמה מזגנים באותה דירה.',
 +    intake: {
 +      steps: [
 +        'מה קורה למזגן: לא מקרר, מטפטף, עושה רעש, ריח, קוד תקלה על המסך, ניקוי, או התקנה והחלפה.',
-+        'איזה מזגן: עילי או מיני מרכזי. אם יודעים, גם היצרן. אם יש קוד תקלה, לבקש אותו או תמונה של המסך.',
-+        'תמונה: של קוד התקלה, של מקום הנזילה, או של המזגן. בקש פעם אחת. אם אין, ממשיכים בלי.',
-+        'כתובת: רחוב, מספר בית ועיר. אפשר גם מיקום בוואטסאפ.',
++        'איזה מזגן: עילי או מיני מרכזי, ואם הוא אינוורטר. אם יש קוד תקלה על המסך, לבקש אותו.',
++        'תמונה של המדבקה בדופן הימנית של היחידה הפנימית (לא צריך לפתוח כלום, יש שם מדבקה עם הנתונים של המזגן), ואם אפשר גם תמונה או סרטון של הבעיה. בקש פעם אחת. אם אין, ממשיכים בלי.',
++        'כתובת: רחוב, מספר בית ועיר. ומתי נוח ללקוח שאריאל יגיע (בוקר או אחר הצהריים).',
 +      ],
 +      extraRules: [
 +        'לא מקרר: שאל אם הוא לא נדלק בכלל, נדלק בלי להוציא אוויר, או מוציא אוויר שאינו קר. אל תגיד שחסר גז: חוסר קירור לא אומר בהכרח שחסר גז, ואריאל בודק קודם.',
 +        'מיני מרכזי: שאל אם הבעיה בחדר אחד או בכל הבית, ומה כתוב בבקר שעל הקיר.',
-+        'התקנה או החלפה: במקום תמונה של תקלה, בקש בערך את גודל החדר ותמונה של הקיר ושל המקום ליחידה שבחוץ. בהחלפה: הדגם של המזגן הישן אם יודעים.',
-+        'ניקוי: שאל כמה מזגנים יש ובאילו חדרים.',
++        'התקנה או החלפה: בהחלפה בקש תמונה של המדבקה בדופן הימנית של המזגן הישן. בהתקנה חדשה: בערך גודל החדר ותמונה של הקיר.',
++        'אינוורטר: אם הלקוח אומר שהמזגן אינוורטר, אמור בנימוס שכרגע אריאל לא מתקן מזגני אינוורטר. אל תעביר לאריאל כפנייה רגילה, אלא רק כשהלקוח רוצה ניקוי או שירות אחר.',
++        'אריאל לא מתקן מזגנים לרכב ולא מקררים. עבודה בגובה (מזגן שלא מגיעים אליו עם סולם רגיל) רק בתיאום מראש.',
++        'ניקוי: שאל כמה מזגנים רוצים לנקות (כמה מזגנים באותה דירה מוריד את המחיר לכל מזגן, מזגן בודד יקר יותר), ואם יש גישה נוחה למזגנים.',
++        'מאיפה הגיע הלקוח: אם ההודעה הראשונה שלו היא "היי, ראיתי את הסרטון שלך" המקור הוא סרטון (אינסטגרם, טיקטוק או פייסבוק). "היי, הגעתי מגוגל" המקור הוא גוגל. "היי, ראיתי את הפרסומת" המקור הוא פרסומת. אחרת, בסוף, כשיש את כל הפרטים, שאל בקצרה איך הגיע לאריאל (גוגל, המלצה, אינסטגרם, אחר). אם לא עונה, לא שואלים שוב. תמיד כתוב בתחילת הסיכום לאריאל: "מקור: ...".',
 +      ],
-+      handoffWhen: 'כשיש מה קורה למזגן, סוג המזגן וכתובת (ובקשת תמונה כבר נשלחה)',
++      handoffWhen: 'כשיש מה קורה למזגן, סוג המזגן, כתובת ומתי נוח (ובקשת התמונה כבר נשלחה). אריאל קובע את הביקור בעצמו',
 +    },
 +    urgentExamples: [
 +      'אדם מבוגר, תינוק, אישה בהריון או חולה בבית בלי קירור בחום כבד',
 +      'ריח שרוף, עשן או ניצוצות מהמזגן',
 +      'מים מטפטפים על שקע חשמל או על מכשיר חשמלי',
 +    ],
-+    neverSay: ['לא להבטיח זמן הגעה מדויק', 'לא לתת מחיר', 'לא להגיד שחסר גז לפני שאריאל בדק', 'לא לייעץ ללקוח לפתוח או לתקן את המזגן בעצמו'],
-+    voiceHint: 'הודעה קולית ללקוח של טכנאי מזגנים: מזגן, עילי, מיני מרכזי, לא מקרר, מטפטף, נזילה, קוד תקלה, גז, ניקוי, מדחס, יחידה חיצונית, בקר, הרצליה, כפר סבא, רעננה, הוד השרון.',
++    neverSay: ['לא להבטיח זמן הגעה או יום, אריאל קובע ומודיע', 'לא לתת מחיר חוץ ממחיר הביקור', 'לא להגיד שחסר גז לפני שאריאל בדק', 'לא לייעץ ללקוח לפתוח או לתקן את המזגן בעצמו', 'לא להזכיר חברות ביטוח, מקצוענים, מדרג או טכנאים אחרים', 'בלי אימוג׳ים'],
++    voiceHint: 'הודעה קולית ללקוח של טכנאי מזגנים: מזגן, עילי, מיני מרכזי, אינוורטר, לא מקרר, מטפטף, נזילה, קוד תקלה, פקק, פחת, קבל, מאיץ, חיישן, פיקוד, גז, שטיפה, גרייניק, מדחס, יחידה חיצונית, בקר, הרצליה, רעננה, כפר סבא, הוד השרון, רשפון, כפר שמריהו.',
 +    learnExample: 'למד ניקוי מזגן עילי עולה 250 ₪',
-+    // הסגנון של אריאל, לפי האתר שלו. לאשר ולהשלים משיחות אמיתיות שהוא ישלח
++    // הסגנון של אריאל, מ-6 שיחות אמיתיות (automation-agency/clients/mizug-yashir/ariel-voice.md)
 +    voice: [
-+      'פשוט, חם וישיר. משפטים קצרים, בלי מילים גבוהות.',
-+      'מסביר למה הוא שואל משהו, כדי שהלקוח ירגיש שמישהו מבין.',
-+      'לא מבטיח מה שהוא לא בטוח בו. קודם בודקים, אחר כך מחליטים.',
++      'קצר מאוד. משפט אחד או שניים, מילים פשוטות, בלי אימוג׳ים ובלי סימני קריאה.',
++      'פותח ב"שלום לך" או "היי". סוגר ב"תודה רבה לך" או "קיבלתי".',
++      'חם ומנומס בלי להתחנף. עונה לברכה של הלקוח בברכה קצרה ("שבוע טוב", "חג שמח").',
++      'שואל שאלה אחת בכל פעם, ומסביר בקצרה למה, כדי שאריאל יגיע עם מה שצריך.',
++      'לא מבטיח. "אריאל יחזור אליך לתאם" ולא "אריאל יגיע מחר".',
 +    ],
 +    faq: [
-+      { q: 'חוסר קירור אומר שצריך למלא גז?', a: 'לא בהכרח. הרבה פעמים זה משהו אחר, למשל זרימת אוויר או תקלה בחלק אחר. אריאל בודק קודם, ורק אם באמת חסר גז ממלאים.' },
-+      { q: 'כדאי לתקן או להחליף?', a: 'אחרי שאריאל מוצא מה התקלה, הוא משווה בין עלות התיקון להחלפה, לפי הגיל של המזגן וכמה תקלות היו לו. הוא יגיד לך בכנות מה שווה יותר.' },
-+      { q: 'אתם מטפלים במיני מרכזי?', a: 'כן, גם בתיקון וגם בתחזוקה, כולל בעיות בחלוקת האוויר בין החדרים.' },
-+      { q: 'כל כמה זמן לנקות מזגן?', a: 'תלוי בכמה משתמשים בו ובכמה אבק יש. אם השתנה הריח או זרם האוויר, כדאי לבדוק גם לפני הזמן. הכי טוב לנקות באביב, לפני העומס של הקיץ.' },
-+      { q: 'עובדים עם חלקים מקוריים?', a: 'כשאפשר, כן. מזגן שתוקן נכון לא צריך שוב טכנאי אחרי חודש.' },
-+      { q: 'אפשר להתייעץ לפני שמזמינים?', a: 'בטח, ההתייעצות בוואטסאפ בחינם. תכתוב מה קורה ואריאל יגיד לך מה הוא חושב.' },
++      { q: 'כמה עולה ביקור?', a: 'ביקור טכנאי עולה 300 ₪ כולל מע״מ, ואם מתקנים, הביקור יורד ממחיר התיקון.' },
++      { q: 'כמה עולה מילוי גז?', a: 'קודם צריך לבדוק אם באמת חסר גז. הרבה פעמים מזגן לא מקרר בגלל קבל, חיישן או משהו אחר, ואז גז לא יעזור. אריאל בודק ואומר מחיר לפני שהוא מתחיל.' },
++      { q: 'חוסר קירור אומר שצריך למלא גז?', a: 'לא בהכרח. אריאל בודק קודם, ורק אם באמת חסר גז ממלאים.' },
++      { q: 'יש אחריות?', a: 'כן, שלושה חודשים על חלקים שאריאל מחליף, אלא אם סוכם אחרת.' },
++      { q: 'עובדים עם חלקים מקוריים?', a: 'אריאל מעדיף חלקים מקוריים, כי הם מחזיקים יותר זמן בדרך כלל. אם רוצים חלק חלופי זול יותר, הוא יכול לבדוק.' },
++      { q: 'איך משלמים?', a: 'מזומן, ביט, פייבוקס, צ׳ק או העברה בנקאית. החשבונית נשלחת בוואטסאפ.' },
++      { q: 'אתם מתקנים מזגן אינוורטר?', a: 'כרגע אריאל לא מתקן מזגני אינוורטר.' },
++      { q: 'כמה זמן לוקח ביקור?', a: 'בדרך כלל עד שעה.' },
++      { q: 'אתם מטפלים במיני מרכזי?', a: 'כן, תיקון ושטיפה. המחיר של שטיפה תלוי בגישה למזגן, ואריאל אומר אותו אחרי שהוא רואה תמונה.' },
++      { q: 'כדאי לתקן או להחליף?', a: 'אחרי שאריאל מוצא את התקלה הוא יגיד לך בכנות מה שווה יותר. הרבה פעמים זה חלק קטן, כמו קבל, ואין סיבה להחליף מזגן.' },
 +    ],
 +    examples: [
-+      { customer: 'היי המזגן בסלון לא מקרר', owner: 'היי, בוא נבין מה קורה. הוא נדלק ומוציא אוויר שלא קר, או שהוא לא מוציא אוויר בכלל?' },
-+      { customer: 'מטפטף לי מים מהמזגן בחדר', owner: 'הבנתי. הטיפות יוצאות מהיחידה עצמה או מהצינור? ואם אפשר, תצלם לי את המקום שמטפטף.' },
-+      { customer: 'כמה עולה ניקוי?', owner: 'המחיר תלוי בסוג המזגן ובכמה מזגנים, ואריאל אומר אותו לפני שהוא מתחיל. כמה מזגנים יש לך ובאיזו עיר?' },
++      { customer: 'היי המזגן בסלון לא מקרר', owner: 'שלום לך. הוא נדלק ומוציא אוויר שלא קר, או שלא יוצא אוויר בכלל?' },
++      { customer: 'מופיע לי F2 על המזגן', owner: 'קיבלתי. תוכל לצלם לי את המדבקה בדופן ימין של היחידה הפנימית? לא צריך לפתוח כלום, יש שם מדבקה' },
++      { customer: 'כמה עולה ביקור?', owner: 'ביקור עולה 300 ₪ כולל מע״מ, ואם מתקנים הוא יורד ממחיר התיקון. מה קורה עם המזגן?' },
++      { customer: 'הפקק של המזגן קופץ כל כמה ימים', owner: 'הבנתי. הוא קופץ מיד כשמדליקים או אחרי שהמזגן עובד זמן מה? ואם אפשר תצלם לי את הפקק שקופץ' },
 +    ],
-+    // הבוט קובע ביקורים לבד, רק בשעות האלה. לאשר עם אריאל
++    // קביעה אוטומטית: כבויה כרגע ("בינתיים אני יקבע בהתחלה"). השעות כאן מוכנות למתי שירצה להדליק
 +    booking: {
 +      days: [0, 1, 2, 3, 4],
-+      starts: ['08:30', '10:30', '13:00', '15:00', '17:00'],
-+      friday: ['08:30', '10:30'],
-+      slotMinutes: 120,
++      starts: ['08:30', '10:00', '11:30', '13:00', '14:30', '16:00'],
++      friday: [],
++      slotMinutes: 90,
 +      minLeadHours: 3,
 +      horizonDays: 7,
 +      maxPerDay: 5,
@@ -78,7 +88,7 @@ index 0000000..661edea
 +  templates: {
 +    followup_v1: 'היי, רציתי לבדוק אם המזגן עדיין צריך טיפול? אריאל זמין, אפשר לכתוב כאן.',
 +    review_request_v1: 'תודה שבחרת במיזוג ישיר! אם יצאת מרוצה מהעבודה, ביקורת קצרה בגוגל תעזור לאריאל מאוד: {{1}} תודה רבה!',
-+    referral_v1: 'שמחנו לעזור! אם מישהו מהחברים או מהמשפחה צריך טכנאי מזגנים בשרון, אפשר להעביר להם את המספר הזה.',
++    referral_v1: 'שמחנו לעזור! אם מישהו מהחברים או מהמשפחה צריך טכנאי מזגנים, אפשר להעביר להם את המספר הזה.',
 +  },
 +  // ניקוי לפני הקיץ: מ-15 במרץ, שלושה שבועות, ללקוחות שאריאל עבד אצלם בשנתיים האחרונות
 +  campaigns: [
@@ -90,8 +100,9 @@ index 0000000..661edea
 +    },
 +  ],
 +  // missedCalls: שיחה שלא נענתה ← וואטסאפ. צריך ספק טלפוניה (automation-agency/pending/missed-calls.md)
-+  // receipts: אם אריאל עובד עם יש חשבונית (לאשר)
-+  features: { booking: true, receipts: false, missedCalls: false },
++  // receipts: כבוי. אריאל שולח קבלות מ-Invoice Maven, והחיבור של הבוט בנוי רק ליש חשבונית
++  // booking: כבוי עד שאריאל ירצה שהבוט יקבע לבד. התזכורת יום לפני עם הכפתורים עובדת גם על ביקורים שהוא קובע
++  features: { booking: false, reminderButtons: true, receipts: false, missedCalls: false },
 +  timing: {
 +    // תזכורת שנתית כבויה: במקומה הקמפיין של האביב, שמגיע לכולם באותו זמן לפני הקיץ
 +    yearlyAfterDays: 100000,
@@ -322,14 +333,15 @@ index 0000000..14c9505
 +  return at ? dayKey(at) : null;
 +}
 diff --git a/bots/agency-bot/src/config.js b/bots/agency-bot/src/config.js
-index 50f4935..e288cca 100644
+index 50f4935..f2a6229 100644
 --- a/bots/agency-bot/src/config.js
 +++ b/bots/agency-bot/src/config.js
-@@ -8,7 +8,11 @@ export const FEATURES = {
+@@ -8,7 +8,12 @@ export const FEATURES = {
    receipts: false,
    missedCalls: false,           // שיחה שלא נענתה ← הודעה בוואטסאפ (צריך ספק טלפוניה ו-MISSED_CALL_KEY)
    missedCallNotifyOwner: true,  // בעל העסק מקבל הודעה קצרה על כל שיחה שלא נענתה
 +  booking: false,               // הבוט קובע ביקור בעצמו מתוך השעות הפנויות (business.booking), במקום רק להעביר
++  reminderButtons: false,       // כפתורים "מאשר" / "צריך לשנות" בתזכורת יום לפני (תמיד דולק כשהקביעה האוטומטית דולקת)
  };
 +// קמפיינים עונתיים ללקוחות קודמים (למשל ניקוי מזגן באביב). כל לקוח מגדיר ב-client.js:
 +// campaigns: [{ key, month, day, days, lookbackDays, template, text }]. ריק = אין
@@ -337,16 +349,25 @@ index 50f4935..e288cca 100644
  const DEFAULT_FEATURES = { ...FEATURES };
  // בוט מכירות (רק ללקוח שמגדיר sales ב-client.js, כמו oneh-rishon-sales): במקום קבלת פנייה של לקוח,
  // שיחת מכירה לבעלי מקצוע לפי הנחיה קבועה. ריק = בוט רגיל
-@@ -140,7 +144,7 @@ function defaultTemplates(b) {
+@@ -140,7 +145,7 @@ function defaultTemplates(b) {
    return [
      { name: 'owner_alert_v1', category: 'UTILITY', body: 'יש עדכון חדש מהבוט של העסק:\n{{1}}\nכדי לקבל הודעות מלאות ותמונות, לחץ על "קיבלתי".', examples: ['פנייה חדשה | שם: דני | טלפון: 054-1234567 | פנייה: בדיקה'], quickReplies: ['קיבלתי'] },
      { name: 'followup_v1', category: 'UTILITY', body: `היי, רציתי לבדוק אם עדיין צריך עזרה? ${o} זמין, אפשר לכתוב כאן.` },
 -    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'] },
-+    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'], ...(FEATURES.booking ? { quickReplies: ['מאשר', 'צריך לשנות'] } : {}) },
++    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'], ...(FEATURES.booking || FEATURES.reminderButtons ? { quickReplies: ['מאשר', 'צריך לשנות'] } : {}) },
      { name: 'appt_today_v1', category: 'UTILITY', body: `${sn} מגיע אליך היום ב-{{1}}. נתראה!`, examples: ['14:30'] },
      { name: 'on_the_way_v1', category: 'UTILITY', body: `${sn} בדרך אליך. זמן הגעה משוער: כ-{{1}} דקות.`, examples: ['20'] },
      { name: 'invoice_v1', category: 'UTILITY', body: `מצורפת הקבלה על העבודה. תודה שבחרת ב${sn}!`, documentHeader: true },
-@@ -185,12 +189,14 @@ export function applyClient(client = {}) {
+@@ -156,7 +161,7 @@ function defaultTemplates(b) {
+ const DEFAULT_BUSINESS = {
+   name: '', shortName: '', ownerName: '', ownerGender: 'male', trade: 'בעל מקצוע', issueLabel: 'תקלה', needsAddress: true, competitor: 'מישהו אחר',
+   services: [], areas: 'כל הארץ', outOfAreaMessage: '', botGender: 'male',
+-  shabbat: { enabled: false, message: 'בעל העסק שומר שבת ויחזור אליך במוצאי שבת. אסוף את הפרטים כרגיל.' },
++  shabbat: { enabled: false, silent: false, message: 'בעל העסק שומר שבת ויחזור אליך במוצאי שבת. אסוף את הפרטים כרגיל.' },
+   // עד שבעל העסק עונה בטופס: כל יום 07:00-22:00. דחוף מגיע אליו מיד גם בלילה
+   hours: { days: [0, 1, 2, 3, 4, 5, 6], from: '07:00', to: '22:00' }, holidays: [], afterHoursMessage: 'נחזור אליך {next}', priceGuidance: null,
+   intake: {
+@@ -185,12 +190,14 @@ export function applyClient(client = {}) {
    for (const k of Object.keys(client.messages || {})) CUSTOM_MESSAGES.add(k);
    Object.assign(TIMING, DEFAULT_TIMING, client.timing || {});
    Object.assign(FEATURES, DEFAULT_FEATURES, client.features || {});
@@ -363,25 +384,43 @@ index 50f4935..e288cca 100644
  }
  
 diff --git a/bots/agency-bot/src/cron.js b/bots/agency-bot/src/cron.js
-index 9d2a5da..f8d161c 100644
+index 9d2a5da..992c0fc 100644
 --- a/bots/agency-bot/src/cron.js
 +++ b/bots/agency-bot/src/cron.js
-@@ -1,5 +1,5 @@
+@@ -1,11 +1,11 @@
  // משימות מתוזמנות: כל 15 דקות (תזכורות, מעקבים, ביקורות, קבלות), וכל יום ראשון (דוח שבועי).
 -import { BUSINESS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
 +import { BUSINESS, CAMPAIGNS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
  import { salesFollowups } from './sales.js';
  import { ilParts, ilTime, nowIso, whenLabel, displayPhone, wazeLink } from './util.js';
- import { customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
-@@ -47,6 +47,7 @@ export async function runEvery15(env, now = new Date()) {
+-import { customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
++import { aiRespond, customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
+ import { fetchNewDocuments } from './yesh.js';
+ import { deliverReceipt } from './receipts.js';
+-import { customerHours, restNow } from './hours.js';
++import { customerHours, restNow, silentRest } from './hours.js';
+ import { runNudges } from './nudges.js';
+ import { upsertLead } from './sheets.js';
+ import { tableLink } from './table.js';
+@@ -33,6 +33,8 @@ export async function runEvery15(env, now = new Date()) {
+     await step('cleanup', cleanup);
+     return;
+   }
++  // שבת שקטה: בשבת ובחג לא רץ כלום (לא סיכומים, לא תזכורות, לא הודעות). הכל ממשיך במוצאי שבת
++  if (silentRest(now)) return;
+   await step('summaries', flushDueSummaries);
+   await step('appointments', appointmentReminders);
+   await step('agenda', ownerAgenda);
+@@ -47,6 +49,8 @@ export async function runEvery15(env, now = new Date()) {
    await step('reviews', reviews);
    await step('referrals', referrals);
    await step('yearly', yearly);
 +  await step('campaigns', campaigns);
++  await step('after shabbat', resumeAfterRest);
  }
  
  // הודעה לחנן שלא נשלחה (UltraMsg לא מחובר, תקלה ברשת): מנסים שוב כל 15 דקות, עד 12 שעות
-@@ -226,6 +227,34 @@ async function invoices(env, now) {
+@@ -226,6 +230,34 @@ async function invoices(env, now) {
    }
  }
  
@@ -416,7 +455,7 @@ index 9d2a5da..f8d161c 100644
  export async function weeklyReport(env, now = new Date()) {
    setWindowAlwaysOpen(isUltra(env));
    const since = new Date(now.getTime() - 7 * 86400000).toISOString();
-@@ -238,6 +267,7 @@ export async function weeklyReport(env, now = new Date()) {
+@@ -238,6 +270,7 @@ export async function weeklyReport(env, now = new Date()) {
      '',
      `פניות חדשות: ${c('lead')}`,
      `הועברו אליך: ${c('handoff') + c('urgent')} (מתוכן דחופות: ${c('urgent')})`,
@@ -424,7 +463,7 @@ index 9d2a5da..f8d161c 100644
      `עבודות שהסתיימו: ${done?.n || 0}`,
      FEATURES.receipts ? `קבלות שנשלחו: ${c('invoice')}` : null,
      '',
-@@ -248,6 +278,7 @@ export async function weeklyReport(env, now = new Date()) {
+@@ -248,6 +281,7 @@ export async function weeklyReport(env, now = new Date()) {
      `בקשות ביקורת: ${c('review')}`,
      `בקשות המלצה: ${c('referral')}`,
      `תזכורות שנתיות: ${c('yearly')}`,
@@ -432,8 +471,33 @@ index 9d2a5da..f8d161c 100644
      `הודעות קוליות שתומללו: ${c('voice')}`,
      `תזכורות ללקוחות שהפסיקו לענות: ${c('customer_nudge')}`,
      `פניות חלקיות שהועברו אליך: ${c('partial')}`,
+@@ -260,3 +294,24 @@ export async function weeklyReport(env, now = new Date()) {
+ }
+ 
+ export { displayPhone };
++
++// שבת שקטה: במוצאי שבת (ובשעות שמותר לכתוב ללקוחות) הבוט עונה לכל מי שכתב בשבת או בחג ועוד לא קיבל תשובה
++export async function resumeAfterRest(env, now) {
++  if (!(BUSINESS.shabbat?.enabled && BUSINESS.shabbat?.silent) || restNow(now)) return;
++  const since = new Date(now.getTime() - 60 * 3600000).toISOString();
++  const convs = (await env.DB.prepare(
++    `SELECT c.* FROM conversations c WHERE c.state IN ('bot','handoff') AND c.updated_at >= ?
++       AND NOT (c.state = 'handoff' AND c.owner_replied_at IS NOT NULL)
++       AND (SELECT MAX(id) FROM messages WHERE conv_id = c.id AND role = 'user')
++         > COALESCE((SELECT MAX(id) FROM messages WHERE conv_id = c.id AND role = 'assistant'), 0)
++     ORDER BY c.updated_at LIMIT 20`,
++  ).bind(since).all()).results;
++  for (const conv of convs) {
++    const last = await env.DB.prepare("SELECT id, text, created_at FROM messages WHERE conv_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1").bind(conv.id).first();
++    // רק הודעות שנכתבו בזמן המנוחה (תשובה שנכשלה באמצע השבוע לא נשלחת פתאום מכאן)
++    if (!last || !restNow(new Date(last.created_at))) continue;
++    const customer = await env.DB.prepare('SELECT * FROM customers WHERE phone = ?').bind(conv.phone).first();
++    if (customer?.blocked || customer?.known) continue;
++    await aiRespond(env, { conv, phone: conv.phone, customer, contactName: customer?.name || '', myId: last.id, content: { text: last.text }, now });
++  }
++}
 diff --git a/bots/agency-bot/src/handler.js b/bots/agency-bot/src/handler.js
-index 37b63cd..42fb2b1 100644
+index 37b63cd..d8caf47 100644
 --- a/bots/agency-bot/src/handler.js
 +++ b/bots/agency-bot/src/handler.js
 @@ -1,5 +1,6 @@
@@ -443,7 +507,41 @@ index 37b63cd..42fb2b1 100644
  import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
  import { salesRespond } from './sales.js';
  import { upsertLead } from './sheets.js';
-@@ -351,7 +352,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -7,7 +8,7 @@ import { displayPhone, ilDateTimeLabel, inServiceWindow, nowIso, wazeLink, addHo
+ import * as wa from './whatsapp.js';
+ import { handleOwnerCommand } from './owner.js';
+ import { tableLink } from './table.js';
+-import { ownerHours } from './hours.js';
++import { ownerHours, silentRest } from './hours.js';
+ import { ownerByEmail, sendOwnerEmail } from './email.js';
+ 
+ const CONV_IDLE_HOURS = 72; // שיחה שלא זזה 3 ימים נחשבת סגורה, והודעה חדשה פותחת שיחה חדשה
+@@ -271,12 +272,12 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
+     await env.DB.prepare("INSERT INTO messages (conv_id, role, text, wa_id, created_at) VALUES (0, 'user', ?, ?, ?)").bind(optText, msg.id, nowIso(now)).run();
+     await env.DB.prepare('UPDATE customers SET opted_out = 1 WHERE phone = ?').bind(phone).run();
+     await env.DB.prepare("UPDATE conversations SET state = 'closed', followup_sent = 1 WHERE phone = ? AND state IN ('bot','handoff')").bind(phone).run();
+-    await wa.sendText(env, phone, tmsg(await customerLang(env, phone), 'optedOut'));
++    if (!silentRest(now)) await wa.sendText(env, phone, tmsg(await customerLang(env, phone), 'optedOut'));
+     await logEvent(env, 'opt_out', phone, now);
+     return;
+   }
+ 
+-  wa.markRead(env, msg.id).catch(() => {});
++  if (!silentRest(now)) wa.markRead(env, msg.id).catch(() => {});
+   const content = await extractContent(env, msg);
+   if (content.voice) await logEvent(env, 'voice', phone, now);
+ 
+@@ -295,6 +296,9 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
+   await env.DB.prepare('UPDATE conversations SET updated_at = ?, location = COALESCE(?, location) WHERE id = ?')
+     .bind(nowIso(now), content.location || null, conv.id).run();
+ 
++  // שבת שקטה: ההודעה נשמרת, ובמוצאי שבת הבוט עונה עליה (cron). בינתיים לא עונים ולא שולחים לבעל העסק כלום
++  if (silentRest(now)) { await logEvent(env, 'shabbat_held', phone, now); return; }
++
+   // אחרי ההעברה לחנן:
+   // - חנן עוד לא ענה: הבוט ממשיך לדבר עם הלקוח (ממשיך למטה), ושולח לחנן רק עדכון כשיש משהו חדש וחשוב
+   // - חנן כבר ענה ללקוח: הוא מטפל. כשהמספר משותף לאפליקציה שלו (UltraMsg / 360dialog / Dualhook) הוא רואה את ההודעות שם, אז הבוט שותק
+@@ -351,7 +355,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
    const history = (await env.DB.prepare("SELECT role, text FROM messages WHERE conv_id = ? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 30").bind(conv.id).all()).results.reverse();
    const returning = customer && customer.jobs_count > 0 ? customer : null;
    const knowledge = (await env.DB.prepare('SELECT text FROM knowledge ORDER BY id').all()).results.map((r) => r.text);
@@ -457,7 +555,7 @@ index 37b63cd..42fb2b1 100644
    if (result.failed) await reportAiFailure(env, phone, result.summary_for_owner, now);
  
    // בזמן שה-AI חשב, הלקוח כתב עוד הודעה: היא תקבל תשובה על הכל ביחד
-@@ -398,6 +404,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -398,6 +407,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
      await env.DB.prepare('UPDATE customers SET opted_out = 0 WHERE phone = ?').bind(phone).run();
    }
  
@@ -489,7 +587,7 @@ index 37b63cd..42fb2b1 100644
    if (result.reply) {
      // נשמר רק אם נשלח: אחרת ה-cron רואה שהלקוח לא קיבל תשובה ומעביר לחנן
      const sentReply = await wa.sendText(env, phone, result.reply);
-@@ -439,6 +470,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -439,6 +473,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
      // דחוף: מיד
      await scheduleSummary(env, conv.id, { kind: 'new', note: result.summary_for_owner }, now);
      if (result.urgent) await flushSummary(env, conv.id, now, { urgent_reason: result.urgent_reason });
@@ -498,6 +596,44 @@ index 37b63cd..42fb2b1 100644
    }
  }
  
+diff --git a/bots/agency-bot/src/hours.js b/bots/agency-bot/src/hours.js
+index f0b6391..c35874d 100644
+--- a/bots/agency-bot/src/hours.js
++++ b/bots/agency-bot/src/hours.js
+@@ -3,6 +3,12 @@ import { BUSINESS } from './config.js';
+ import { ilParts, isHoliday, isShabbat } from './util.js';
+ 
+ // יום מנוחה: שבת (לפי השקיעה אם חנן שומר שבת, אחרת כל יום שבת), וחגים
++// שבת שקטה (shabbat.silent): בעל העסק לא רוצה שום פעילות בשבת ובחג. הבוט לא עונה, לא מסמן נקרא ולא שולח כלום,
++// ובמוצאי שבת עונה לכל מי שכתב (cron: resumeAfterRest)
++export function silentRest(now = new Date()) {
++  return !!(BUSINESS.shabbat?.enabled && BUSINESS.shabbat?.silent) && restNow(now);
++}
++
+ export function restNow(now = new Date()) {
+   if (isHoliday(BUSINESS.holidays, now)) return true;
+   return BUSINESS.shabbat?.enabled ? isShabbat(now) : ilParts(now).dow === 6;
+diff --git a/bots/agency-bot/src/index.js b/bots/agency-bot/src/index.js
+index a81e804..060f5ba 100644
+--- a/bots/agency-bot/src/index.js
++++ b/bots/agency-bot/src/index.js
+@@ -4,6 +4,7 @@
+ // cron          ← תזכורות, מעקבים ודוח שבועי
+ import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts } from './handler.js';
+ import { runEvery15, weeklyReport } from './cron.js';
++import { silentRest } from './hours.js';
+ import { ensureUltraWebhook, runSetup } from './setup.js';
+ import { is360, isDual, isUltra, verifySignature } from './whatsapp.js';
+ import { ultraToMeta } from './ultramsg.js';
+@@ -165,7 +166,7 @@ export default {
+     const now = new Date(event.scheduledTime || Date.now());
+     setWindowAlwaysOpen(isUltra(env));
+     // כל דקה: רק הסיכומים לבעל העסק שהגיע הזמן שלהם (הלקוח סיים לכתוב)
+-    if (event.cron === '* * * * *') { ctx.waitUntil(flushDueSummaries(env, now)); return; }
++    if (event.cron === '* * * * *') { if (!silentRest(now)) ctx.waitUntil(flushDueSummaries(env, now)); return; }
+     if (env.WORKER_URL) ctx.waitUntil(ensureUltraWebhook(env, env.WORKER_URL).catch((e) => console.error('ultramsg wiring', e)));
+     if (event.cron === '0 6 * * SUN') ctx.waitUntil(SALES.prompt ? salesWeeklyReport(env, now) : weeklyReport(env, now));
+     else ctx.waitUntil(runEvery15(env, now));
 diff --git a/bots/agency-bot/src/owner.js b/bots/agency-bot/src/owner.js
 index 8fe1a8a..c39aeaa 100644
 --- a/bots/agency-bot/src/owner.js
@@ -667,10 +803,10 @@ index a6dfe58..0d13d28 100644
    };
  }
 diff --git a/bots/agency-bot/test/flow.test.js b/bots/agency-bot/test/flow.test.js
-index 70f52e2..62f8f85 100644
+index 70f52e2..02372cb 100644
 --- a/bots/agency-bot/test/flow.test.js
 +++ b/bots/agency-bot/test/flow.test.js
-@@ -1799,3 +1799,122 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
+@@ -1799,3 +1799,156 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
    const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
    assert.equal(off.status, 404);
  });
@@ -792,4 +928,38 @@ index 70f52e2..62f8f85 100644
 +    await runEvery15(env2, new Date('2027-03-16T19:30:00Z'));
 +    assert.equal(sent.filter((m) => m.template?.name === 'spring_clean_v1').length, 0);
 +  } finally { cfg.applyClient(original); FEATURES.receipts = true; }
++});
++
++test('silent shabbat: on Shabbat the bot does not answer, read or notify; after Shabbat it answers everyone who wrote', async () => {
++  const cfg = await import('../src/config.js');
++  const prev = cfg.BUSINESS.shabbat;
++  cfg.BUSINESS.shabbat = { enabled: true, silent: true, message: '' };
++  try {
++    sent.length = 0; aiRequests = [];
++    const env = makeEnv();
++    const sat = new Date('2026-10-17T09:00:00Z'); // שבת 12:00
++    aiQueue = [ai({ reply: 'לא אמור להישלח' })];
++    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'המזגן לא מקרר, הרצל 5 הרצליה' } }, 'sh1'), sat);
++    assert.equal(aiRequests.length, 0, 'no AI on Shabbat');
++    assert.equal(sent.length, 0, 'nothing sent on Shabbat, not even a read receipt');
++    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM messages WHERE role='user'").get().n, 1, 'message kept');
++    // cron בשבת: לא רץ כלום
++    await runEvery15(env, new Date('2026-10-17T12:00:00Z'));
++    assert.equal(sent.length, 0);
++    // מוצאי שבת 20:00: עונה למי שכתב בשבת, פעם אחת
++    aiQueue = [ai({ reply: 'שלום לך. הוא נדלק ומוציא אוויר שלא קר?', issue: 'לא מקרר' })];
++    await runEvery15(env, new Date('2026-10-17T17:00:00Z'));
++    assert.equal(aiRequests.length, 1);
++    assert.ok(sent.some((m) => m.to === CUSTOMER && JSON.stringify(m).includes('נדלק ומוציא אוויר')));
++    const n = sent.length;
++    await runEvery15(env, new Date('2026-10-17T17:15:00Z'));
++    assert.equal(aiRequests.length, 1, 'answered once');
++    assert.equal(sent.length, n);
++    // ביום רגיל הבוט עונה מיד
++    aiQueue = [ai({ reply: 'קיבלתי, תוכל לצלם את המדבקה בדופן ימין?' })];
++    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'כן נדלק אבל חם' } }, 'sh2'), new Date('2026-10-18T07:00:00Z'));
++    assert.equal(aiRequests.length, 2);
++  } finally {
++    cfg.BUSINESS.shabbat = prev;
++  }
 +});

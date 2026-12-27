@@ -1,0 +1,26 @@
+name: Mizug Yashir reels (Instagram)
+# כל יום ב-18:40 שעון ישראל: מפרסם את הרילס הבא שהגיע הזמן שלו. בלי הסוד MIZUG_YASHIR_IG_TOKEN לא עושה כלום.
+# לא קשור לבוטים.
+on:
+  schedule:
+    - cron: '40 16 * * 0-4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mizug-reels
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Post the next due reel
+        env:
+          IG_TOKEN: ${{ secrets.MIZUG_YASHIR_IG_TOKEN }}
+        run: node automation-agency/clients/mizug-yashir/reels/publish.mjs
+      - name: Save what was posted
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add automation-agency/clients/mizug-yashir/reels/posted.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "מיזוג ישיר: רילס פורסם [skip ci]" && git push)
