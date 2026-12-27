@@ -1,9 +1,9 @@
 diff --git a/bots/agency-bot/clients/mizug-yashir/client.js b/bots/agency-bot/clients/mizug-yashir/client.js
 new file mode 100644
-index 0000000..4907c26
+index 0000000..1bc4395
 --- /dev/null
 +++ b/bots/agency-bot/clients/mizug-yashir/client.js
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,124 @@
 +// מיזוג ישיר: אריאל, טכנאי מזגנים בהרצליה, בשרון ובצפון תל אביב. עצמאי מ-2005. 050-3404595, mizugyashir10@gmail.com
 +// לפי התשובות שלו לשאלון (automation-agency/clients/mizug-yashir/answers-bot.md) ו-6 שיחות אמיתיות (ariel-voice.md).
 +// תיק הלקוח: automation-agency/clients/mizug-yashir/client-summary.md
@@ -90,13 +90,30 @@ index 0000000..4907c26
 +    review_request_v1: 'תודה שבחרת במיזוג ישיר! אם יצאת מרוצה מהעבודה, ביקורת קצרה בגוגל תעזור לאריאל מאוד: {{1}} תודה רבה!',
 +    referral_v1: 'שמחנו לעזור! אם מישהו מהחברים או מהמשפחה צריך טכנאי מזגנים, אפשר להעביר להם את המספר הזה.',
 +  },
-+  // ניקוי לפני הקיץ: מ-15 במרץ, שלושה שבועות, ללקוחות שאריאל עבד אצלם בשנתיים האחרונות
++  // הודעות עונתיות, פעם בשנה לכל לקוח, עם כפתור הסרה. מקבלים: לקוחות שאריאל עבד אצלם דרך הבוט,
++  // ולקוחות עבר שהוא הכניס (שולח לבוט כרטיסי איש קשר, או רשימה ב-/admin/import-past).
++  // רק בימים א׳-ה׳ בשעות שמותר, עד 25 הודעות כל רבע שעה (בערך 100 ביום), כדי לא להציף.
 +  campaigns: [
 +    {
++      // חורף: הוא רוצה תיקונים, ובקור יש תקלות חימום. מ-1 בינואר, עד 25 בינואר
++      key: 'winter_heat', month: 1, day: 1, days: 25, lookbackDays: 730,
++      template: 'winter_heat_v1',
++      text: 'שלום, כאן אריאל ממיזוג ישיר. בקור הזה הרבה מזגנים מחממים חלש. אם המזגן שלך לא מחמם כמו שצריך, עושה רעש או מטפטף, אפשר לכתוב לי כאן ונתאם ביקור.',
++      quickReplies: ['אני רוצה לתאם', 'הסר'],
++    },
++    {
++      // סתיו, עונה שקטה: בדיקה לפני החורף. מ-15 באוקטובר, שלושה שבועות
++      key: 'autumn_check', month: 10, day: 15, days: 21, lookbackDays: 730,
++      template: 'autumn_check_v1',
++      text: 'שלום, כאן אריאל ממיזוג ישיר. לפני שהקור מגיע, זה הזמן לבדוק שהמזגן מחמם כמו שצריך ולנקות את המסננים. רוצה שנתאם?',
++      quickReplies: ['אני רוצה לתאם', 'הסר'],
++    },
++    {
++      // ניקוי לפני הקיץ: מ-15 במרץ, שלושה שבועות
 +      key: 'spring_clean', month: 3, day: 15, days: 21, lookbackDays: 730,
 +      template: 'spring_clean_v1',
-+      text: 'היי, כאן מיזוג ישיר. הקיץ מתקרב, וזה הזמן לנקות את המזגן לפני העומס. רוצה שנקבע לך ניקוי?',
-+      quickReplies: ['אני רוצה לקבוע', 'הסר'],
++      text: 'שלום, כאן אריאל ממיזוג ישיר. הקיץ מתקרב, וזה הזמן לשטוף את המזגן לפני העומס. כמה מזגנים באותה דירה זה זול יותר לכל מזגן. רוצה שנתאם?',
++      quickReplies: ['אני רוצה לתאם', 'הסר'],
 +    },
 +  ],
 +  // missedCalls: שיחה שלא נענתה ← וואטסאפ. צריך ספק טלפוניה (automation-agency/pending/missed-calls.md)
@@ -384,7 +401,7 @@ index 50f4935..f2a6229 100644
  }
  
 diff --git a/bots/agency-bot/src/cron.js b/bots/agency-bot/src/cron.js
-index 9d2a5da..992c0fc 100644
+index 9d2a5da..ef996f8 100644
 --- a/bots/agency-bot/src/cron.js
 +++ b/bots/agency-bot/src/cron.js
 @@ -1,11 +1,11 @@
@@ -420,7 +437,7 @@ index 9d2a5da..992c0fc 100644
  }
  
  // הודעה לחנן שלא נשלחה (UltraMsg לא מחובר, תקלה ברשת): מנסים שוב כל 15 דקות, עד 12 שעות
-@@ -226,6 +230,34 @@ async function invoices(env, now) {
+@@ -226,6 +230,38 @@ async function invoices(env, now) {
    }
  }
  
@@ -438,11 +455,15 @@ index 9d2a5da..992c0fc 100644
 +    if (!c.key || !c.template || !campaignActive(c, now)) continue;
 +    const type = `campaign:${c.key}:${ilParts(now).y}`;
 +    const since = new Date(now.getTime() - (c.lookbackDays || 730) * 86400000).toISOString();
-+    const rows = (await env.DB.prepare(`SELECT DISTINCT j.phone FROM jobs j JOIN customers cu ON cu.phone = j.phone
-+      WHERE j.status = 'done' AND j.done_at >= ? AND COALESCE(cu.opted_out, 0) = 0 AND COALESCE(cu.blocked, 0) = 0 AND COALESCE(cu.known, 0) = 0
-+      AND NOT EXISTS (SELECT 1 FROM jobs o WHERE o.phone = j.phone AND o.status = 'open')
-+      AND NOT EXISTS (SELECT 1 FROM events e WHERE e.phone = j.phone AND e.type = ?)
-+      LIMIT 25`).bind(since, type).all()).results;
++    // מי מקבל: לקוחות שהבוט סגר איתם עבודה בתקופה, ולקוחות עבר שבעל העסק הכניס (past_customer: ייבוא או כרטיסי איש קשר).
++    // לקוח עבר מקבל גם אם הוא איש קשר שמור: כשהוא עונה, הבוט שותק ובעל העסק עונה לו בעצמו
++    const rows = (await env.DB.prepare(`SELECT cu.phone FROM customers cu
++      WHERE COALESCE(cu.opted_out, 0) = 0 AND COALESCE(cu.blocked, 0) = 0
++      AND (EXISTS (SELECT 1 FROM events p WHERE p.phone = cu.phone AND p.type = 'past_customer')
++        OR (COALESCE(cu.known, 0) = 0 AND EXISTS (SELECT 1 FROM jobs j WHERE j.phone = cu.phone AND j.status = 'done' AND j.done_at >= ?)))
++      AND NOT EXISTS (SELECT 1 FROM jobs o WHERE o.phone = cu.phone AND o.status = 'open')
++      AND NOT EXISTS (SELECT 1 FROM events e WHERE e.phone = cu.phone AND e.type = ?)
++      ORDER BY cu.phone LIMIT 25`).bind(since, type).all()).results;
 +    for (const r of rows) {
 +      const res = await sendToCustomer(env, r.phone, c.text, { name: c.template }, now);
 +      // נרשם גם כשנכשל: לא מנסים שוב ושוב את אותו מספר
@@ -455,7 +476,7 @@ index 9d2a5da..992c0fc 100644
  export async function weeklyReport(env, now = new Date()) {
    setWindowAlwaysOpen(isUltra(env));
    const since = new Date(now.getTime() - 7 * 86400000).toISOString();
-@@ -238,6 +270,7 @@ export async function weeklyReport(env, now = new Date()) {
+@@ -238,6 +274,7 @@ export async function weeklyReport(env, now = new Date()) {
      '',
      `פניות חדשות: ${c('lead')}`,
      `הועברו אליך: ${c('handoff') + c('urgent')} (מתוכן דחופות: ${c('urgent')})`,
@@ -463,7 +484,7 @@ index 9d2a5da..992c0fc 100644
      `עבודות שהסתיימו: ${done?.n || 0}`,
      FEATURES.receipts ? `קבלות שנשלחו: ${c('invoice')}` : null,
      '',
-@@ -248,6 +281,7 @@ export async function weeklyReport(env, now = new Date()) {
+@@ -248,6 +285,7 @@ export async function weeklyReport(env, now = new Date()) {
      `בקשות ביקורת: ${c('review')}`,
      `בקשות המלצה: ${c('referral')}`,
      `תזכורות שנתיות: ${c('yearly')}`,
@@ -471,7 +492,7 @@ index 9d2a5da..992c0fc 100644
      `הודעות קוליות שתומללו: ${c('voice')}`,
      `תזכורות ללקוחות שהפסיקו לענות: ${c('customer_nudge')}`,
      `פניות חלקיות שהועברו אליך: ${c('partial')}`,
-@@ -260,3 +294,24 @@ export async function weeklyReport(env, now = new Date()) {
+@@ -260,3 +298,24 @@ export async function weeklyReport(env, now = new Date()) {
  }
  
  export { displayPhone };
@@ -497,17 +518,18 @@ index 9d2a5da..992c0fc 100644
 +  }
 +}
 diff --git a/bots/agency-bot/src/handler.js b/bots/agency-bot/src/handler.js
-index 37b63cd..d8caf47 100644
+index 37b63cd..c4905a1 100644
 --- a/bots/agency-bot/src/handler.js
 +++ b/bots/agency-bot/src/handler.js
-@@ -1,5 +1,6 @@
+@@ -1,13 +1,14 @@
  // טיפול בהודעה נכנסת מלקוח, ובהודעות שחנן שולח מהאפליקציה (Coexistence).
  import { runTurn } from './ai.js';
+-import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
 +import { bookingOn, bookSlot, freeSlots, slotLabel } from './booking.js';
- import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
++import { BUSINESS, CAMPAIGNS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
  import { salesRespond } from './sales.js';
  import { upsertLead } from './sheets.js';
-@@ -7,7 +8,7 @@ import { displayPhone, ilDateTimeLabel, inServiceWindow, nowIso, wazeLink, addHo
+ import { displayPhone, ilDateTimeLabel, inServiceWindow, nowIso, wazeLink, addHours } from './util.js';
  import * as wa from './whatsapp.js';
  import { handleOwnerCommand } from './owner.js';
  import { tableLink } from './table.js';
@@ -516,7 +538,21 @@ index 37b63cd..d8caf47 100644
  import { ownerByEmail, sendOwnerEmail } from './email.js';
  
  const CONV_IDLE_HOURS = 72; // שיחה שלא זזה 3 ימים נחשבת סגורה, והודעה חדשה פותחת שיחה חדשה
-@@ -271,12 +272,12 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
+@@ -251,6 +252,13 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
+     const ownerText = msg.text?.body || msg.button?.text || msg.interactive?.button_reply?.title || '';
+     await env.DB.prepare("INSERT INTO messages (conv_id, role, text, wa_id, created_at) VALUES (0, 'owner', ?, ?, ?)").bind(ownerText || `[${msg.type}]`, msg.id, nowIso(now)).run();
+     if (phone === env.OWNER_PHONE) await flushOwnerOutbox(env, now);
++    // בעל העסק שולח לבוט כרטיסי איש קשר של לקוחות: הם נכנסים כלקוחות עבר ויקבלו את ההודעות העונתיות
++    if (msg.type === 'contacts' && CAMPAIGNS.length) {
++      const entries = (msg.contacts || []).flatMap((c) => (c.phones || []).map((p) => ({ phone: p.wa_id || p.phone, name: c.name?.formatted_name || '' })));
++      const r = await importPastCustomers(env, entries, now);
++      await sendToOwner(env, `📇 הוספתי ${r.added} לקוחות עבר${r.already ? ` (${r.already} כבר היו)` : ''}${r.bad ? `, ${r.bad} מספרים לא תקינים` : ''}. הם יקבלו את ההודעות העונתיות, עם כפתור הסרה.`, now);
++      return;
++    }
+     await handleOwnerCommand(env, ownerText, now, msg, phone);
+     return;
+   }
+@@ -271,12 +279,12 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
      await env.DB.prepare("INSERT INTO messages (conv_id, role, text, wa_id, created_at) VALUES (0, 'user', ?, ?, ?)").bind(optText, msg.id, nowIso(now)).run();
      await env.DB.prepare('UPDATE customers SET opted_out = 1 WHERE phone = ?').bind(phone).run();
      await env.DB.prepare("UPDATE conversations SET state = 'closed', followup_sent = 1 WHERE phone = ? AND state IN ('bot','handoff')").bind(phone).run();
@@ -531,7 +567,7 @@ index 37b63cd..d8caf47 100644
    const content = await extractContent(env, msg);
    if (content.voice) await logEvent(env, 'voice', phone, now);
  
-@@ -295,6 +296,9 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
+@@ -295,6 +303,9 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
    await env.DB.prepare('UPDATE conversations SET updated_at = ?, location = COALESCE(?, location) WHERE id = ?')
      .bind(nowIso(now), content.location || null, conv.id).run();
  
@@ -541,7 +577,7 @@ index 37b63cd..d8caf47 100644
    // אחרי ההעברה לחנן:
    // - חנן עוד לא ענה: הבוט ממשיך לדבר עם הלקוח (ממשיך למטה), ושולח לחנן רק עדכון כשיש משהו חדש וחשוב
    // - חנן כבר ענה ללקוח: הוא מטפל. כשהמספר משותף לאפליקציה שלו (UltraMsg / 360dialog / Dualhook) הוא רואה את ההודעות שם, אז הבוט שותק
-@@ -351,7 +355,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -351,7 +362,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
    const history = (await env.DB.prepare("SELECT role, text FROM messages WHERE conv_id = ? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 30").bind(conv.id).all()).results.reverse();
    const returning = customer && customer.jobs_count > 0 ? customer : null;
    const knowledge = (await env.DB.prepare('SELECT text FROM knowledge ORDER BY id').all()).results.map((r) => r.text);
@@ -555,7 +591,7 @@ index 37b63cd..d8caf47 100644
    if (result.failed) await reportAiFailure(env, phone, result.summary_for_owner, now);
  
    // בזמן שה-AI חשב, הלקוח כתב עוד הודעה: היא תקבל תשובה על הכל ביחד
-@@ -398,6 +407,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -398,6 +414,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
      await env.DB.prepare('UPDATE customers SET opted_out = 0 WHERE phone = ?').bind(phone).run();
    }
  
@@ -587,7 +623,7 @@ index 37b63cd..d8caf47 100644
    if (result.reply) {
      // נשמר רק אם נשלח: אחרת ה-cron רואה שהלקוח לא קיבל תשובה ומעביר לחנן
      const sentReply = await wa.sendText(env, phone, result.reply);
-@@ -439,6 +473,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+@@ -439,6 +480,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
      // דחוף: מיד
      await scheduleSummary(env, conv.id, { kind: 'new', note: result.summary_for_owner }, now);
      if (result.urgent) await flushSummary(env, conv.id, now, { urgent_reason: result.urgent_reason });
@@ -596,6 +632,47 @@ index 37b63cd..d8caf47 100644
    }
  }
  
+@@ -668,3 +711,40 @@ export async function importKnownContacts(env, value, now = new Date()) {
+   }
+   return phones.size;
+ }
++
++// לקוחות עבר: מספרים שבעל העסק מכניס (רשימה ב-/admin/import-past, או כרטיסי איש קשר שהוא שולח לבוט בוואטסאפ).
++// הם מקבלים את ההודעות העונתיות (campaigns). מספר ישראלי בכל צורה: 050-1234567, 972501234567, +972 50...
++export function normalizeIlPhone(raw) {
++  let d = String(raw || '').replace(/\D/g, '');
++  if (d.startsWith('00')) d = d.slice(2);
++  if (d.startsWith('0')) d = '972' + d.slice(1);
++  return /^9725\d{8}$/.test(d) ? d : null;
++}
++
++export async function importPastCustomers(env, entries, now = new Date()) {
++  let added = 0, already = 0, bad = 0;
++  const seen = new Set();
++  for (const e of entries) {
++    const phone = normalizeIlPhone(e.phone);
++    if (!phone || phone === env.OWNER_PHONE || phone === env.ADMIN_PHONE) { bad++; continue; }
++    if (seen.has(phone)) continue;
++    seen.add(phone);
++    await env.DB.prepare('INSERT INTO customers (phone, name, first_seen) VALUES (?, ?, ?) ON CONFLICT(phone) DO UPDATE SET name = COALESCE(customers.name, excluded.name)')
++      .bind(phone, (e.name || '').trim().slice(0, 60) || null, nowIso(now)).run();
++    const had = await env.DB.prepare("SELECT 1 FROM events WHERE phone = ? AND type = 'past_customer' LIMIT 1").bind(phone).first();
++    if (had) { already++; continue; }
++    await logEvent(env, 'past_customer', phone, now);
++    added++;
++  }
++  return { added, already, bad };
++}
++
++// "050-1234567, שם" בכל שורה (או מופרד בפסיקים / טאבים). שם לא חובה
++export function parsePastList(text) {
++  return String(text || '').split(/\r?\n/).flatMap((line) => {
++    const m = line.match(/(\+?[\d][\d\s-]{8,16}\d)/);
++    if (!m) return [];
++    const name = line.replace(m[1], '').replace(/[,;\t|]+/g, ' ').trim();
++    return [{ phone: m[1], name }];
++  });
++}
 diff --git a/bots/agency-bot/src/hours.js b/bots/agency-bot/src/hours.js
 index f0b6391..c35874d 100644
 --- a/bots/agency-bot/src/hours.js
@@ -614,18 +691,36 @@ index f0b6391..c35874d 100644
    if (isHoliday(BUSINESS.holidays, now)) return true;
    return BUSINESS.shabbat?.enabled ? isShabbat(now) : ilParts(now).dow === 6;
 diff --git a/bots/agency-bot/src/index.js b/bots/agency-bot/src/index.js
-index a81e804..060f5ba 100644
+index a81e804..18b52b3 100644
 --- a/bots/agency-bot/src/index.js
 +++ b/bots/agency-bot/src/index.js
-@@ -4,6 +4,7 @@
+@@ -2,8 +2,9 @@
+ // GET /webhook  ← אימות של Meta בזמן החיבור
+ // POST /webhook ← הודעות נכנסות מוואטסאפ
  // cron          ← תזכורות, מעקבים ודוח שבועי
- import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts } from './handler.js';
+-import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts } from './handler.js';
++import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts, importPastCustomers, parsePastList } from './handler.js';
  import { runEvery15, weeklyReport } from './cron.js';
 +import { silentRest } from './hours.js';
  import { ensureUltraWebhook, runSetup } from './setup.js';
  import { is360, isDual, isUltra, verifySignature } from './whatsapp.js';
  import { ultraToMeta } from './ultramsg.js';
-@@ -165,7 +166,7 @@ export default {
+@@ -90,6 +91,14 @@ export default {
+       return new Response(await demoConversation(env), { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+     }
+ 
++    // לקוחות עבר: רשימת מספרים (שורה לכל לקוח, אפשר עם שם) ← יקבלו את ההודעות העונתיות. רק עם מילת הסוד
++    if (url.pathname === '/admin/import-past' && request.method === 'POST') {
++      const key = (url.searchParams.get('key') || '').trim();
++      if (!env.WA_VERIFY_TOKEN || !safeEqual(key, String(env.WA_VERIFY_TOKEN).trim())) return new Response('forbidden', { status: 403 });
++      const r = await importPastCustomers(env, parsePastList(await request.text()));
++      return Response.json(r);
++    }
++
+     // הגדרה ובדיקה אוטומטית (רק עם מילת הסוד)
+     if (url.pathname === '/admin/setup' && request.method === 'GET') {
+       const key = url.searchParams.get('key') || '';
+@@ -165,7 +174,7 @@ export default {
      const now = new Date(event.scheduledTime || Date.now());
      setWindowAlwaysOpen(isUltra(env));
      // כל דקה: רק הסיכומים לבעל העסק שהגיע הזמן שלהם (הלקוח סיים לכתוב)
@@ -803,10 +898,10 @@ index a6dfe58..0d13d28 100644
    };
  }
 diff --git a/bots/agency-bot/test/flow.test.js b/bots/agency-bot/test/flow.test.js
-index 70f52e2..02372cb 100644
+index 70f52e2..7a6549d 100644
 --- a/bots/agency-bot/test/flow.test.js
 +++ b/bots/agency-bot/test/flow.test.js
-@@ -1799,3 +1799,156 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
+@@ -1799,3 +1799,203 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
    const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
    assert.equal(off.status, 404);
  });
@@ -898,10 +993,10 @@ index 70f52e2..02372cb 100644
 +    FEATURES.receipts = false;
 +    const camp = cfg.TEMPLATE_DEFS.find((t) => t.name === 'spring_clean_v1');
 +    assert.equal(camp.category, 'MARKETING');
-+    assert.deepEqual(camp.quickReplies, ['אני רוצה לקבוע', 'הסר']);
++    assert.deepEqual(camp.quickReplies, ['אני רוצה לתאם', 'הסר']);
 +    assert.deepEqual(cfg.TEMPLATE_DEFS.find((t) => t.name === 'appt_reminder_v1').quickReplies, ['מאשר', 'צריך לשנות']);
 +    const { campaignActive } = await import('../src/cron.js');
-+    const c = cfg.CAMPAIGNS[0];
++    const c = cfg.CAMPAIGNS.find((x) => x.key === 'spring_clean');
 +    assert.ok(campaignActive(c, new Date('2027-03-16T08:00:00Z')));
 +    assert.ok(!campaignActive(c, new Date('2027-03-14T08:00:00Z')));
 +    assert.ok(!campaignActive(c, new Date('2027-04-06T08:00:00Z')));
@@ -962,4 +1057,51 @@ index 70f52e2..02372cb 100644
 +  } finally {
 +    cfg.BUSINESS.shabbat = prev;
 +  }
++});
++
++test('past customers: owner sends contact cards or a list, they get the winter message once (even saved contacts), never opted-out ones', async () => {
++  const cfg = await import('../src/config.js');
++  const original = (await import('../src/client.js')).default;
++  const { normalizeIlPhone, parsePastList } = await import('../src/handler.js');
++  try {
++    cfg.applyClient((await import('../clients/mizug-yashir/client.js')).default);
++    FEATURES.receipts = false;
++    assert.equal(normalizeIlPhone('050-111-2222'), '972501112222');
++    assert.equal(normalizeIlPhone('+972 54 333 4444'), '972543334444');
++    assert.equal(normalizeIlPhone('03-1234567'), null);
++    assert.deepEqual(parsePastList('050-1112222, משה כהן\nלא מספר\n0543334444'), [{ phone: '050-1112222', name: 'משה כהן' }, { phone: '0543334444', name: '' }]);
++    assert.ok(cfg.TEMPLATE_DEFS.find((t) => t.name === 'winter_heat_v1' && t.category === 'MARKETING'));
++
++    sent.length = 0;
++    const env = { ...makeEnv(), WA_VERIFY_TOKEN: 'sec' };
++    const t0 = new Date('2027-01-05T08:00:00Z'); // יום שלישי 10:00
++    // כרטיסי איש קשר מבעל העסק
++    await processWebhook(env, inbound(OWNER, { type: 'contacts', contacts: [
++      { name: { formatted_name: 'משה' }, phones: [{ phone: '+972 50-111-2222', wa_id: '972501112222' }] },
++      { name: { formatted_name: 'רינה' }, phones: [{ phone: '054-333-4444' }] },
++      { name: { formatted_name: 'משרד' }, phones: [{ phone: '03-1234567' }] },
++    ] }, 'pc1'), t0);
++    assert.ok(JSON.stringify(sent.filter((m) => m.to === OWNER)).includes('הוספתי 2 לקוחות עבר'));
++    // רשימה דרך /admin/import-past
++    const worker = (await import('../src/index.js')).default;
++    const bad = await worker.fetch(new Request('https://x/admin/import-past?key=wrong', { method: 'POST', body: '0545555555' }), env);
++    assert.equal(bad.status, 403);
++    const res = await worker.fetch(new Request('https://x/admin/import-past?key=sec', { method: 'POST', body: '0545555555, דוד\n050-111-2222\n0546666666' }), env);
++    assert.deepEqual(await res.json(), { added: 2, already: 1, bad: 0 });
++    env.DB.raw.prepare("UPDATE customers SET known = 1 WHERE phone = '972545555555'").run();     // איש קשר שמור: עדיין מקבל
++    env.DB.raw.prepare("UPDATE customers SET opted_out = 1 WHERE phone = '972546666666'").run(); // ביקש להסיר: לא מקבל
++    sent.length = 0;
++    await runEvery15(env, t0);
++    const got = sent.filter((m) => m.template?.name === 'winter_heat_v1').map((m) => m.to).sort();
++    assert.deepEqual(got, ['972501112222', '972543334444', '972545555555']);
++    await runEvery15(env, new Date(t0.getTime() + 15 * 60000));
++    assert.equal(sent.filter((m) => m.template?.name === 'winter_heat_v1').length, 3, 'once per customer');
++    // מחוץ לחלון (פברואר): לא נשלח
++    const env2 = { ...makeEnv() };
++    env2.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES ('972501112222', '2026-06-01T08:00:00Z')").run();
++    env2.DB.raw.prepare("INSERT INTO events (type, phone, created_at) VALUES ('past_customer', '972501112222', '2026-12-01T08:00:00Z')").run();
++    sent.length = 0;
++    await runEvery15(env2, new Date('2027-02-10T08:00:00Z'));
++    assert.equal(sent.filter((m) => m.template?.name === 'winter_heat_v1').length, 0);
++  } finally { cfg.applyClient(original); FEATURES.receipts = true; }
 +});

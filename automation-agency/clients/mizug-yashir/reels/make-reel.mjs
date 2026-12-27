@@ -24,7 +24,19 @@ const CSS = `*{margin:0;box-sizing:border-box}html,body{width:${W}px;height:${H}
 .end{position:absolute;inset:0;background:#F4EFE7;color:#1E1C19;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
 .end .n{font-size:118px;font-weight:700;letter-spacing:-1px}.end .l{font-size:46px;margin-top:18px;color:#6E675D}.end .a{font-size:44px;margin-top:10px;color:#6E675D}
 .end .c{margin-top:90px;font-size:62px;font-weight:600;line-height:1.3}.end .p{margin-top:34px;background:#1E1C19;color:#F4EFE7;font-size:64px;font-weight:600;padding:22px 56px;border-radius:999px;direction:ltr}
-.end .bar{width:120px;height:8px;background:#B4532E;border-radius:4px;margin-bottom:60px}`;
+.end .bar{width:120px;height:8px;background:#B4532E;border-radius:4px;margin-bottom:60px}
+.slide{position:absolute;inset:0;background:#F4EFE7;color:#1E1C19;display:flex;flex-direction:column;justify-content:center;padding:0 96px}
+.slide.dark{background:#1E1C19;color:#F4EFE7}.slide.dark .k{color:#E39B78}.slide.dark .b{color:#D8D0C4}
+.slide .k{font-size:44px;font-weight:600;color:#B4532E;margin-bottom:36px;letter-spacing:.5px}
+.slide .t{font-size:104px;font-weight:700;line-height:1.12;letter-spacing:-1px}
+.slide .b{font-size:56px;line-height:1.45;margin-top:44px;color:#4A453E}
+.slide .n{position:absolute;top:150px;right:96px;font-size:40px;color:#9A9286;font-weight:500}
+.slide .stars{font-size:84px;color:#B4532E;letter-spacing:8px;margin-bottom:40px}
+.slide .q{font-size:76px;font-weight:600;line-height:1.3}
+.slide .who{font-size:46px;margin-top:48px;color:#6E675D}
+.slide .src{position:absolute;bottom:200px;right:96px;left:96px;font-size:34px;color:#9A9286}
+.slide .ph{width:520px;height:640px;object-fit:cover;border-radius:28px;margin:0 auto 70px;display:block}
+.slide.c{text-align:center}`;
 
 async function pngs(page, list) {
   for (const { file, html } of list) {
@@ -41,19 +53,28 @@ export async function build(specPath) {
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: W, height: H } });
   const segs = [];
   for (const [i, c] of spec.clips.entries()) {
-    const src = join(dir, c.src);
-    if (!existsSync(src)) throw new Error(`חסר קטע: ${c.src}`);
+    if (!c.slide && !existsSync(join(dir, c.src))) throw new Error(`חסר קטע: ${c.src}`);
     const over = join(tmp, `o${i}.png`), hook = join(tmp, `h${i}.png`);
     await pngs(page, [
       { file: over, html: c.text ? `<div class="sub"><span>${esc(c.text)}</span></div>` : '' },
       { file: hook, html: i === 0 && spec.hook ? `<div class="hook"><span>${esc(spec.hook)}</span></div>` : '' },
     ]);
+    if (c.slide) {
+      const sl = c.slide, slidePng = join(tmp, `sl${i}.png`);
+      const photo = sl.photo ? `<img class="ph" src="data:image/jpeg;base64,${readFileSync(join(dir, sl.photo)).toString('base64')}">` : '';
+      const html = sl.quote
+        ? `<div class="slide"><div class="stars">★★★★★</div><div class="q">״${esc(sl.quote)}״</div><div class="who">${esc(sl.who || '')}</div>${sl.src ? `<div class="src">${esc(sl.src)}</div>` : ''}</div>`
+        : `<div class="slide${sl.dark ? ' dark' : ''}${sl.center ? ' c' : ''}">${sl.num ? `<div class="n">${esc(sl.num)}</div>` : ''}${photo}${sl.kicker ? `<div class="k">${esc(sl.kicker)}</div>` : ''}${sl.title ? `<div class="t">${esc(sl.title)}</div>` : ''}${sl.body ? `<div class="b">${esc(sl.body)}</div>` : ''}</div>`;
+      await pngs(page, [{ file: slidePng, html }]);
+      c.src = slidePng.slice(dir.length + 1); c.dur = c.dur || 3.2; c.still = true;
+    }
     const isImg = /\.(jpe?g|png|webp)$/i.test(c.src);
+    const src = join(dir, c.src);
     const dur = isImg ? (c.dur || 3) : (c.to - c.from);
     const hasAudio = !isImg && c.audio !== false && probe(src).some((s) => s.codec_type === 'audio');
     const out = join(tmp, `s${i}.mp4`);
     const input = isImg ? ['-loop', '1', '-t', String(dur), '-i', src] : ['-ss', String(c.from), '-t', String(dur), '-i', src];
-    const zoom = isImg ? `,zoompan=z='min(zoom+0.0008,1.12)':d=${Math.round(dur * FPS)}:s=${W}x${H}:fps=${FPS}` : '';
+    const zoom = isImg ? `,zoompan=z='min(zoom+${c.still ? '0.00025' : '0.0008'},1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${Math.round(dur * FPS)}:s=${W}x${H}:fps=${FPS}` : '';
     const hookEnd = Math.min(spec.hookSeconds || 2.8, dur);
     ff([...input, '-i', over, '-i', hook, ...(hasAudio ? [] : ['-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=44100:cl=stereo']),
       '-filter_complex', `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},setsar=1${zoom},fps=${FPS}[v0];[v0][1:v]overlay=0:0[v1];[v1][2:v]overlay=0:0:enable='lt(t,${hookEnd})',format=yuv420p[v]`,
