@@ -1,0 +1,795 @@
+diff --git a/bots/agency-bot/clients/mizug-yashir/client.js b/bots/agency-bot/clients/mizug-yashir/client.js
+new file mode 100644
+index 0000000..661edea
+--- /dev/null
++++ b/bots/agency-bot/clients/mizug-yashir/client.js
+@@ -0,0 +1,96 @@
++// מיזוג ישיר: אריאל, טכנאי מזגנים בהרצליה ובשרון. 050-3404595, mizugyashir10@gmail.com
++// לפי ההצעה (automation-agency/demos/public/offer/ariel-mizug.html) ולפי האתר שלו (mizugyashir.ro-ze.com).
++// מה שמסומן "לאשר" צריך לבדוק עם אריאל בשיחת ההקמה (20 דקות): שעות, ימים, שבת, יש חשבונית, דוגמאות משיחות אמיתיות.
++// תיק הלקוח: automation-agency/clients/mizug-yashir/client-summary.md
++export default {
++  business: {
++    name: 'מיזוג ישיר', shortName: 'מיזוג ישיר', ownerName: 'אריאל', ownerGender: 'male',
++    ownerNames: { en: 'Ariel', ru: 'Ариэль', ar: 'أريئيل' },
++    shortNames: { en: 'Mizug Yashir', ru: 'Мизуг Яшир', ar: 'ميزوغ ياشير' },
++    trade: 'טכנאי מזגנים', competitor: 'טכנאי אחר', issueLabel: 'תקלה',
++    services: ['תיקון מזגן', 'ניקוי יסודי', 'מילוי גז', 'תיקון נזילה', 'התקנה או החלפה', 'מיני מרכזי'],
++    areas: 'הרצליה, כפר סבא, רעננה, הוד השרון, רמת השרון והסביבה בשרון',
++    outOfAreaMessage: 'תגיד בנימוס שאריאל עובד בעיקר בהרצליה ובשרון, ושאתה בודק איתו אם הוא מגיע גם לשם. אסוף את הפרטים כרגיל.',
++    // לאשר: ימים ושעות
++    hours: { days: [0, 1, 2, 3, 4, 5], from: '08:00', to: '19:00' },
++    afterHoursMessage: 'אריאל יחזור אליך {next}',
++    shabbat: { enabled: false, message: '' },
++    priceGuidance: 'אל תיתן מחיר. אצל אריאל המחיר נקבע אחרי שהוא רואה את המזגן ומבין מה התקלה. אם שואלים על מחיר: אריאל מסביר מה מצא ואומר את המחיר לפני שהוא מתחיל לעבוד, וההתייעצות בוואטסאפ בחינם.',
++    intake: {
++      steps: [
++        'מה קורה למזגן: לא מקרר, מטפטף, עושה רעש, ריח, קוד תקלה על המסך, ניקוי, או התקנה והחלפה.',
++        'איזה מזגן: עילי או מיני מרכזי. אם יודעים, גם היצרן. אם יש קוד תקלה, לבקש אותו או תמונה של המסך.',
++        'תמונה: של קוד התקלה, של מקום הנזילה, או של המזגן. בקש פעם אחת. אם אין, ממשיכים בלי.',
++        'כתובת: רחוב, מספר בית ועיר. אפשר גם מיקום בוואטסאפ.',
++      ],
++      extraRules: [
++        'לא מקרר: שאל אם הוא לא נדלק בכלל, נדלק בלי להוציא אוויר, או מוציא אוויר שאינו קר. אל תגיד שחסר גז: חוסר קירור לא אומר בהכרח שחסר גז, ואריאל בודק קודם.',
++        'מיני מרכזי: שאל אם הבעיה בחדר אחד או בכל הבית, ומה כתוב בבקר שעל הקיר.',
++        'התקנה או החלפה: במקום תמונה של תקלה, בקש בערך את גודל החדר ותמונה של הקיר ושל המקום ליחידה שבחוץ. בהחלפה: הדגם של המזגן הישן אם יודעים.',
++        'ניקוי: שאל כמה מזגנים יש ובאילו חדרים.',
++      ],
++      handoffWhen: 'כשיש מה קורה למזגן, סוג המזגן וכתובת (ובקשת תמונה כבר נשלחה)',
++    },
++    urgentExamples: [
++      'אדם מבוגר, תינוק, אישה בהריון או חולה בבית בלי קירור בחום כבד',
++      'ריח שרוף, עשן או ניצוצות מהמזגן',
++      'מים מטפטפים על שקע חשמל או על מכשיר חשמלי',
++    ],
++    neverSay: ['לא להבטיח זמן הגעה מדויק', 'לא לתת מחיר', 'לא להגיד שחסר גז לפני שאריאל בדק', 'לא לייעץ ללקוח לפתוח או לתקן את המזגן בעצמו'],
++    voiceHint: 'הודעה קולית ללקוח של טכנאי מזגנים: מזגן, עילי, מיני מרכזי, לא מקרר, מטפטף, נזילה, קוד תקלה, גז, ניקוי, מדחס, יחידה חיצונית, בקר, הרצליה, כפר סבא, רעננה, הוד השרון.',
++    learnExample: 'למד ניקוי מזגן עילי עולה 250 ₪',
++    // הסגנון של אריאל, לפי האתר שלו. לאשר ולהשלים משיחות אמיתיות שהוא ישלח
++    voice: [
++      'פשוט, חם וישיר. משפטים קצרים, בלי מילים גבוהות.',
++      'מסביר למה הוא שואל משהו, כדי שהלקוח ירגיש שמישהו מבין.',
++      'לא מבטיח מה שהוא לא בטוח בו. קודם בודקים, אחר כך מחליטים.',
++    ],
++    faq: [
++      { q: 'חוסר קירור אומר שצריך למלא גז?', a: 'לא בהכרח. הרבה פעמים זה משהו אחר, למשל זרימת אוויר או תקלה בחלק אחר. אריאל בודק קודם, ורק אם באמת חסר גז ממלאים.' },
++      { q: 'כדאי לתקן או להחליף?', a: 'אחרי שאריאל מוצא מה התקלה, הוא משווה בין עלות התיקון להחלפה, לפי הגיל של המזגן וכמה תקלות היו לו. הוא יגיד לך בכנות מה שווה יותר.' },
++      { q: 'אתם מטפלים במיני מרכזי?', a: 'כן, גם בתיקון וגם בתחזוקה, כולל בעיות בחלוקת האוויר בין החדרים.' },
++      { q: 'כל כמה זמן לנקות מזגן?', a: 'תלוי בכמה משתמשים בו ובכמה אבק יש. אם השתנה הריח או זרם האוויר, כדאי לבדוק גם לפני הזמן. הכי טוב לנקות באביב, לפני העומס של הקיץ.' },
++      { q: 'עובדים עם חלקים מקוריים?', a: 'כשאפשר, כן. מזגן שתוקן נכון לא צריך שוב טכנאי אחרי חודש.' },
++      { q: 'אפשר להתייעץ לפני שמזמינים?', a: 'בטח, ההתייעצות בוואטסאפ בחינם. תכתוב מה קורה ואריאל יגיד לך מה הוא חושב.' },
++    ],
++    examples: [
++      { customer: 'היי המזגן בסלון לא מקרר', owner: 'היי, בוא נבין מה קורה. הוא נדלק ומוציא אוויר שלא קר, או שהוא לא מוציא אוויר בכלל?' },
++      { customer: 'מטפטף לי מים מהמזגן בחדר', owner: 'הבנתי. הטיפות יוצאות מהיחידה עצמה או מהצינור? ואם אפשר, תצלם לי את המקום שמטפטף.' },
++      { customer: 'כמה עולה ניקוי?', owner: 'המחיר תלוי בסוג המזגן ובכמה מזגנים, ואריאל אומר אותו לפני שהוא מתחיל. כמה מזגנים יש לך ובאיזו עיר?' },
++    ],
++    // הבוט קובע ביקורים לבד, רק בשעות האלה. לאשר עם אריאל
++    booking: {
++      days: [0, 1, 2, 3, 4],
++      starts: ['08:30', '10:30', '13:00', '15:00', '17:00'],
++      friday: ['08:30', '10:30'],
++      slotMinutes: 120,
++      minLeadHours: 3,
++      horizonDays: 7,
++      maxPerDay: 5,
++    },
++  },
++  templates: {
++    followup_v1: 'היי, רציתי לבדוק אם המזגן עדיין צריך טיפול? אריאל זמין, אפשר לכתוב כאן.',
++    review_request_v1: 'תודה שבחרת במיזוג ישיר! אם יצאת מרוצה מהעבודה, ביקורת קצרה בגוגל תעזור לאריאל מאוד: {{1}} תודה רבה!',
++    referral_v1: 'שמחנו לעזור! אם מישהו מהחברים או מהמשפחה צריך טכנאי מזגנים בשרון, אפשר להעביר להם את המספר הזה.',
++  },
++  // ניקוי לפני הקיץ: מ-15 במרץ, שלושה שבועות, ללקוחות שאריאל עבד אצלם בשנתיים האחרונות
++  campaigns: [
++    {
++      key: 'spring_clean', month: 3, day: 15, days: 21, lookbackDays: 730,
++      template: 'spring_clean_v1',
++      text: 'היי, כאן מיזוג ישיר. הקיץ מתקרב, וזה הזמן לנקות את המזגן לפני העומס. רוצה שנקבע לך ניקוי?',
++      quickReplies: ['אני רוצה לקבוע', 'הסר'],
++    },
++  ],
++  // missedCalls: שיחה שלא נענתה ← וואטסאפ. צריך ספק טלפוניה (automation-agency/pending/missed-calls.md)
++  // receipts: אם אריאל עובד עם יש חשבונית (לאשר)
++  features: { booking: true, receipts: false, missedCalls: false },
++  timing: {
++    // תזכורת שנתית כבויה: במקומה הקמפיין של האביב, שמגיע לכולם באותו זמן לפני הקיץ
++    yearlyAfterDays: 100000,
++    // לפי ההצעה: אריאל לא חזר ללקוח ← תזכורת אחרי שעה ואחרי שעתיים
++    ownerNudgeMinutes: 60,
++    ownerNudgeAgainMinutes: 60,
++  },
++};
+diff --git a/bots/agency-bot/clients/mizug-yashir/wrangler.toml b/bots/agency-bot/clients/mizug-yashir/wrangler.toml
+new file mode 100644
+index 0000000..efc2d46
+--- /dev/null
++++ b/bots/agency-bot/clients/mizug-yashir/wrangler.toml
+@@ -0,0 +1,48 @@
++# השרת של הלקוח הזה. נוצר מ-scripts/new-client.mjs. ממלאים את מה שמסומן ב-REPLACE.
++name = "mizug-yashir-bot"
++main = "../../src/index.js"
++compatibility_date = "2026-09-01"
++compatibility_flags = ["nodejs_compat"]
++
++[triggers]
++crons = ["* * * * *", "*/15 * * * *", "0 6 * * SUN"]
++
++[[d1_databases]]
++binding = "DB"
++database_name = "mizug-yashir-bot"
++database_id = "REPLACE_WITH_DATABASE_ID"
++migrations_dir = "../../migrations"
++
++[ai]
++binding = "AI"
++
++[vars]
++# meta / 360dialog / ultramsg (וואטסאפ רגיל דרך UltraMsg, לא רשמי: סיכון לחסימת המספר)
++WA_PROVIDER = "dualhook"
++# UltraMsg: מספר ה-Instance (לא סוד). הטוקן: סוד בשם <PREFIX>_ULTRAMSG_TOKEN
++ULTRAMSG_INSTANCE = ""
++# מצב בדיקה: הבוט עונה רק למספרים האלה (ולבעל העסק). ריק = עונה לכולם
++TEST_PHONES = "972524666175"
++# כבוי עד שאריאל (עונה ראשון) כותב "תעלה" ומחליפים ל-0
++BOT_OFF = "1"
++# הכתובת של הבוט (לטבלת הלקוחות ולחיבור האוטומטי של UltraMsg). <subdomain> = השם של חשבון ה-Cloudflare
++WORKER_URL = "https://mizug-yashir-bot.eliyabuis12.workers.dev"
++WA_PHONE_NUMBER_ID = "REPLACE_WITH_PHONE_NUMBER_ID"
++WABA_ID = ""
++META_APP_ID = ""
++# הטלפון של בעל העסק לסיכומים ופקודות (מספר אחר ממספר העסק), בפורמט 9725XXXXXXXX
++OWNER_PHONE = "REPLACE_WITH_ARIEL_PERSONAL_PHONE"
++# מי מקבל התראות על תקלות (אריאל)
++ADMIN_PHONE = "972524666175"
++SHEET_ID = ""
++# יומן גוגל (רשות): המייל של היומן של בעל העסק. הוא משתף את היומן עם המייל של ה-Service Account (GOOGLE_SA_JSON), עם "ביצוע שינויים באירועים"
++CALENDAR_ID = ""
++# כמה דקות כל תור תופס ביומן
++CALENDAR_EVENT_MINUTES = "60"
++REVIEW_LINK = ""
++TEMPLATE_LANG = "he"
++CLAUDE_MODEL = "claude-sonnet-5-5"
++
++# סודות (GitHub Secrets, עם הקידומת של הלקוח, למשל MIZUG_YASHIR_WA_TOKEN):
++# WA_TOKEN, WA_VERIFY_TOKEN, WA_APP_SECRET, GOOGLE_SA_JSON, D360_API_KEY, YESH_USERKEY, YESH_SECRET
++# ANTHROPIC_API_KEY: אם אין ללקוח מפתח משלו, משתמשים במשותף (ANTHROPIC_API_KEY בלי קידומת)
+diff --git a/bots/agency-bot/src/ai.js b/bots/agency-bot/src/ai.js
+index e326445..1f88825 100644
+--- a/bots/agency-bot/src/ai.js
++++ b/bots/agency-bot/src/ai.js
+@@ -30,7 +30,7 @@ export function usageOf(u = {}) {
+   return { input, write, read, output, usd };
+ }
+ 
+-export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false }) {
++export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, slots = null }) {
+   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: AI_TIMEOUT_MS, maxRetries: 0 });
+   const messages = [];
+   for (const m of history) {
+@@ -54,7 +54,7 @@ export async function runTurn(env, { history, image = null, now = new Date(), re
+       max_tokens: 8000,
+       betas: ['server-side-fallback-2026-07-01'],
+       fallbacks: 'default',
+-      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff })),
++      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff, slots })),
+       messages,
+       // שיחת קבלת פנייה קצרה: חשיבה קלה מספיקה, ועונה מהר יותר
+       output_config: { effort: env.CLAUDE_EFFORT || 'low', format: { type: 'json_schema', schema: SCHEMA } },
+diff --git a/bots/agency-bot/src/booking.js b/bots/agency-bot/src/booking.js
+new file mode 100644
+index 0000000..14c9505
+--- /dev/null
++++ b/bots/agency-bot/src/booking.js
+@@ -0,0 +1,139 @@
++// קביעת ביקור על ידי הבוט (FEATURES.booking): אחרי שנאספו הפרטים, הבוט מציע ללקוח שעות פנויות מהיומן של בעל העסק,
++// והלקוח בוחר. הביקור נכנס כמו "תור" שבעל העסק קובע: תזכורות ללקוח ולבעל העסק, ויומן גוגל אם מחובר.
++// השעות שמותר להציע: business.booking בקובץ של הלקוח. "סגור מחר" / "פתח 30/12" מבעל העסק סוגרים ופותחים ימים.
++import { BUSINESS, FEATURES } from './config.js';
++import { ilParts, isHoliday, nowIso, parseIlDateTime, whenLabel } from './util.js';
++import { addAppointment, calendarConfigured } from './gcal.js';
++import { getAccessToken } from './sheets.js';
++import { upsertLead } from './sheets.js';
++
++const DEFAULTS = {
++  days: [0, 1, 2, 3, 4],                       // באילו ימים מציעים ביקורים (0 = ראשון)
++  starts: ['08:00', '10:00', '12:00', '14:00', '16:00'], // שעות ההתחלה שמציעים
++  friday: [],                                  // שעות בשישי (ריק = לא מציעים בשישי)
++  slotMinutes: 90,                             // כמה זמן תופס ביקור (גם לבדיקת חפיפה)
++  minLeadHours: 3,                             // לא מציעים שעה שמתחילה בפחות מזה
++  horizonDays: 7,                              // כמה ימים קדימה
++  maxPerDay: 5,                                // כמה ביקורים לכל היותר ביום
++  list: 8,                                     // כמה שעות פנויות ה-AI רואה (הוא מציע שתיים בכל פעם)
++};
++
++export const bookingOn = () => !!FEATURES.booking;
++export const bookingConfig = () => ({ ...DEFAULTS, ...(BUSINESS.booking || {}) });
++
++const ymd = (p) => `${p.y}-${String(p.m).padStart(2, '0')}-${String(p.d).padStart(2, '0')}`;
++export const dayKey = (date) => ymd(ilParts(date));
++
++// ימים שבעל העסק סגר ("סגור מחר")
++export async function blockedDays(env) {
++  const v = (await env.DB.prepare("SELECT value FROM settings WHERE key = 'blocked_days'").first())?.value;
++  try { return JSON.parse(v || '[]'); } catch { return []; }
++}
++async function saveBlocked(env, list) {
++  const v = JSON.stringify([...new Set(list)].sort());
++  await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('blocked_days', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(v).run();
++}
++export async function setDayBlocked(env, key, blocked, now = new Date()) {
++  const today = dayKey(now);
++  const list = (await blockedDays(env)).filter((d) => d >= today && d !== key);
++  if (blocked) list.push(key);
++  await saveBlocked(env, list);
++}
++
++// אירועים ביומן גוגל של בעל העסק (גם אישיים): לא מציעים שעה שחופפת להם. תקלה ביומן = מתעלמים ממנו
++async function calendarBusy(env, from, to) {
++  if (!calendarConfigured(env)) return [];
++  try {
++    const token = await getAccessToken(env, 'https://www.googleapis.com/auth/calendar.events');
++    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(env.CALENDAR_ID)}/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(from.toISOString())}&timeMax=${encodeURIComponent(to.toISOString())}`;
++    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
++    if (!res.ok) return [];
++    return ((await res.json()).items || [])
++      .filter((e) => e.status !== 'cancelled' && e.transparency !== 'transparent')
++      .map((e) => e.start?.dateTime
++        ? [new Date(e.start.dateTime).getTime(), new Date(e.end?.dateTime || e.start.dateTime).getTime()]
++        // אירוע של יום שלם (חופש, מילואים): כל היום תפוס
++        : [parseIlDateTime(e.start.date.split('-').reverse().join('/'), '00:00').getTime(), parseIlDateTime(e.end.date.split('-').reverse().join('/'), '00:00').getTime()]);
++  } catch (e) { console.error('calendar busy', e); return []; }
++}
++
++const DAY_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
++export function slotLabel(at, now = new Date()) {
++  const w = whenLabel(at, now);
++  const p = ilParts(at);
++  // "מחר ב-13:30 (יום ד׳)": הלקוח לא צריך לחשב איזה יום זה
++  return /^(היום|מחר)/.test(w) ? `${w} (יום ${DAY_SHORT[p.dow]})` : w;
++}
++
++// השעות הפנויות הקרובות: [{ id: 'S1', at: Date, label }]
++export async function freeSlots(env, now = new Date(), { limit } = {}) {
++  const cfg = bookingConfig();
++  const max = limit ?? cfg.list;
++  const blocked = new Set(await blockedDays(env));
++  const horizonEnd = new Date(now.getTime() + (cfg.horizonDays + 1) * 86400000);
++  const jobs = (await env.DB.prepare("SELECT scheduled_at FROM jobs WHERE status = 'open' AND scheduled_at IS NOT NULL AND scheduled_at >= ? AND scheduled_at <= ?")
++    .bind(new Date(now.getTime() - 86400000).toISOString(), horizonEnd.toISOString()).all()).results.map((j) => new Date(j.scheduled_at).getTime());
++  const busy = await calendarBusy(env, now, horizonEnd);
++  const slotMs = cfg.slotMinutes * 60000;
++  const out = [];
++  for (let i = 0; i <= cfg.horizonDays && out.length < max; i++) {
++    const day = new Date(now.getTime() + i * 86400000);
++    const p = ilParts(day);
++    const key = ymd(p);
++    if (blocked.has(key) || isHoliday(BUSINESS.holidays, day) || p.dow === 6) continue;
++    const starts = p.dow === 5 ? cfg.friday : (cfg.days.includes(p.dow) ? cfg.starts : []);
++    const sameDay = jobs.filter((t) => dayKey(new Date(t)) === key).length;
++    if (sameDay >= cfg.maxPerDay) continue;
++    for (const s of starts) {
++      const at = parseIlDateTime(`${p.d}/${p.m}/${p.y}`, s, now);
++      if (!at) continue;
++      const t = at.getTime();
++      if (t < now.getTime() + cfg.minLeadHours * 3600000) continue;
++      // לא חופף לביקור אחר (כל ביקור תופס slotMinutes) או לאירוע ביומן
++      if (jobs.some((j) => Math.abs(j - t) < slotMs)) continue;
++      if (busy.some(([a, b]) => t < b && t + slotMs > a)) continue;
++      out.push({ id: `S${out.length + 1}`, at, label: slotLabel(at, now) });
++      if (out.length >= max) break;
++    }
++  }
++  return out;
++}
++
++// מה ה-AI רואה: רשימת השעות עם מזהים
++export function slotsForPrompt(slots) {
++  return slots.map((s) => `${s.id}: ${s.label}`).join('\n');
++}
++
++// הלקוח בחר שעה: נכנס כביקור (אותו דבר כמו "תור" של בעל העסק). מחזיר { ok, at, calNote } או { ok:false }
++export async function bookSlot(env, { phone, conv, slotAt, now = new Date() }) {
++  const t = new Date(slotAt).getTime();
++  // השעה עוד פנויה? (אולי לקוח אחר תפס אותה בינתיים)
++  const still = (await freeSlots(env, now, { limit: 200 })).some((s) => s.at.getTime() === t);
++  if (!still) return { ok: false };
++  const at = new Date(t);
++  const job = await env.DB.prepare('INSERT INTO jobs (phone, conv_id, issue, address, scheduled_at, created_at) VALUES (?, ?, ?, ?, ?, ?)')
++    .bind(phone, conv?.id || null, conv?.issue || null, conv?.address || null, at.toISOString(), nowIso(now)).run();
++  if (conv) await env.DB.prepare('UPDATE conversations SET followup_sent = 1 WHERE id = ?').bind(conv.id).run();
++  await upsertLead(env, phone, { status: `ביקור נקבע דרך הבוט: ${whenLabel(at, now)}`, address: conv?.address || '' }, now);
++  let calNote = '';
++  if (calendarConfigured(env)) {
++    try {
++      const cust = await env.DB.prepare('SELECT name FROM customers WHERE phone = ?').bind(phone).first();
++      const eventId = await addAppointment(env, { phone, name: cust?.name, issue: conv?.issue, address: conv?.address, at });
++      await env.DB.prepare('UPDATE jobs SET gcal_event_id = ? WHERE id = ?').bind(eventId, job.meta?.last_row_id).run();
++      calNote = ' כבר ביומן.';
++    } catch (e) {
++      console.error('calendar add', e);
++      calNote = ' (לא נכנס ליומן הגוגל, צריך להוסיף ביד.)';
++    }
++  }
++  return { ok: true, at, calNote, jobId: job.meta?.last_row_id };
++}
++
++// "סגור מחר" / "סגור 30/12" / "פתח 30/12": מחזיר מפתח יום (YYYY-MM-DD) או null
++export function parseDayWord(word, now = new Date()) {
++  if (word === 'היום') return dayKey(now);
++  if (word === 'מחר') return dayKey(new Date(now.getTime() + 86400000));
++  const at = parseIlDateTime(word, '12:00', now);
++  return at ? dayKey(at) : null;
++}
+diff --git a/bots/agency-bot/src/config.js b/bots/agency-bot/src/config.js
+index 50f4935..e288cca 100644
+--- a/bots/agency-bot/src/config.js
++++ b/bots/agency-bot/src/config.js
+@@ -8,7 +8,11 @@ export const FEATURES = {
+   receipts: false,
+   missedCalls: false,           // שיחה שלא נענתה ← הודעה בוואטסאפ (צריך ספק טלפוניה ו-MISSED_CALL_KEY)
+   missedCallNotifyOwner: true,  // בעל העסק מקבל הודעה קצרה על כל שיחה שלא נענתה
++  booking: false,               // הבוט קובע ביקור בעצמו מתוך השעות הפנויות (business.booking), במקום רק להעביר
+ };
++// קמפיינים עונתיים ללקוחות קודמים (למשל ניקוי מזגן באביב). כל לקוח מגדיר ב-client.js:
++// campaigns: [{ key, month, day, days, lookbackDays, template, text }]. ריק = אין
++export const CAMPAIGNS = [];
+ const DEFAULT_FEATURES = { ...FEATURES };
+ // בוט מכירות (רק ללקוח שמגדיר sales ב-client.js, כמו oneh-rishon-sales): במקום קבלת פנייה של לקוח,
+ // שיחת מכירה לבעלי מקצוע לפי הנחיה קבועה. ריק = בוט רגיל
+@@ -140,7 +144,7 @@ function defaultTemplates(b) {
+   return [
+     { name: 'owner_alert_v1', category: 'UTILITY', body: 'יש עדכון חדש מהבוט של העסק:\n{{1}}\nכדי לקבל הודעות מלאות ותמונות, לחץ על "קיבלתי".', examples: ['פנייה חדשה | שם: דני | טלפון: 054-1234567 | פנייה: בדיקה'], quickReplies: ['קיבלתי'] },
+     { name: 'followup_v1', category: 'UTILITY', body: `היי, רציתי לבדוק אם עדיין צריך עזרה? ${o} זמין, אפשר לכתוב כאן.` },
+-    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'] },
++    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'], ...(FEATURES.booking ? { quickReplies: ['מאשר', 'צריך לשנות'] } : {}) },
+     { name: 'appt_today_v1', category: 'UTILITY', body: `${sn} מגיע אליך היום ב-{{1}}. נתראה!`, examples: ['14:30'] },
+     { name: 'on_the_way_v1', category: 'UTILITY', body: `${sn} בדרך אליך. זמן הגעה משוער: כ-{{1}} דקות.`, examples: ['20'] },
+     { name: 'invoice_v1', category: 'UTILITY', body: `מצורפת הקבלה על העבודה. תודה שבחרת ב${sn}!`, documentHeader: true },
+@@ -185,12 +189,14 @@ export function applyClient(client = {}) {
+   for (const k of Object.keys(client.messages || {})) CUSTOM_MESSAGES.add(k);
+   Object.assign(TIMING, DEFAULT_TIMING, client.timing || {});
+   Object.assign(FEATURES, DEFAULT_FEATURES, client.features || {});
++  CAMPAIGNS.splice(0, CAMPAIGNS.length, ...(client.sales ? [] : (client.campaigns || [])));
+   for (const k of Object.keys(SALES)) delete SALES[k];
+   Object.assign(SALES, client.sales || {});
+   // בוט מכירות: רק התבניות שלו (בלי תזכורות תור, ביקורות וכו' של בעל מקצוע)
+   const defs = client.sales ? (client.sales.templates || [])
+     : defaultTemplates(BUSINESS).filter((d) => !d.onlyIf || FEATURES[d.onlyIf])
+-      .map(({ onlyIf, ...d }) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d));
++      .map(({ onlyIf, ...d }) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d))
++      .concat(CAMPAIGNS.map((c) => ({ name: c.template, category: 'MARKETING', body: c.text, quickReplies: c.quickReplies || ['אני רוצה לקבוע', 'הסר'] })));
+   TEMPLATE_DEFS.splice(0, TEMPLATE_DEFS.length, ...defs);
+ }
+ 
+diff --git a/bots/agency-bot/src/cron.js b/bots/agency-bot/src/cron.js
+index 9d2a5da..f8d161c 100644
+--- a/bots/agency-bot/src/cron.js
++++ b/bots/agency-bot/src/cron.js
+@@ -1,5 +1,5 @@
+ // משימות מתוזמנות: כל 15 דקות (תזכורות, מעקבים, ביקורות, קבלות), וכל יום ראשון (דוח שבועי).
+-import { BUSINESS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
++import { BUSINESS, CAMPAIGNS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
+ import { salesFollowups } from './sales.js';
+ import { ilParts, ilTime, nowIso, whenLabel, displayPhone, wazeLink } from './util.js';
+ import { customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
+@@ -47,6 +47,7 @@ export async function runEvery15(env, now = new Date()) {
+   await step('reviews', reviews);
+   await step('referrals', referrals);
+   await step('yearly', yearly);
++  await step('campaigns', campaigns);
+ }
+ 
+ // הודעה לחנן שלא נשלחה (UltraMsg לא מחובר, תקלה ברשת): מנסים שוב כל 15 דקות, עד 12 שעות
+@@ -226,6 +227,34 @@ async function invoices(env, now) {
+   }
+ }
+ 
++// קמפיין עונתי (למשל ניקוי מזגן באביב): מהיום שנקבע ולמשך days ימים, כל לקוח שעבד איתנו בתקופה האחרונה
++// מקבל הודעה אחת (תבנית מאושרת, עם כפתור הסרה). לא מי שביקש הסרה, לא אנשי קשר, ולא מי שיש לו עבודה פתוחה.
++// עד 25 הודעות בכל רבע שעה, כדי לא להציף את בעל העסק בתשובות בבת אחת
++export function campaignActive(c, now = new Date()) {
++  const p = ilParts(now);
++  const start = Date.UTC(p.y, c.month - 1, c.day);
++  const today = Date.UTC(p.y, p.m - 1, p.d);
++  return today >= start && today < start + (c.days || 14) * 86400000;
++}
++async function campaigns(env, now) {
++  for (const c of CAMPAIGNS) {
++    if (!c.key || !c.template || !campaignActive(c, now)) continue;
++    const type = `campaign:${c.key}:${ilParts(now).y}`;
++    const since = new Date(now.getTime() - (c.lookbackDays || 730) * 86400000).toISOString();
++    const rows = (await env.DB.prepare(`SELECT DISTINCT j.phone FROM jobs j JOIN customers cu ON cu.phone = j.phone
++      WHERE j.status = 'done' AND j.done_at >= ? AND COALESCE(cu.opted_out, 0) = 0 AND COALESCE(cu.blocked, 0) = 0 AND COALESCE(cu.known, 0) = 0
++      AND NOT EXISTS (SELECT 1 FROM jobs o WHERE o.phone = j.phone AND o.status = 'open')
++      AND NOT EXISTS (SELECT 1 FROM events e WHERE e.phone = j.phone AND e.type = ?)
++      LIMIT 25`).bind(since, type).all()).results;
++    for (const r of rows) {
++      const res = await sendToCustomer(env, r.phone, c.text, { name: c.template }, now);
++      // נרשם גם כשנכשל: לא מנסים שוב ושוב את אותו מספר
++      await logEvent(env, type, r.phone, now);
++      if (res.ok) await logEvent(env, 'campaign', r.phone, now);
++    }
++  }
++}
++
+ export async function weeklyReport(env, now = new Date()) {
+   setWindowAlwaysOpen(isUltra(env));
+   const since = new Date(now.getTime() - 7 * 86400000).toISOString();
+@@ -238,6 +267,7 @@ export async function weeklyReport(env, now = new Date()) {
+     '',
+     `פניות חדשות: ${c('lead')}`,
+     `הועברו אליך: ${c('handoff') + c('urgent')} (מתוכן דחופות: ${c('urgent')})`,
++    FEATURES.booking ? `ביקורים שהבוט קבע לבד: ${c('booked')}` : null,
+     `עבודות שהסתיימו: ${done?.n || 0}`,
+     FEATURES.receipts ? `קבלות שנשלחו: ${c('invoice')}` : null,
+     '',
+@@ -248,6 +278,7 @@ export async function weeklyReport(env, now = new Date()) {
+     `בקשות ביקורת: ${c('review')}`,
+     `בקשות המלצה: ${c('referral')}`,
+     `תזכורות שנתיות: ${c('yearly')}`,
++    c('campaign') ? `הודעות עונתיות ללקוחות קודמים: ${c('campaign')}` : null,
+     `הודעות קוליות שתומללו: ${c('voice')}`,
+     `תזכורות ללקוחות שהפסיקו לענות: ${c('customer_nudge')}`,
+     `פניות חלקיות שהועברו אליך: ${c('partial')}`,
+diff --git a/bots/agency-bot/src/handler.js b/bots/agency-bot/src/handler.js
+index 37b63cd..42fb2b1 100644
+--- a/bots/agency-bot/src/handler.js
++++ b/bots/agency-bot/src/handler.js
+@@ -1,5 +1,6 @@
+ // טיפול בהודעה נכנסת מלקוח, ובהודעות שחנן שולח מהאפליקציה (Coexistence).
+ import { runTurn } from './ai.js';
++import { bookingOn, bookSlot, freeSlots, slotLabel } from './booking.js';
+ import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
+ import { salesRespond } from './sales.js';
+ import { upsertLead } from './sheets.js';
+@@ -351,7 +352,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+   const history = (await env.DB.prepare("SELECT role, text FROM messages WHERE conv_id = ? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 30").bind(conv.id).all()).results.reverse();
+   const returning = customer && customer.jobs_count > 0 ? customer : null;
+   const knowledge = (await env.DB.prepare('SELECT text FROM knowledge ORDER BY id').all()).results.map((r) => r.text);
+-  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff });
++  // קביעת ביקורים: ה-AI רואה את השעות הפנויות ומציע אותן כשהפרטים נאספו
++  let slots = null;
++  if (bookingOn() && !afterHandoff) {
++    try { slots = await freeSlots(env, now); } catch (e) { console.error('free slots', e); slots = []; }
++  }
++  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff, slots });
+   if (result.failed) await reportAiFailure(env, phone, result.summary_for_owner, now);
+ 
+   // בזמן שה-AI חשב, הלקוח כתב עוד הודעה: היא תקבל תשובה על הכל ביחד
+@@ -398,6 +404,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+     await env.DB.prepare('UPDATE customers SET opted_out = 0 WHERE phone = ?').bind(phone).run();
+   }
+ 
++  // הלקוח בחר שעה: קובעים את הביקור לפני שהאישור נשלח לו
++  let booked = null;
++  if (slots && result.booked_slot && result.category === 'service' && !result.urgent && !result.customer_done) {
++    const pick = slots.find((x) => x.id === result.booked_slot);
++    if (pick) {
++      await env.DB.prepare('UPDATE conversations SET issue = COALESCE(NULLIF(?, \'\'), issue), address = COALESCE(NULLIF(?, \'\'), address) WHERE id = ?').bind(result.issue, result.address, conv.id).run();
++      const fresh = await env.DB.prepare('SELECT * FROM conversations WHERE id = ?').bind(conv.id).first();
++      booked = await bookSlot(env, { phone, conv: fresh, slotAt: pick.at, now });
++      if (booked.ok) {
++        await logEvent(env, 'booked', phone, now);
++        result.ready_for_handoff = true;
++        result.summary_for_owner = `📅 ביקור נקבע דרך הבוט: ${slotLabel(booked.at, now)}.${booked.calNote} הלקוח יקבל תזכורת יום לפני.${result.summary_for_owner ? `\n${result.summary_for_owner}` : ''}`;
++      } else {
++        // מישהו אחר תפס את השעה בינתיים: מציעים שתיים אחרות, ולא מעבירים עדיין
++        const again = (await freeSlots(env, now)).slice(0, 2);
++        result.ready_for_handoff = false;
++        result.reply = again.length === 2
++          ? `אוי, השעה הזו נתפסה הרגע. יש לי ${again[0].label} או ${again[1].label}, מה מתאים לך?`
++          : again.length === 1 ? `אוי, השעה הזו נתפסה הרגע. יש לי ${again[0].label}, מתאים לך?`
++            : `אוי, השעה הזו נתפסה הרגע. אני מעביר ל${BUSINESS.ownerName} והוא יחזור אליך לתאם.`;
++        if (!again.length) result.ready_for_handoff = true;
++      }
++    }
++  }
++
+   if (result.reply) {
+     // נשמר רק אם נשלח: אחרת ה-cron רואה שהלקוח לא קיבל תשובה ומעביר לחנן
+     const sentReply = await wa.sendText(env, phone, result.reply);
+@@ -439,6 +470,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+     // דחוף: מיד
+     await scheduleSummary(env, conv.id, { kind: 'new', note: result.summary_for_owner }, now);
+     if (result.urgent) await flushSummary(env, conv.id, now, { urgent_reason: result.urgent_reason });
++    // ביקור כבר נקבע: אין לבעל העסק מה לעשות, אז בלי תזכורות "לא חזרת ללקוח"
++    if (booked?.ok) await env.DB.prepare('UPDATE conversations SET owner_nudges = 2 WHERE id = ?').bind(conv.id).run();
+   }
+ }
+ 
+diff --git a/bots/agency-bot/src/owner.js b/bots/agency-bot/src/owner.js
+index 8fe1a8a..c39aeaa 100644
+--- a/bots/agency-bot/src/owner.js
++++ b/bots/agency-bot/src/owner.js
+@@ -8,6 +8,7 @@ import { tableLink } from './table.js';
+ import { deliverReceipt } from './receipts.js';
+ import { addAppointment, calendarConfigured, removeAppointment } from './gcal.js';
+ import * as wa from './whatsapp.js';
++import { bookingOn, freeSlots, parseDayWord, setDayBlocked, blockedDays } from './booking.js';
+ 
+ const HELP_TEXT = `הכי פשוט: עונים (החלקה ימינה) על ההודעה שקיבלת על הלקוח, וכותבים רק את הפקודה. בלי טלפון.
+ טקסט רגיל בתשובה כזו נשלח ללקוח כמו שהוא.
+@@ -30,14 +31,14 @@ __LEARN_EXAMPLE__ ← הבוט יודע את זה מעכשיו ועונה ככה
+ סטטוס ← מה קורה עכשיו: פניות היום, מחכים לך, הבוט פועל או בהפסקה
+ עצור בוט ← הבוט מפסיק לענות ללקוחות, והכל מגיע ישר אליך
+ הפעל בוט ← הבוט חוזר לעבוד
+-עזרה ← הרשימה הזו
++__BOOKING_LINES__עזרה ← הרשימה הזו
+ 
+ אפשר גם בלי לענות על הודעה: כותבים את הטלפון אחרי הפקודה. למשל: סיום 0541234567`;
+-export const helpText = () => HELP_TEXT.replace('__LEARN_EXAMPLE__', BUSINESS.learnExample).replace('__RECEIPT_LINE__', FEATURES.receipts ? 'קבלה ← מעבירים לבוט את ה-PDF מיש חשבונית (בתשובה על הלקוח, או עם הטלפון שלו בכיתוב)\n' : '');
++export const helpText = () => HELP_TEXT.replace('__LEARN_EXAMPLE__', BUSINESS.learnExample).replace('__BOOKING_LINES__', FEATURES.booking ? 'סגור מחר / סגור 30/12 ← הבוט לא יקבע ביקורים ביום הזה\nפתח 30/12 ← פותח שוב את היום\nיומן ← השעות הפנויות שהבוט מציע ללקוחות\n' : '').replace('__RECEIPT_LINE__', FEATURES.receipts ? 'קבלה ← מעבירים לבוט את ה-PDF מיש חשבונית (בתשובה על הלקוח, או עם הטלפון שלו בכיתוב)\n' : '');
+ 
+ const PHONE = String.raw`(\+?\d[\d\-]{7,15})`;
+ // מילים שפותחות פקודה: טקסט שמתחיל בהן לא נשלח ללקוח גם אם לא הבנו אותו
+-const COMMAND_START = /^(בדרך|תור|סיום|ביטול|טופל|קבלה|תמונות|בוט|חסום|שקט|לא רלוונטי|דוח|עזרה)(\s|$)/;
++const COMMAND_START = /^(סגור|פתח|יומן|בדרך|תור|סיום|ביטול|טופל|קבלה|תמונות|בוט|חסום|שקט|לא רלוונטי|דוח|עזרה)(\s|$)/;
+ const ACK_WORDS = /^(קיבלתי|תודה|רבה|אוקי|אוקיי|אוק|סבבה|בסדר|מעולה|יופי|אחלה|טוב|ok|okay|thanks|thx|כן|לא)$/i;
+ // אישור קצר ("סבבה תודה", "👍👍"): לא פקודה ולא הודעה ללקוח
+ function isAck(t) {
+@@ -62,6 +63,8 @@ export function parseCommand(text) {
+   if (/^דוח$/.test(t)) return { cmd: 'report' };
+   if (/^(טבלה|טבלת לקוחות|לקוחות)$/.test(t)) return { cmd: 'table' };
+   if (/^סטטוס$/.test(t)) return { cmd: 'status' };
++  if (/^(יומן|שעות פנויות)$/.test(t)) return { cmd: 'slots' };
++  if ((m0 = t.match(/^(סגור|פתח)(?: את)? (היום|מחר|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?)$/))) return { cmd: m0[1] === 'סגור' ? 'closeDay' : 'openDay', day: m0[2] };
+   if ((m0 = String(text || '').trim().match(/^(?:למד|תלמד)[:\s]+([\s\S]{3,})$/))) return { cmd: 'learn', fact: m0[1].trim() };
+   if (/^(מה למדת|מה אתה יודע|רשימה)$/.test(t)) return { cmd: 'knowledge' };
+   if ((m0 = t.match(/^שכח (\d{1,3})$/))) return { cmd: 'forget', n: +m0[1] };
+@@ -200,7 +203,7 @@ export async function handleOwnerCommand(env, text, now = new Date(), msg = null
+     return sendToOwner(env, `לא הבנתי את "${t.slice(0, 40)}". אם זו פקודה, כתוב "עזרה" לרשימה. אם זו הודעה ללקוח, כתוב משפט מלא.`, now, quoted);
+   }
+ 
+-  const needsPhone = !['help', 'report', 'table', 'unknown', 'status', 'pause', 'resume', 'learn', 'knowledge', 'forget'].includes(c.cmd);
++  const needsPhone = !['help', 'report', 'table', 'unknown', 'status', 'pause', 'resume', 'learn', 'knowledge', 'forget', 'slots', 'closeDay', 'openDay'].includes(c.cmd);
+   if (needsPhone && c.phone == null) {
+     if (!quoted) return sendToOwner(env, 'על איזה לקוח? ענה (החלקה ימינה) על ההודעה שקיבלת עליו, או כתוב גם את הטלפון. למשל: סיום 0541234567', now);
+     c.phone = quoted;
+@@ -214,6 +217,28 @@ export async function handleOwnerCommand(env, text, now = new Date(), msg = null
+     case 'report':
+       return weeklyReport(env, now);
+ 
++    case 'closeDay':
++    case 'openDay': {
++      if (!bookingOn()) return sendToOwner(env, 'קביעת ביקורים דרך הבוט כבויה אצלך.', now);
++      const key = parseDayWord(c.day, now);
++      if (!key) return sendToOwner(env, 'לא הבנתי את התאריך. כתוב למשל: סגור מחר / סגור 30/12', now);
++      await setDayBlocked(env, key, c.cmd === 'closeDay', now);
++      const [y, mo, d] = key.split('-');
++      return sendToOwner(env, c.cmd === 'closeDay'
++        ? `✓ סגרתי את ${+d}/${+mo}. הבוט לא יציע ביקורים ביום הזה. ביקורים שכבר נקבעו נשארים (לביטול: ביטול בתשובה על הלקוח).`
++        : `✓ פתחתי את ${+d}/${+mo}. הבוט יציע שוב שעות ביום הזה.`, now);
++    }
++
++    case 'slots': {
++      if (!bookingOn()) return sendToOwner(env, 'קביעת ביקורים דרך הבוט כבויה אצלך.', now);
++      const list = await freeSlots(env, now, { limit: 12 });
++      const closed = (await blockedDays(env)).map((k) => { const [, mo, d] = k.split('-'); return `${+d}/${+mo}`; });
++      return sendToOwner(env, [
++        list.length ? `השעות הפנויות שהבוט מציע עכשיו:\n${list.map((x) => `• ${x.label}`).join('\n')}` : 'אין כרגע שעות פנויות. הבוט מעביר לך פניות בלי לקבוע.',
++        closed.length ? `ימים סגורים: ${closed.join(', ')}` : '',
++      ].filter(Boolean).join('\n\n'), now);
++    }
++
+     case 'table': {
+       const link = await tableLink(env);
+       return sendToOwner(env, link ? `כל הלקוחות שלך, מתעדכן לבד:\n${link}\n\nשמור את הקישור. אל תעביר אותו לאחרים.` : 'הטבלה עוד לא מוגדרת (חסר WORKER_URL).', now);
+diff --git a/bots/agency-bot/src/prompt.js b/bots/agency-bot/src/prompt.js
+index a6dfe58..0d13d28 100644
+--- a/bots/agency-bot/src/prompt.js
++++ b/bots/agency-bot/src/prompt.js
+@@ -1,12 +1,12 @@
+ // מה ה-AI יודע ומה הוא מחזיר: ההוראות (system prompt), מבנה התשובה, וטיפול בתשובה לא תקינה.
+ // משותף לבוט (ai.js) ולדף הניסיון (sim/).
+-import { BUSINESS } from './config.js';
++import { BUSINESS, FEATURES } from './config.js';
+ import { isOpen, isShabbat, ilDateTimeLabel, nextOpenLabel } from './util.js';
+ 
+ export const SCHEMA = {
+   type: 'object',
+   additionalProperties: false,
+-  required: ['reply', 'language', 'category', 'urgent', 'urgent_reason', 'customer_name', 'issue', 'address', 'ready_for_handoff', 'customer_done', 'summary_for_owner', 'question_for_owner'],
++  required: ['reply', 'language', 'category', 'urgent', 'urgent_reason', 'customer_name', 'issue', 'address', 'ready_for_handoff', 'customer_done', 'summary_for_owner', 'question_for_owner', 'booked_slot'],
+   properties: {
+     reply: { type: 'string', description: 'ההודעה שתישלח ללקוח בוואטסאפ. ריק אם category=spam.' },
+     language: { type: 'string', description: 'שפת הלקוח: he / ar / ru / en' },
+@@ -20,6 +20,7 @@ export const SCHEMA = {
+     customer_done: { type: 'boolean', description: 'true אם הלקוח אמר שכבר לא צריך (הסתדר, מצא מישהו אחר, טעות במספר)' },
+     summary_for_owner: { type: 'string', description: 'סיכום של 1-2 שורות בעברית לבעל העסק' },
+     question_for_owner: { type: 'string', description: 'שאלה של הלקוח שאין לך תשובה עליה, בקצרה בעברית. ריק אם ענית על הכל' },
++    booked_slot: { type: 'string', description: 'רק כשקביעת ביקורים פעילה: המזהה (S1, S2...) של השעה שהלקוח בחר מרשימת השעות הפנויות. ריק בכל מקרה אחר' },
+   },
+ };
+ 
+@@ -40,7 +41,7 @@ function knowledgeSection(b, knowledge) {
+   return knowledge?.length ? `דברים ש${o} לימד אותך. הם גוברים על ההוראות הכלליות (מחירים, סגנון, מה לענות), אבל לא על הטיפול במקרים דחופים:\n${knowledge.map((k) => `- ${k}`).join('\n')}` : '';
+ }
+ 
+-export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false } = {}) {
++export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, slots = null } = {}) {
+   const b = BUSINESS;
+   const open = isOpen(b.hours, now, b.holidays);
+   const next = open ? '' : nextOpenLabel(b.hours, now, b.holidays);
+@@ -48,9 +49,10 @@ export function buildSystemParts({ now = new Date(), returningCustomer = null, p
+   const o = b.ownerName;
+   const steps = b.intake.steps.map((t, i) => `${i + 1}. ${t}`).join('\n');
+   const extra = (b.intake.extraRules || []).join('\n');
++  const booking = !!FEATURES.booking;
+   const stable = `אתה המוקדן הדיגיטלי של "${b.name}", ${b.trade}. אתה עונה ללקוחות בוואטסאפ בשם העסק. בעל העסק הוא ${o}.
+ 
+-התפקיד שלך: לאסוף את הפרטים ש${o} צריך כדי לחזור ללקוח ולטפל בפנייה, ולהעביר אליו. אתה לא מתאם זמנים ולא סוגר מחירים. את זה עושה ${o}.
++${booking ? `התפקיד שלך: לאסוף את הפרטים ש${o} צריך, ולקבוע ללקוח ביקור באחת השעות הפנויות של ${o}. אתה לא סוגר מחירים. את זה עושה ${o}.` : `התפקיד שלך: לאסוף את הפרטים ש${o} צריך כדי לחזור ללקוח ולטפל בפנייה, ולהעביר אליו. אתה לא מתאם זמנים ולא סוגר מחירים. את זה עושה ${o}.`}
+ 
+ מה לאסוף (שאלה אחת בכל הודעה, בקצרה ובנימוס):
+ ${steps}
+@@ -61,11 +63,16 @@ ${extra}
+ - הלקוח רק אמר שלום ("היי", "שלום", "אפשר שאלה?") בלי להגיד מה הוא צריך: ענה בברכה קצרה ותפריט ממוספר של השירותים, אחד בכל שורה (${b.services.map((x, i) => `${i + 1}. ${x}`).join(' / ')}), ובסוף: "או פשוט תכתוב מה קרה". אם הוא עונה במספר, זה השירות שבחר. רק בפעם הראשונה, ורק כשלא ברור מה הוא צריך.
+ - כל השאר זו שיחה רגילה: הלקוח יכול לכתוב איך שהוא רוצה, לשאול שאלות, לתקן, להוסיף פרטים. הבן אותו גם אם הוא כותב לא מסודר, עם שגיאות או בכמה הודעות.
+ - הלקוח מבקש לדבר עם ${o} או עם בן אדם: ready_for_handoff=true מיד, עם מה שיש.
+-- הלקוח שואל מתי מגיעים או כמה זמן: אל תבטיח זמן. תגיד ש${o} יעדכן אותו ישירות.
++${booking ? `- הלקוח שואל מתי מגיעים: אל תבטיח זמן הגעה. אם כבר יש את הפרטים, הצע שעות מהרשימה. אם עוד לא, תגיד שתיכף תציע לו שעה, ותמשיך לשאול.` : `- הלקוח שואל מתי מגיעים או כמה זמן: אל תבטיח זמן. תגיד ש${o} יעדכן אותו ישירות.`}
+ - הלקוח אומר שכבר לא צריך (הסתדר, מצא מישהו אחר, טעות): customer_done=true, תשובה קצרה ונעימה, ושיכול לכתוב שוב בכל זמן.
+ - שירות ש${o} לא עושה, או שאלה שלא קשורה לעסק (ספק, הצעת עבודה): category=other, ready_for_handoff=true, וסיכום קצר ל${o}.
+ 
+-${b.intake.handoffWhen}: ready_for_handoff=true, והתשובה ללקוח: שהפרטים הועברו ל${o} והוא יחזור אליו בהקדם.
++${booking ? `קביעת ביקור (במקום להעביר מיד):
++- ${b.intake.handoffWhen}, ואין דחיפות: אל תגיד שהעברת. הצע את שתי השעות הראשונות מרשימת השעות הפנויות (בסוף ההוראות), במשפט אחד, למשל "יש לי מחר ב-13:30 או ביום רביעי ב-16:00, מה נוח לך?". ready_for_handoff=false.
++- הלקוח בחר אחת מהשעות ברשימה (גם אם ניסח אחרת, למשל "הראשונה" או "מחר בצהריים" כשזה מתאים לשעה אחת ברשימה): booked_slot = המזהה שלה (S1, S2...), ready_for_handoff=true, וב-reply אישור קצר עם היום והשעה, ושיקבל תזכורת יום לפני. בלי להבטיח שעה מדויקת יותר מזה.
++- אף אחת לא מתאימה: הצע שתיים אחרות מהרשימה. אם ביקש שעה שלא ברשימה, או שאף שעה ברשימה לא מתאימה: אל תקבע. ready_for_handoff=true, ותגיד ש${o} יחזור אליו לתאם זמן.
++- אסור להמציא שעה שלא מופיעה ברשימה. booked_slot ריק בכל מקרה אחר, גם כשרק הצעת.
++- מקרה דחוף, או רשימה ריקה: לא מציעים שעות. ready_for_handoff=true, והפרטים עוברים ל${o} כרגיל.` : `${b.intake.handoffWhen}: ready_for_handoff=true, והתשובה ללקוח: שהפרטים הועברו ל${o} והוא יחזור אליו בהקדם.`}
+ 
+ מקרים דחופים: ${b.urgentExamples.join('; ')}. במקרה כזה: urgent=true, ready_for_handoff=true מיד, בלי לחכות לשאר הפרטים. בתשובה: ${o} מקבל את זה עכשיו, ואם יש סכנת חיים, להתקשר גם למד"א 101 או למשטרה 100.
+ 
+@@ -87,6 +94,7 @@ ${hananSection(b)}
+   // החלק שמשתנה (שעה, שבת, הלקוח הזה) בא אחרי הקבוע, כדי שהקבוע יישמר בזיכרון הזמני של Anthropic
+   const live = `${knowledgeSection(b, knowledge)}
+ ${shabbat ? `עכשיו שבת. ${b.shabbat.message}` : open ? '' : `עכשיו מחוץ לשעות העבודה של ${b.ownerName}${b.hours ? ` (${b.hours.from}-${b.hours.to})` : ''}. אסוף את הפרטים כרגיל, ובסוף תגיד ללקוח ש${String(b.afterHoursMessage).replace('{next}', next || 'בהקדם')}. אל תבטיח שהוא יגיע לפני כן. מקרה דחוף: תגיד שהעברת ל${b.ownerName} עכשיו, ושאם יש סכנה צריך להתקשר מיד למד"א 101 או למשטרה 100, ואל תבטיח ש${b.ownerName} יגיע.`}
++${booking && !afterHandoff ? (slots?.length ? `שעות פנויות לביקור אצל ${o} (רק מהן מותר להציע ולקבוע):\n${slots.map((x) => `${x.id}: ${x.label}`).join('\n')}` : `אין כרגע שעות פנויות לביקור: אל תציע שעות, והעבר ל${o} כרגיל.`) : ''}
+ ${returningCustomer ? `זה לקוח חוזר${returningCustomer.name ? ` בשם ${returningCustomer.name}` : ''} (עבודות קודמות: ${returningCustomer.jobs_count}). פנה אליו בחום${returningCustomer.name ? ' בשמו' : ''}.` : ''}
+ ${profileName ? `השם של הלקוח בפרופיל הוואטסאפ: ${profileName} (אולי כינוי, אל תניח שזה השם האמיתי).` : ''}
+ ${afterHandoff ? `
+@@ -112,7 +120,7 @@ export function fallbackResult(reason) {
+     language: 'he', category: 'service', urgent: false, urgent_reason: '',
+     customer_name: '', issue: '', address: '', ready_for_handoff: true, customer_done: false,
+     summary_for_owner: `הבוט לא הצליח לנהל את השיחה (${reason}). כדאי לחזור ללקוח ישירות.`,
+-    question_for_owner: '',
++    question_for_owner: '', booked_slot: '',
+     failed: true,
+   };
+ }
+@@ -131,5 +139,6 @@ export function normalize(r) {
+     customer_done: !!r.customer_done,
+     summary_for_owner: String(r.summary_for_owner || ''),
+     question_for_owner: String(r.question_for_owner || '').trim(),
++    booked_slot: String(r.booked_slot || '').trim(),
+   };
+ }
+diff --git a/bots/agency-bot/test/flow.test.js b/bots/agency-bot/test/flow.test.js
+index 70f52e2..62f8f85 100644
+--- a/bots/agency-bot/test/flow.test.js
++++ b/bots/agency-bot/test/flow.test.js
+@@ -1799,3 +1799,122 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
+   const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
+   assert.equal(off.status, 404);
+ });
++
++test('booking: the bot offers free slots, the customer picks one, the visit is booked with reminders; taken slot → two others; urgent never books', async () => {
++  const cfg = await import('../src/config.js');
++  FEATURES.booking = true;
++  cfg.BUSINESS.booking = { days: [0, 1, 2, 3, 4], starts: ['08:00', '10:00', '12:00', '14:00', '16:00'], friday: [], slotMinutes: 90, minLeadHours: 3 };
++  try {
++    sent.length = 0; aiRequests = [];
++    const env = makeEnv();
++    const t0 = new Date('2026-10-14T08:00:00Z'); // יום רביעי 11:00
++    // הפרטים נאספו: ה-AI רואה את השעות הפנויות (לא לפני 14:00, שלוש שעות מעכשיו)
++    aiQueue = [ai({ reply: 'יש לי היום ב-14:00 או ב-16:00, מה נוח לך?', issue: 'לא מקרר', address: 'הרצל 5 הרצליה' })];
++    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'המזגן לא מקרר, הרצל 5 הרצליה' } }, 'bk1'), t0);
++    const sys = sysText(aiRequests[0]);
++    assert.match(sys, /S1: היום ב-14:00/);
++    assert.match(sys, /S2: היום ב-16:00/);
++    assert.ok(!/היום ב-12:00/.test(sys), 'no slot sooner than 3 hours');
++    assert.match(sys, /קביעת ביקור/);
++    assert.equal(env.DB.raw.prepare("SELECT state FROM conversations").get().state, 'bot');
++
++    // הלקוח בוחר: הביקור נקבע, בעל העסק מקבל סיכום אחד עם הביקור, ובלי תזכורות "לא חזרת ללקוח"
++    aiQueue = [ai({ reply: 'סגור, היום ב-16:00. תקבל תזכורת.', issue: 'לא מקרר', address: 'הרצל 5 הרצליה', booked_slot: 'S2', ready_for_handoff: true, summary_for_owner: 'עילי בסלון' })];
++    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'ב-16:00' } }, 'bk2'), t0);
++    const job = env.DB.raw.prepare("SELECT * FROM jobs WHERE status='open'").get();
++    assert.equal(job.scheduled_at, '2026-10-14T13:00:00.000Z');
++    assert.equal(job.address, 'הרצל 5 הרצליה');
++    const toOwner = JSON.stringify(sent.filter((m) => m.to === OWNER));
++    assert.ok(toOwner.includes('ביקור נקבע דרך הבוט: היום ב-16:00') && toOwner.includes('עילי בסלון'));
++    assert.equal(env.DB.raw.prepare("SELECT owner_nudges n FROM conversations").get().n, 2);
++    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM events WHERE type='booked'").get().n, 1);
++
++    // לקוח שני: 16:00 כבר לא מוצעת
++    const C2 = '972541111111';
++    aiQueue = [ai({ reply: 'מה קורה למזגן?' })];
++    await processWebhook(env, inbound(C2, { type: 'text', text: { body: 'היי' } }, 'bk3'), t0);
++    assert.ok(!/היום ב-16:00/.test(sysText(aiRequests.at(-1))));
++
++    // השעה נתפסה בזמן שה-AI חשב: הלקוח מקבל שתי שעות אחרות, ולא נקבע כלום
++    const orig = globalThis.fetch;
++    globalThis.fetch = async (url, init) => {
++      if (String(url).includes('api.anthropic.com')) env.DB.raw.prepare("INSERT INTO jobs (phone, scheduled_at, created_at) VALUES ('972500000000', '2026-10-14T11:00:00.000Z', '2026-10-14T08:00:00Z')").run();
++      return orig(url, init);
++    };
++    try {
++      aiQueue = [ai({ reply: 'סגור, היום ב-14:00', issue: 'מטפטף', address: 'סוקולוב 1 הרצליה', booked_slot: 'S1', ready_for_handoff: true })];
++      await processWebhook(env, inbound(C2, { type: 'text', text: { body: 'ב-14:00 מטפטף סוקולוב 1 הרצליה' } }, 'bk4'), t0);
++    } finally { globalThis.fetch = orig; }
++    assert.match(textsTo(C2).at(-1), /נתפסה הרגע. יש לי .* או .*, מה מתאים לך\?/);
++    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM jobs WHERE phone = ?").get(C2).n, 0);
++    assert.equal(env.DB.raw.prepare("SELECT state FROM conversations WHERE phone = ?").get(C2).state, 'bot');
++
++    // דחוף: גם אם ה-AI החזיר שעה, לא קובעים. עובר לבעל העסק מיד
++    const C3 = '972542222222';
++    aiQueue = [ai({ reply: 'אריאל מקבל את זה עכשיו', urgent: true, urgent_reason: 'ריח שרוף', issue: 'ריח שרוף', address: 'הנשיא 3 רעננה', booked_slot: 'S1', ready_for_handoff: true })];
++    await processWebhook(env, inbound(C3, { type: 'text', text: { body: 'יש ריח שרוף מהמזגן' } }, 'bk5'), t0);
++    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM jobs WHERE phone = ?").get(C3).n, 0);
++    assert.ok(JSON.stringify(sent.filter((m) => m.to === OWNER)).includes('דחופה'));
++
++    // בעל העסק סוגר את מחר: הבוט לא מציע בו שעות. "יומן" מראה מה פנוי. "פתח" מחזיר
++    sent.length = 0;
++    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'סגור מחר' } }, 'bk6'), t0);
++    assert.match(textsTo(OWNER).at(-1), /סגרתי את 15\/10/);
++    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'יומן' } }, 'bk7'), t0);
++    const list = textsTo(OWNER).at(-1);
++    assert.ok(!list.includes('מחר ב-'), 'closed day not offered');
++    assert.match(list, /ימים סגורים: 15\/10/);
++    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'פתח מחר' } }, 'bk8'), t0);
++    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'יומן' } }, 'bk9'), t0);
++    assert.match(textsTo(OWNER).at(-1), /מחר ב-08:00/);
++    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'עזרה' } }, 'bk10'), t0);
++    assert.match(textsTo(OWNER).at(-1), /סגור מחר/);
++
++    // התבנית של התזכורת יום לפני מקבלת כפתורי אישור ושינוי
++    cfg.applyClient((await import('../src/client.js')).default);
++    FEATURES.receipts = true;
++    assert.deepEqual(cfg.TEMPLATE_DEFS.find((t) => t.name === 'appt_reminder_v1').quickReplies, undefined, 'no buttons when booking is off');
++  } finally {
++    FEATURES.booking = false; delete cfg.BUSINESS.booking;
++  }
++});
++
++test('spring campaign: past customers get one seasonal message in the window, not opted-out, not with an open job, not twice', async () => {
++  const cfg = await import('../src/config.js');
++  const original = (await import('../src/client.js')).default;
++  try {
++    cfg.applyClient((await import('../clients/mizug-yashir/client.js')).default);
++    FEATURES.receipts = false;
++    const camp = cfg.TEMPLATE_DEFS.find((t) => t.name === 'spring_clean_v1');
++    assert.equal(camp.category, 'MARKETING');
++    assert.deepEqual(camp.quickReplies, ['אני רוצה לקבוע', 'הסר']);
++    assert.deepEqual(cfg.TEMPLATE_DEFS.find((t) => t.name === 'appt_reminder_v1').quickReplies, ['מאשר', 'צריך לשנות']);
++    const { campaignActive } = await import('../src/cron.js');
++    const c = cfg.CAMPAIGNS[0];
++    assert.ok(campaignActive(c, new Date('2027-03-16T08:00:00Z')));
++    assert.ok(!campaignActive(c, new Date('2027-03-14T08:00:00Z')));
++    assert.ok(!campaignActive(c, new Date('2027-04-06T08:00:00Z')));
++
++    sent.length = 0;
++    const env = makeEnv();
++    const A = '972543333333', B = '972544444444', Cc = '972545555555', D = '972546666666';
++    for (const p of [A, B, Cc, D]) env.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES (?, '2026-06-01T08:00:00Z')").run(p);
++    env.DB.raw.prepare("UPDATE customers SET opted_out = 1 WHERE phone = ?").run(B);
++    for (const p of [A, B, Cc]) env.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2026-07-01T08:00:00Z', '2026-07-01T08:00:00Z')").run(p);
++    env.DB.raw.prepare("INSERT INTO jobs (phone, status, scheduled_at, created_at) VALUES (?, 'open', '2027-03-20T08:00:00Z', '2027-03-10T08:00:00Z')").run(Cc);
++    env.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2024-01-01T08:00:00Z', '2024-01-01T08:00:00Z')").run(D);
++    const t = new Date('2027-03-16T08:00:00Z'); // יום שלישי 10:00
++    await runEvery15(env, t);
++    const camps = sent.filter((m) => m.template?.name === 'spring_clean_v1').map((m) => m.to);
++    assert.deepEqual(camps, [A]);
++    await runEvery15(env, new Date(t.getTime() + 15 * 60000));
++    assert.equal(sent.filter((m) => m.template?.name === 'spring_clean_v1').length, 1, 'not twice');
++    // מחוץ לשעות (21:30): לא שולחים
++    const env2 = makeEnv();
++    env2.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES (?, '2026-06-01T08:00:00Z')").run(A);
++    env2.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2026-07-01T08:00:00Z', '2026-07-01T08:00:00Z')").run(A);
++    sent.length = 0;
++    await runEvery15(env2, new Date('2027-03-16T19:30:00Z'));
++    assert.equal(sent.filter((m) => m.template?.name === 'spring_clean_v1').length, 0);
++  } finally { cfg.applyClient(original); FEATURES.receipts = true; }
++});
