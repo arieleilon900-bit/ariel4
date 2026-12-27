@@ -127,6 +127,25 @@ MKT = {
     ],
 }
 
+
+# כותרות קצרות להודעת הוואטסאפ (כדי שההודעה לא תהיה ארוכה מדי)
+SHORT = {
+ 'name':'שם המזכירה','langs':'שפות','style':'משפטים קבועים','emoji':'אימוג׳ים','services':'שירותים','notdo':'מה לא עושה',
+ 'brands':'מותגים','areas':'אזורים','hours':'שעות','shabbat':'שבת וחגים','ask':'מה שואלת בתקלה','askInstall':'מה שואלת בהתקנה',
+ 'askClean':'מה שואלת בניקוי','gas':'הסבר על גז','faq':'שאלות נפוצות','warranty':'אחריות','urgent':'דחוף','urgentNight':'דחוף בלילה ובשבת',
+ 'price':'מחירים','visitFee':'מחיר ביקור','pay':'תשלום','booking':'קביעה לבד או באישור','slots':'שעות לביקורים','visitLen':'אורך ביקור',
+ 'perDay':'ביקורים ביום','lead':'כמה זמן מראש','calendar':'יומן גוגל','notify':'מספר לסיכומים','summary':'מה בסיכום','morning':'רשימת בוקר',
+ 'nudge':'תזכורת כשלא חזר','report':'דוח','reminder':'תזכורת ללקוח','review':'קישור לביקורות','reviewOk':'ביקורת והמלצה','spring':'ניקוי באביב',
+ 'invoice':'קבלות','calls':'שיחות שלא נענו','address':'כתובת','email':'מייל','filter':'סינון','auto':'הודעה אוטומטית','chats':'צילומי שיחות',
+ 'years':'ותק','different':'למה בוחרים בו','want':'עבודה שרוצה יותר','dontwant':'עבודה שרוצה פחות','customer':'הלקוח הכי טוב','season':'עונות',
+ 'goal':'יעד','google':'כרטיס גוגל','social':'רשתות','where':'מאיפה לקוחות','ads':'פרסום בעבר','site':'האתר','camera':'מצלמה','when':'מתי לצלם',
+ 'look':'לוגו ורכב','photos':'תמונות קיימות','privacy':'מה לא מצלמים','questions':'שאלות חוזרות','stories':'עבודות שגאה בהן','myths':'טעויות נפוצות',
+ 'offers':'מבצעים','never':'על מה לא מדברים','tone':'טון','approve':'אישור תוכן','replies':'תשובות לביקורות',
+ 'else':'עוד',
+}
+MKT_SHORT = {'report':'דוח חודשי','never':'על מה לא מדברים'}
+PART = 1200  # תווים לכל הודעה, כדי שהקישור ייפתח גם באייפון
+
 CSS = """
 :root{--bg:#F4EFE7;--card:#FBF8F3;--ink:#1E1C19;--muted:#6E675D;--line:#DCD3C5;--accent:#B4532E;--body:'Rubik',Arial,sans-serif;}
 *{box-sizing:border-box}
@@ -168,33 +187,57 @@ def page(f):
     order, groups = [], []
     for gi, (gname, qs) in enumerate(f['groups'], 1):
         groups.append(f'<fieldset><legend><b>{gi:02d}</b>{html.escape(gname)}</legend>' + ''.join(field(*q) for q in qs) + '</fieldset>')
-        order += [[q[0], q[1]] for q in qs]
+        order += [[q[0], q[1], (MKT_SHORT if f is MKT else {}).get(q[0]) or SHORT[q[0]]] for q in qs]
     js = """
 (function(){
-  var ORDER = __ORDER__, KEY = '__STORE__', HEAD = __HEAD__, WA = '__WA__';
-  function els(){ return ORDER.map(function(q){ return document.getElementById(q[0]); }); }
-  function text(){
-    var out = [HEAD, ''];
-    ORDER.forEach(function(q, i){ var v = document.getElementById(q[0]).value.trim(); out.push((i+1)+'. '+q[1]); out.push(v ? v : '(לא נענה)'); out.push(''); });
-    return out.join('\\n');
+  var ORDER = __ORDER__, KEY = '__STORE__', HEAD = __HEAD__, WA = '__WA__', PART = __PART__;
+  function val(q){ return document.getElementById(q[0]).value.trim(); }
+  function parts(){
+    var lines = [], skipped = [];
+    ORDER.forEach(function(q, i){ var v = val(q); if (v) lines.push((i+1)+'. '+q[2]+': '+v); else skipped.push(i+1); });
+    if (skipped.length) lines.push('לא ענה על: ' + skipped.join(', '));
+    var out = [], cur = '';
+    lines.forEach(function(l){
+      while (l.length > PART) { if (cur) { out.push(cur); cur = ''; } out.push(l.slice(0, PART)); l = '(המשך) ' + l.slice(PART); }
+      if (cur && (cur.length + l.length + 2) > PART) { out.push(cur); cur = ''; }
+      cur += (cur ? '\\n\\n' : '') + l;
+    });
+    if (cur) out.push(cur);
+    var n = out.length;
+    return out.map(function(t, i){ return HEAD + (n > 1 ? ' (חלק ' + (i+1) + ' מתוך ' + n + ')' : '') + '\\n\\n' + t; });
+  }
+  function full(){ return parts().join('\\n\\n'); }
+  var sent = {}; try { sent = JSON.parse(sessionStorage.getItem(KEY+'Sent') || '{}'); } catch(e){}
+  function mark(i){ sent[i] = 1; try { sessionStorage.setItem(KEY+'Sent', JSON.stringify(sent)); } catch(e){} }
+  function render(){
+    var ps = parts(), box = document.getElementById('sendbox'), note = document.getElementById('partsnote');
+    box.innerHTML = '';
+    note.textContent = ps.length > 1 ? 'התשובות ארוכות, אז הן נשלחות ב-' + ps.length + ' הודעות. לוחצים על כל כפתור לפי הסדר, שולחים בוואטסאפ, וחוזרים לכאן.' : '';
+    ps.forEach(function(t, i){
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = (sent[i] ? '✓ ' : '') + (ps.length > 1 ? 'שליחת חלק ' + (i+1) + ' מתוך ' + ps.length + ' בוואטסאפ' : 'שליחת התשובות בוואטסאפ');
+      if (i) b.style.marginTop = '10px';
+      b.addEventListener('click', function(){ var u = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); mark(i); render(); var w = window.open(u, '_blank'); if (!w) window.location.href = u; });
+      box.appendChild(b);
+    });
   }
   function progress(){
-    var n = els().filter(function(e){ return e.value.trim(); }).length;
+    var n = ORDER.filter(function(q){ return val(q); }).length;
     document.getElementById('pf').style.width = (100*n/ORDER.length)+'%';
     document.getElementById('pt').textContent = 'ענית על ' + n + ' מתוך ' + ORDER.length;
   }
-  function save(){ try { var d = {}; ORDER.forEach(function(q){ d[q[0]] = document.getElementById(q[0]).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} progress(); }
+  function save(){ try { var d = {}; ORDER.forEach(function(q){ d[q[0]] = document.getElementById(q[0]).value; }); localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} progress(); sent = {}; try { sessionStorage.removeItem(KEY+'Sent'); } catch(e){} render(); }
   try { var d = JSON.parse(localStorage.getItem(KEY) || '{}'); ORDER.forEach(function(q){ if (d[q[0]]) document.getElementById(q[0]).value = d[q[0]]; }); } catch(e){}
-  progress();
+  progress(); render();
   document.querySelector('.page').addEventListener('input', save);
-  document.getElementById('send').addEventListener('click', function(){ window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text()); });
+  window.__mizugParts = parts;
   document.getElementById('copy').addEventListener('click', function(){
-    var t = text(), m = document.getElementById('msg');
+    var t = full(), m = document.getElementById('msg');
     try { navigator.clipboard.writeText(t).then(function(){ m.textContent = 'הועתק. עכשיו אפשר להדביק בוואטסאפ.'; }, function(){ m.textContent = 'לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית.'; }); }
     catch(e) { m.textContent = 'לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית.'; }
   });
 })();
-""".replace('__ORDER__', json.dumps(order, ensure_ascii=False)).replace('__STORE__', f['store']).replace('__HEAD__', json.dumps(f['head'], ensure_ascii=False)).replace('__WA__', WA)
+""".replace('__ORDER__', json.dumps(order, ensure_ascii=False)).replace('__STORE__', f['store']).replace('__HEAD__', json.dumps(f['head'], ensure_ascii=False)).replace('__WA__', WA).replace('__PART__', str(PART))
     return f"""<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -215,7 +258,8 @@ def page(f):
 <div class="bar" aria-hidden="true"><div><i id="pf"></i></div><span id="pt"></span></div>
 {''.join(groups)}
 <p class="note">מה שכתבת נשמר בטלפון, אפשר לסגור ולחזור. הלחיצה פותחת וואטסאפ עם כל התשובות מוכנות לשליחה לאריאל מעונה ראשון (052-466-6175).</p>
-<button type="button" id="send">שליחת התשובות בוואטסאפ</button>
+<p class="note" id="partsnote"></p>
+<div id="sendbox"></div>
 <button type="button" class="alt" id="copy">העתקת התשובות</button>
 <p id="msg" aria-live="polite"></p>
 </div>
@@ -229,7 +273,7 @@ def md():
            'נבנו מ-`forms/build.py` (משנים שם ומריצים שוב).', '',
            '- **שאלון המזכירה:** https://onerishon-demo.pages.dev/forms/mizug-bot.html',
            '- **שאלון השיווק:** https://onerishon-demo.pages.dev/forms/mizug-marketing.html', '',
-           'הוא ממלא בטלפון ולוחץ "שליחה בוואטסאפ", והתשובות מגיעות לאריאל (שלנו). אחרי שהתשובות מגיעות: מעדכנים את `bots/agency-bot/clients/mizug-yashir/client.js` (בחבילה `automation-agency/pending/mizug-yashir-bot.patch`) ואת `marketing-month-1.md`.', '']
+           'הוא ממלא בטלפון ולוחץ "שליחה בוואטסאפ", והתשובות מגיעות לאריאל (שלנו). אם התשובות ארוכות הן מתחלקות לכמה הודעות ("חלק 1 מתוך 3"), כי וואטסאפ לא פותח קישור ארוך מדי באייפון. נבדק 27/12: כל התשובות מגיעות, שום דבר לא נחתך. אחרי שהתשובות מגיעות: מעדכנים את `bots/agency-bot/clients/mizug-yashir/client.js` (בחבילה `automation-agency/pending/mizug-yashir-bot.patch`) ואת `marketing-month-1.md`.', '']
     for f in (BOT, MKT):
         out += [f'## {f["title"]}', '']
         n = 0
