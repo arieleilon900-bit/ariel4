@@ -4,54 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>שאלון להקמת הבוט</title>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>שאלון להקמת הבוט | A.E Automations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
 <style>
-/* Layout: one step per screen, sticky progress and nav; answers are sent as one WhatsApp message */
-:root{--bg:#f4f3ef;--fg:#1c2225;--muted:#5b656b;--line:#d8d5cd;--accent:#1f5e46;--accent-soft:#e3efe9;--card:#fff;--onaccent:#fff;--body:'Assistant',Arial,sans-serif;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181a;--fg:#e8ebec;--muted:#a3adb2;--line:#33393c;--accent:#5cc28f;--accent-soft:#1d3028;--card:#1d2427;--onaccent:#0f1513;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14181a;--fg:#e8ebec;--muted:#a3adb2;--line:#33393c;--accent:#5cc28f;--accent-soft:#1d3028;--card:#1d2427;--onaccent:#0f1513;color-scheme:dark}
+/* Layout: dark editorial look matching the A.E brand; one step per screen, hairline fields, gold as the single accent */
+:root{--bg:#0a1017;--bg2:#101a22;--ivory:#f1ece3;--muted:rgba(241,236,227,.66);--faint:rgba(241,236,227,.2);--gold:#c9a96a;--gold-soft:rgba(201,169,106,.1);--display:'Karantina','Arial Narrow',sans-serif;--body:'IBM Plex Sans Hebrew',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;}
-.page{max-width:620px;margin:0 auto;padding:20px 16px 110px;}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;}
-.brand{font-weight:800;font-size:15px;color:var(--accent);}
-.eta{font-size:14px;color:var(--muted);}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px;}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s;}
-h1{font-size:clamp(26px,6.5vw,34px);line-height:1.2;margin:0 0 6px;text-wrap:balance;}
-.lead{color:var(--muted);margin:0 0 20px;}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 16px;margin-bottom:14px;}
-.q{margin-top:16px;}
-.q>label,.q>.lab{display:block;font-weight:700;margin-bottom:2px;}
-.opt{font-weight:400;color:var(--muted);font-size:14px;margin-inline-start:6px;}
-.hint{font-size:15px;color:var(--muted);margin:0 0 6px;}
-input[type=text],input[type=tel],textarea{font:16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%;}
-textarea{min-height:92px;resize:vertical;}
-input[type=tel]{direction:ltr;text-align:right;}
-input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.pill:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
-.pills{display:grid;gap:8px;margin-top:6px;}
-.pill{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:11px 12px;cursor:pointer;}
-.pill input{accent-color:var(--accent);width:20px;height:20px;margin:0;flex:none;}
-.pill:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
-details{margin-top:8px;border-radius:8px;background:var(--accent-soft);padding:10px 12px;}
-summary{cursor:pointer;font-weight:700;color:var(--accent);}
-details ol{margin:8px 0 2px;padding-inline-start:22px;}
-details li{margin:4px 0;}
-.nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;}
-.nav .in{max-width:620px;margin:0 auto;display:flex;gap:10px;}
-button{font:700 18px var(--body);border-radius:8px;padding:13px 18px;cursor:pointer;border:0;}
-.next{flex:1;background:var(--accent);color:var(--onaccent);}
-.prev{background:transparent;color:var(--fg);border:1px solid var(--line);}
-.alt{width:100%;margin-top:10px;background:transparent;color:var(--fg);border:1px solid var(--line);font-size:16px;}
-.done .big{width:100%;background:var(--accent);color:var(--onaccent);}
-#msg{min-height:1.4em;margin-top:8px;font-size:15px;color:var(--muted);}
-.step{display:none}.step.on{display:block}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ivory);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 480px at 85% -8%,rgba(201,169,106,.11),transparent 70%),var(--bg)}
+.page{max-width:600px;margin:0 auto;padding:26px 22px 150px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--display);font-size:34px;line-height:1;letter-spacing:.04em;font-weight:700}
+.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--gold);direction:ltr}
+.count{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted);direction:ltr}
+.bar{height:1px;background:var(--faint);margin:20px 0 44px;position:relative}
+.bar i{position:absolute;inset-block:-1px;inset-inline-start:0;height:3px;width:0;background:var(--gold);transition:width .4s ease}
+.step{display:none}
+.step.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(60px,17vw,92px);line-height:.88;margin:0 0 14px;letter-spacing:.005em;text-wrap:balance;outline:none}
+.lead{color:var(--muted);margin:0 0 42px;max-width:46ch;font-weight:300}
+.q{margin-bottom:38px}
+.qn{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gold);direction:ltr;text-align:right;display:block;margin-bottom:6px}
+.lab{font-size:20px;font-weight:500;line-height:1.45;color:var(--ivory)}
+.opt{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin-inline-start:10px;vertical-align:middle;border:1px solid var(--faint);padding:1px 7px}
+.hint{font-size:15px;color:var(--muted);margin:4px 0 0;font-weight:300}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:14px;font:400 19px var(--body);color:var(--ivory);background:transparent;border:0;border-bottom:1px solid var(--faint);border-radius:0;padding:10px 0 12px;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input[type=tel]{direction:ltr;text-align:right}
+input::placeholder,textarea::placeholder{color:rgba(241,236,227,.3)}
+input[type=text]:focus,input[type=tel]:focus,textarea:focus{outline:0;border-bottom-color:var(--gold)}
+.opts{display:grid;gap:10px;margin-top:16px}
+.pill{display:flex;align-items:center;gap:14px;border:1px solid var(--faint);padding:15px 16px;cursor:pointer;transition:border-color .2s,background .2s;font-weight:400}
+.pill input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:18px;height:18px;border:1px solid rgba(241,236,227,.45);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+.pill input::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .15s}
+.pill input:checked{border-color:var(--gold)}
+.pill input:checked::after{transform:scale(1)}
+.pill:hover{border-color:rgba(241,236,227,.4)}
+.pill:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.pill:focus-within,button:focus-visible,summary:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+details{margin-top:18px;border-inline-start:2px solid var(--gold);padding:2px 16px}
+summary{cursor:pointer;color:var(--gold);font-size:15px;font-weight:500;list-style:none;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);margin-inline-end:10px}
+details[open] summary::before{content:"\2212"}
+details ol{margin:6px 0 10px;padding-inline-start:20px;color:var(--muted);font-size:16px;font-weight:300}
+details li{margin:6px 0}
+.nav{position:fixed;inset-inline:0;bottom:0;padding:34px 22px 20px;background:linear-gradient(to top,var(--bg) 62%,transparent)}
+.nav .in{max-width:600px;margin:0 auto;display:flex;gap:12px;align-items:stretch}
+button{font:600 17px var(--body);letter-spacing:.02em;cursor:pointer;border-radius:2px}
+.next,.big{flex:1;background:var(--gold);color:#0a1017;border:0;padding:16px 20px;transition:filter .2s,transform .1s}
+.next:hover,.big:hover{filter:brightness(1.08)}
+.next:active,.big:active{transform:translateY(1px)}
+.prev,.alt{background:transparent;color:var(--ivory);border:1px solid var(--faint);padding:16px 22px;transition:border-color .2s}
+.prev:hover,.alt:hover{border-color:rgba(241,236,227,.5)}
+.done .big{width:100%;display:block}
+.alt{width:100%;margin-top:12px;font-weight:400;font-size:16px}
+#msg{min-height:1.4em;margin-top:14px;font-size:15px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body>
 <div class="page" id="app">
-  <div class="top"><span class="brand">A.E Automations</span><span class="eta" id="eta"></span></div>
+  <div class="top"><div class="brand"><b>A.E</b><span>AUTOMATIONS</span></div><span class="count" id="count"></span></div>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="התקדמות"><i id="fill"></i></div>
   <div id="steps"></div>
   <p id="msg" aria-live="polite"></p>
@@ -106,18 +125,18 @@ button{font:700 18px var(--body);border-radius:8px;padding:13px 18px;cursor:poin
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   function render(){
-    var html = '';
+    var html = '', qn = 0;
     STEPS.forEach(function(s, i){
-      html += '<section class="step" data-i="'+i+'"><h1 tabindex="-1">'+esc(s.t)+'</h1><p class="lead">'+esc(s.lead)+'</p><div class="card">';
+      html += '<section class="step" data-i="'+i+'"><h1 tabindex="-1">'+esc(s.t)+'</h1><p class="lead">'+esc(s.lead)+'</p><div>';
       s.qs.forEach(function(q){
-        var opt = q.opt ? '<span class="opt">לא חובה</span>' : '';
-        html += '<div class="q" role="group" aria-labelledby="l-'+q.id+'"><div class="lab" id="l-'+q.id+'">'+esc(q.l)+opt+'</div>';
+        var opt = q.opt ? '<span class="opt">רשות</span>' : '';
+        qn++; html += '<div class="q" role="group" aria-labelledby="l-'+q.id+'"><span class="qn" aria-hidden="true">'+(qn<10?'0':'')+qn+'</span><div class="lab" id="l-'+q.id+'">'+esc(q.l)+opt+'</div>';
         if (q.h) html += '<p class="hint">'+esc(q.h)+'</p>';
         if (q.k === 'text') html += '<input type="text" id="'+q.id+'" aria-labelledby="l-'+q.id+'">';
         if (q.k === 'tel') html += '<input type="tel" id="'+q.id+'" inputmode="tel" aria-labelledby="l-'+q.id+'">';
         if (q.k === 'area') html += '<textarea id="'+q.id+'" aria-labelledby="l-'+q.id+'"></textarea>';
         if (q.k === 'radio') {
-          html += '<div class="pills">';
+          html += '<div class="opts">';
           q.o.forEach(function(o){ html += '<label class="pill"><input type="radio" name="'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'; });
           html += '</div>';
         }
@@ -130,7 +149,7 @@ button{font:700 18px var(--body);border-radius:8px;padding:13px 18px;cursor:poin
       });
       html += '</div></section>';
     });
-    html += '<section class="step done" data-i="'+STEPS.length+'"><h1 tabindex="-1">מוכן לשליחה</h1><p class="lead">לחיצה אחת פותחת וואטסאפ עם כל התשובות. רק צריך ללחוץ שלח.</p><div class="card" style="padding-top:16px"><button type="button" class="big" id="send">שליחת התשובות בוואטסאפ</button><button type="button" class="alt" id="copy">העתקת התשובות</button></div></section>';
+    html += '<section class="step done" data-i="'+STEPS.length+'"><h1 tabindex="-1">מוכן.</h1><p class="lead">לחיצה אחת פותחת וואטסאפ עם כל התשובות שמילאת. נשאר רק ללחוץ שלח.</p><div><button type="button" class="big" id="send">שליחת התשובות בוואטסאפ</button><button type="button" class="alt" id="copy">העתקת התשובות</button></div></section>';
     wrap.innerHTML = html;
     // restore saved answers
     STEPS.forEach(function(s){ s.qs.forEach(function(q){
@@ -163,10 +182,10 @@ button{font:700 18px var(--body);border-radius:8px;padding:13px 18px;cursor:poin
     for (var k = 0; k < secs.length; k++) secs[k].classList.toggle('on', k === i);
     var last = i === STEPS.length;
     document.getElementById('fill').style.width = Math.round(i / STEPS.length * 100) + '%';
-    document.getElementById('prev').style.visibility = i === 0 ? 'hidden' : 'visible';
+    document.getElementById('prev').style.display = i === 0 ? 'none' : '';
     document.getElementById('next').style.display = last ? 'none' : '';
     var left = 0; for (var j = i; j < STEPS.length; j++) left += STEPS[j].min;
-    document.getElementById('eta').textContent = last ? 'סיימת' : 'נשארו בערך ' + left + ' דקות';
+    document.getElementById('count').textContent = last ? 'סיימת' : '0' + (i + 1) + ' / 0' + STEPS.length + '  ·  עוד ' + left + ' דק׳';
     var h = secs[i].querySelector('h1'); if (h) { window.scrollTo(0, 0); h.focus({preventScroll:true}); }
   }
 
