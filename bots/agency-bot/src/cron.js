@@ -1,11 +1,11 @@
 // משימות מתוזמנות: כל 15 דקות (תזכורות, מעקבים, ביקורות, קבלות), וכל יום ראשון (דוח שבועי).
-import { BUSINESS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
+import { BUSINESS, CAMPAIGNS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
 import { salesFollowups } from './sales.js';
 import { ilParts, ilTime, nowIso, whenLabel, displayPhone, wazeLink } from './util.js';
-import { customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
+import { aiRespond, customerLang, flushDueSummaries, logEvent, sendToCustomer, sendToOwner } from './handler.js';
 import { fetchNewDocuments } from './yesh.js';
 import { deliverReceipt } from './receipts.js';
-import { customerHours, restNow } from './hours.js';
+import { customerHours, restNow, silentRest } from './hours.js';
 import { runNudges } from './nudges.js';
 import { upsertLead } from './sheets.js';
 import { tableLink } from './table.js';
@@ -33,6 +33,8 @@ export async function runEvery15(env, now = new Date()) {
     await step('cleanup', cleanup);
     return;
   }
+  // שבת שקטה: בשבת ובחג לא רץ כלום (לא סיכומים, לא תזכורות, לא הודעות). הכל ממשיך במוצאי שבת
+  if (silentRest(now)) return;
   await step('summaries', flushDueSummaries);
   await step('appointments', appointmentReminders);
   await step('agenda', ownerAgenda);
@@ -47,6 +49,8 @@ export async function runEvery15(env, now = new Date()) {
   await step('reviews', reviews);
   await step('referrals', referrals);
   await step('yearly', yearly);
+  await step('campaigns', campaigns);
+  await step('after shabbat', resumeAfterRest);
 }
 
 // הודעה לחנן שלא נשלחה (UltraMsg לא מחובר, תקלה ברשת): מנסים שוב כל 15 דקות, עד 12 שעות
@@ -226,6 +230,38 @@ async function invoices(env, now) {
   }
 }
 
+// קמפיין עונתי (למשל ניקוי מזגן באביב): מהיום שנקבע ולמשך days ימים, כל לקוח שעבד איתנו בתקופה האחרונה
+// מקבל הודעה אחת (תבנית מאושרת, עם כפתור הסרה). לא מי שביקש הסרה, לא אנשי קשר, ולא מי שיש לו עבודה פתוחה.
+// עד 25 הודעות בכל רבע שעה, כדי לא להציף את בעל העסק בתשובות בבת אחת
+export function campaignActive(c, now = new Date()) {
+  const p = ilParts(now);
+  const start = Date.UTC(p.y, c.month - 1, c.day);
+  const today = Date.UTC(p.y, p.m - 1, p.d);
+  return today >= start && today < start + (c.days || 14) * 86400000;
+}
+async function campaigns(env, now) {
+  for (const c of CAMPAIGNS) {
+    if (!c.key || !c.template || !campaignActive(c, now)) continue;
+    const type = `campaign:${c.key}:${ilParts(now).y}`;
+    const since = new Date(now.getTime() - (c.lookbackDays || 730) * 86400000).toISOString();
+    // מי מקבל: לקוחות שהבוט סגר איתם עבודה בתקופה, ולקוחות עבר שבעל העסק הכניס (past_customer: ייבוא או כרטיסי איש קשר).
+    // לקוח עבר מקבל גם אם הוא איש קשר שמור: כשהוא עונה, הבוט שותק ובעל העסק עונה לו בעצמו
+    const rows = (await env.DB.prepare(`SELECT cu.phone FROM customers cu
+      WHERE COALESCE(cu.opted_out, 0) = 0 AND COALESCE(cu.blocked, 0) = 0
+      AND (EXISTS (SELECT 1 FROM events p WHERE p.phone = cu.phone AND p.type = 'past_customer')
+        OR (COALESCE(cu.known, 0) = 0 AND EXISTS (SELECT 1 FROM jobs j WHERE j.phone = cu.phone AND j.status = 'done' AND j.done_at >= ?)))
+      AND NOT EXISTS (SELECT 1 FROM jobs o WHERE o.phone = cu.phone AND o.status = 'open')
+      AND NOT EXISTS (SELECT 1 FROM events e WHERE e.phone = cu.phone AND e.type = ?)
+      ORDER BY cu.phone LIMIT 25`).bind(since, type).all()).results;
+    for (const r of rows) {
+      const res = await sendToCustomer(env, r.phone, c.text, { name: c.template }, now);
+      // נרשם גם כשנכשל: לא מנסים שוב ושוב את אותו מספר
+      await logEvent(env, type, r.phone, now);
+      if (res.ok) await logEvent(env, 'campaign', r.phone, now);
+    }
+  }
+}
+
 export async function weeklyReport(env, now = new Date()) {
   setWindowAlwaysOpen(isUltra(env));
   const since = new Date(now.getTime() - 7 * 86400000).toISOString();
@@ -238,6 +274,7 @@ export async function weeklyReport(env, now = new Date()) {
     '',
     `פניות חדשות: ${c('lead')}`,
     `הועברו אליך: ${c('handoff') + c('urgent')} (מתוכן דחופות: ${c('urgent')})`,
+    FEATURES.booking ? `ביקורים שהבוט קבע לבד: ${c('booked')}` : null,
     `עבודות שהסתיימו: ${done?.n || 0}`,
     FEATURES.receipts ? `קבלות שנשלחו: ${c('invoice')}` : null,
     '',
@@ -248,6 +285,7 @@ export async function weeklyReport(env, now = new Date()) {
     `בקשות ביקורת: ${c('review')}`,
     `בקשות המלצה: ${c('referral')}`,
     `תזכורות שנתיות: ${c('yearly')}`,
+    c('campaign') ? `הודעות עונתיות ללקוחות קודמים: ${c('campaign')}` : null,
     `הודעות קוליות שתומללו: ${c('voice')}`,
     `תזכורות ללקוחות שהפסיקו לענות: ${c('customer_nudge')}`,
     `פניות חלקיות שהועברו אליך: ${c('partial')}`,
@@ -260,3 +298,24 @@ export async function weeklyReport(env, now = new Date()) {
 }
 
 export { displayPhone };
+
+// שבת שקטה: במוצאי שבת (ובשעות שמותר לכתוב ללקוחות) הבוט עונה לכל מי שכתב בשבת או בחג ועוד לא קיבל תשובה
+export async function resumeAfterRest(env, now) {
+  if (!(BUSINESS.shabbat?.enabled && BUSINESS.shabbat?.silent) || restNow(now)) return;
+  const since = new Date(now.getTime() - 60 * 3600000).toISOString();
+  const convs = (await env.DB.prepare(
+    `SELECT c.* FROM conversations c WHERE c.state IN ('bot','handoff') AND c.updated_at >= ?
+       AND NOT (c.state = 'handoff' AND c.owner_replied_at IS NOT NULL)
+       AND (SELECT MAX(id) FROM messages WHERE conv_id = c.id AND role = 'user')
+         > COALESCE((SELECT MAX(id) FROM messages WHERE conv_id = c.id AND role = 'assistant'), 0)
+     ORDER BY c.updated_at LIMIT 20`,
+  ).bind(since).all()).results;
+  for (const conv of convs) {
+    const last = await env.DB.prepare("SELECT id, text, created_at FROM messages WHERE conv_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1").bind(conv.id).first();
+    // רק הודעות שנכתבו בזמן המנוחה (תשובה שנכשלה באמצע השבוע לא נשלחת פתאום מכאן)
+    if (!last || !restNow(new Date(last.created_at))) continue;
+    const customer = await env.DB.prepare('SELECT * FROM customers WHERE phone = ?').bind(conv.phone).first();
+    if (customer?.blocked || customer?.known) continue;
+    await aiRespond(env, { conv, phone: conv.phone, customer, contactName: customer?.name || '', myId: last.id, content: { text: last.text }, now });
+  }
+}

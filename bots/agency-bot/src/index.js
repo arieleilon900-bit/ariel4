@@ -2,8 +2,9 @@
 // GET /webhook  ← אימות של Meta בזמן החיבור
 // POST /webhook ← הודעות נכנסות מוואטסאפ
 // cron          ← תזכורות, מעקבים ודוח שבועי
-import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts } from './handler.js';
+import { flushDueSummaries, handleFailedStatus, handleInbound, handleOwnerEcho, importKnownContacts, importPastCustomers, parsePastList } from './handler.js';
 import { runEvery15, weeklyReport } from './cron.js';
+import { silentRest } from './hours.js';
 import { ensureUltraWebhook, runSetup } from './setup.js';
 import { is360, isDual, isUltra, verifySignature } from './whatsapp.js';
 import { ultraToMeta } from './ultramsg.js';
@@ -90,6 +91,14 @@ export default {
       return new Response(await demoConversation(env), { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
 
+    // לקוחות עבר: רשימת מספרים (שורה לכל לקוח, אפשר עם שם) ← יקבלו את ההודעות העונתיות. רק עם מילת הסוד
+    if (url.pathname === '/admin/import-past' && request.method === 'POST') {
+      const key = (url.searchParams.get('key') || '').trim();
+      if (!env.WA_VERIFY_TOKEN || !safeEqual(key, String(env.WA_VERIFY_TOKEN).trim())) return new Response('forbidden', { status: 403 });
+      const r = await importPastCustomers(env, parsePastList(await request.text()));
+      return Response.json(r);
+    }
+
     // הגדרה ובדיקה אוטומטית (רק עם מילת הסוד)
     if (url.pathname === '/admin/setup' && request.method === 'GET') {
       const key = url.searchParams.get('key') || '';
@@ -165,7 +174,7 @@ export default {
     const now = new Date(event.scheduledTime || Date.now());
     setWindowAlwaysOpen(isUltra(env));
     // כל דקה: רק הסיכומים לבעל העסק שהגיע הזמן שלהם (הלקוח סיים לכתוב)
-    if (event.cron === '* * * * *') { ctx.waitUntil(flushDueSummaries(env, now)); return; }
+    if (event.cron === '* * * * *') { if (!silentRest(now)) ctx.waitUntil(flushDueSummaries(env, now)); return; }
     if (env.WORKER_URL) ctx.waitUntil(ensureUltraWebhook(env, env.WORKER_URL).catch((e) => console.error('ultramsg wiring', e)));
     if (event.cron === '0 6 * * SUN') ctx.waitUntil(SALES.prompt ? salesWeeklyReport(env, now) : weeklyReport(env, now));
     else ctx.waitUntil(runEvery15(env, now));

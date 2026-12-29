@@ -30,7 +30,7 @@ export function usageOf(u = {}) {
   return { input, write, read, output, usd };
 }
 
-export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false }) {
+export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, slots = null }) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: AI_TIMEOUT_MS, maxRetries: 0 });
   const messages = [];
   for (const m of history) {
@@ -54,7 +54,7 @@ export async function runTurn(env, { history, image = null, now = new Date(), re
       max_tokens: 8000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff })),
+      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff, slots })),
       messages,
       // שיחת קבלת פנייה קצרה: חשיבה קלה מספיקה, ועונה מהר יותר
       output_config: { effort: env.CLAUDE_EFFORT || 'low', format: { type: 'json_schema', schema: SCHEMA } },

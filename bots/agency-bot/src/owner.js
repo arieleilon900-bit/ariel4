@@ -8,6 +8,7 @@ import { tableLink } from './table.js';
 import { deliverReceipt } from './receipts.js';
 import { addAppointment, calendarConfigured, removeAppointment } from './gcal.js';
 import * as wa from './whatsapp.js';
+import { bookingOn, freeSlots, parseDayWord, setDayBlocked, blockedDays } from './booking.js';
 
 const HELP_TEXT = `הכי פשוט: עונים (החלקה ימינה) על ההודעה שקיבלת על הלקוח, וכותבים רק את הפקודה. בלי טלפון.
 טקסט רגיל בתשובה כזו נשלח ללקוח כמו שהוא.
@@ -30,14 +31,14 @@ __LEARN_EXAMPLE__ ← הבוט יודע את זה מעכשיו ועונה ככה
 סטטוס ← מה קורה עכשיו: פניות היום, מחכים לך, הבוט פועל או בהפסקה
 עצור בוט ← הבוט מפסיק לענות ללקוחות, והכל מגיע ישר אליך
 הפעל בוט ← הבוט חוזר לעבוד
-עזרה ← הרשימה הזו
+__BOOKING_LINES__עזרה ← הרשימה הזו
 
 אפשר גם בלי לענות על הודעה: כותבים את הטלפון אחרי הפקודה. למשל: סיום 0541234567`;
-export const helpText = () => HELP_TEXT.replace('__LEARN_EXAMPLE__', BUSINESS.learnExample).replace('__RECEIPT_LINE__', FEATURES.receipts ? 'קבלה ← מעבירים לבוט את ה-PDF מיש חשבונית (בתשובה על הלקוח, או עם הטלפון שלו בכיתוב)\n' : '');
+export const helpText = () => HELP_TEXT.replace('__LEARN_EXAMPLE__', BUSINESS.learnExample).replace('__BOOKING_LINES__', FEATURES.booking ? 'סגור מחר / סגור 30/12 ← הבוט לא יקבע ביקורים ביום הזה\nפתח 30/12 ← פותח שוב את היום\nיומן ← השעות הפנויות שהבוט מציע ללקוחות\n' : '').replace('__RECEIPT_LINE__', FEATURES.receipts ? 'קבלה ← מעבירים לבוט את ה-PDF מיש חשבונית (בתשובה על הלקוח, או עם הטלפון שלו בכיתוב)\n' : '');
 
 const PHONE = String.raw`(\+?\d[\d\-]{7,15})`;
 // מילים שפותחות פקודה: טקסט שמתחיל בהן לא נשלח ללקוח גם אם לא הבנו אותו
-const COMMAND_START = /^(בדרך|תור|סיום|ביטול|טופל|קבלה|תמונות|בוט|חסום|שקט|לא רלוונטי|דוח|עזרה)(\s|$)/;
+const COMMAND_START = /^(סגור|פתח|יומן|בדרך|תור|סיום|ביטול|טופל|קבלה|תמונות|בוט|חסום|שקט|לא רלוונטי|דוח|עזרה)(\s|$)/;
 const ACK_WORDS = /^(קיבלתי|תודה|רבה|אוקי|אוקיי|אוק|סבבה|בסדר|מעולה|יופי|אחלה|טוב|ok|okay|thanks|thx|כן|לא)$/i;
 // אישור קצר ("סבבה תודה", "👍👍"): לא פקודה ולא הודעה ללקוח
 function isAck(t) {
@@ -62,6 +63,8 @@ export function parseCommand(text) {
   if (/^דוח$/.test(t)) return { cmd: 'report' };
   if (/^(טבלה|טבלת לקוחות|לקוחות)$/.test(t)) return { cmd: 'table' };
   if (/^סטטוס$/.test(t)) return { cmd: 'status' };
+  if (/^(יומן|שעות פנויות)$/.test(t)) return { cmd: 'slots' };
+  if ((m0 = t.match(/^(סגור|פתח)(?: את)? (היום|מחר|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?)$/))) return { cmd: m0[1] === 'סגור' ? 'closeDay' : 'openDay', day: m0[2] };
   if ((m0 = String(text || '').trim().match(/^(?:למד|תלמד)[:\s]+([\s\S]{3,})$/))) return { cmd: 'learn', fact: m0[1].trim() };
   if (/^(מה למדת|מה אתה יודע|רשימה)$/.test(t)) return { cmd: 'knowledge' };
   if ((m0 = t.match(/^שכח (\d{1,3})$/))) return { cmd: 'forget', n: +m0[1] };
@@ -200,7 +203,7 @@ export async function handleOwnerCommand(env, text, now = new Date(), msg = null
     return sendToOwner(env, `לא הבנתי את "${t.slice(0, 40)}". אם זו פקודה, כתוב "עזרה" לרשימה. אם זו הודעה ללקוח, כתוב משפט מלא.`, now, quoted);
   }
 
-  const needsPhone = !['help', 'report', 'table', 'unknown', 'status', 'pause', 'resume', 'learn', 'knowledge', 'forget'].includes(c.cmd);
+  const needsPhone = !['help', 'report', 'table', 'unknown', 'status', 'pause', 'resume', 'learn', 'knowledge', 'forget', 'slots', 'closeDay', 'openDay'].includes(c.cmd);
   if (needsPhone && c.phone == null) {
     if (!quoted) return sendToOwner(env, 'על איזה לקוח? ענה (החלקה ימינה) על ההודעה שקיבלת עליו, או כתוב גם את הטלפון. למשל: סיום 0541234567', now);
     c.phone = quoted;
@@ -213,6 +216,28 @@ export async function handleOwnerCommand(env, text, now = new Date(), msg = null
 
     case 'report':
       return weeklyReport(env, now);
+
+    case 'closeDay':
+    case 'openDay': {
+      if (!bookingOn()) return sendToOwner(env, 'קביעת ביקורים דרך הבוט כבויה אצלך.', now);
+      const key = parseDayWord(c.day, now);
+      if (!key) return sendToOwner(env, 'לא הבנתי את התאריך. כתוב למשל: סגור מחר / סגור 30/12', now);
+      await setDayBlocked(env, key, c.cmd === 'closeDay', now);
+      const [y, mo, d] = key.split('-');
+      return sendToOwner(env, c.cmd === 'closeDay'
+        ? `✓ סגרתי את ${+d}/${+mo}. הבוט לא יציע ביקורים ביום הזה. ביקורים שכבר נקבעו נשארים (לביטול: ביטול בתשובה על הלקוח).`
+        : `✓ פתחתי את ${+d}/${+mo}. הבוט יציע שוב שעות ביום הזה.`, now);
+    }
+
+    case 'slots': {
+      if (!bookingOn()) return sendToOwner(env, 'קביעת ביקורים דרך הבוט כבויה אצלך.', now);
+      const list = await freeSlots(env, now, { limit: 12 });
+      const closed = (await blockedDays(env)).map((k) => { const [, mo, d] = k.split('-'); return `${+d}/${+mo}`; });
+      return sendToOwner(env, [
+        list.length ? `השעות הפנויות שהבוט מציע עכשיו:\n${list.map((x) => `• ${x.label}`).join('\n')}` : 'אין כרגע שעות פנויות. הבוט מעביר לך פניות בלי לקבוע.',
+        closed.length ? `ימים סגורים: ${closed.join(', ')}` : '',
+      ].filter(Boolean).join('\n\n'), now);
+    }
 
     case 'table': {
       const link = await tableLink(env);

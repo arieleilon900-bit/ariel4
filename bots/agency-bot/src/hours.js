@@ -3,6 +3,12 @@ import { BUSINESS } from './config.js';
 import { ilParts, isHoliday, isShabbat } from './util.js';
 
 // יום מנוחה: שבת (לפי השקיעה אם חנן שומר שבת, אחרת כל יום שבת), וחגים
+// שבת שקטה (shabbat.silent): בעל העסק לא רוצה שום פעילות בשבת ובחג. הבוט לא עונה, לא מסמן נקרא ולא שולח כלום,
+// ובמוצאי שבת עונה לכל מי שכתב (cron: resumeAfterRest)
+export function silentRest(now = new Date()) {
+  return !!(BUSINESS.shabbat?.enabled && BUSINESS.shabbat?.silent) && restNow(now);
+}
+
 export function restNow(now = new Date()) {
   if (isHoliday(BUSINESS.holidays, now)) return true;
   return BUSINESS.shabbat?.enabled ? isShabbat(now) : ilParts(now).dow === 6;

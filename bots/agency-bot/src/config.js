@@ -8,7 +8,12 @@ export const FEATURES = {
   receipts: false,
   missedCalls: false,           // שיחה שלא נענתה ← הודעה בוואטסאפ (צריך ספק טלפוניה ו-MISSED_CALL_KEY)
   missedCallNotifyOwner: true,  // בעל העסק מקבל הודעה קצרה על כל שיחה שלא נענתה
+  booking: false,               // הבוט קובע ביקור בעצמו מתוך השעות הפנויות (business.booking), במקום רק להעביר
+  reminderButtons: false,       // כפתורים "מאשר" / "צריך לשנות" בתזכורת יום לפני (תמיד דולק כשהקביעה האוטומטית דולקת)
 };
+// קמפיינים עונתיים ללקוחות קודמים (למשל ניקוי מזגן באביב). כל לקוח מגדיר ב-client.js:
+// campaigns: [{ key, month, day, days, lookbackDays, template, text }]. ריק = אין
+export const CAMPAIGNS = [];
 const DEFAULT_FEATURES = { ...FEATURES };
 // בוט מכירות (רק ללקוח שמגדיר sales ב-client.js, כמו oneh-rishon-sales): במקום קבלת פנייה של לקוח,
 // שיחת מכירה לבעלי מקצוע לפי הנחיה קבועה. ריק = בוט רגיל
@@ -140,7 +145,7 @@ function defaultTemplates(b) {
   return [
     { name: 'owner_alert_v1', category: 'UTILITY', body: 'יש עדכון חדש מהבוט של העסק:\n{{1}}\nכדי לקבל הודעות מלאות ותמונות, לחץ על "קיבלתי".', examples: ['פנייה חדשה | שם: דני | טלפון: 054-1234567 | פנייה: בדיקה'], quickReplies: ['קיבלתי'] },
     { name: 'followup_v1', category: 'UTILITY', body: `היי, רציתי לבדוק אם עדיין צריך עזרה? ${o} זמין, אפשר לכתוב כאן.` },
-    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'] },
+    { name: 'appt_reminder_v1', category: 'UTILITY', body: `תזכורת: ${sn} מגיע אליך {{1}} לכתובת {{2}}. אם משהו השתנה, אפשר לכתוב כאן.`, examples: ['מחר ב-14:30', 'הרצל 5 חולון'], ...(FEATURES.booking || FEATURES.reminderButtons ? { quickReplies: ['מאשר', 'צריך לשנות'] } : {}) },
     { name: 'appt_today_v1', category: 'UTILITY', body: `${sn} מגיע אליך היום ב-{{1}}. נתראה!`, examples: ['14:30'] },
     { name: 'on_the_way_v1', category: 'UTILITY', body: `${sn} בדרך אליך. זמן הגעה משוער: כ-{{1}} דקות.`, examples: ['20'] },
     { name: 'invoice_v1', category: 'UTILITY', body: `מצורפת הקבלה על העבודה. תודה שבחרת ב${sn}!`, documentHeader: true },
@@ -156,7 +161,7 @@ function defaultTemplates(b) {
 const DEFAULT_BUSINESS = {
   name: '', shortName: '', ownerName: '', ownerGender: 'male', trade: 'בעל מקצוע', issueLabel: 'תקלה', needsAddress: true, competitor: 'מישהו אחר',
   services: [], areas: 'כל הארץ', outOfAreaMessage: '', botGender: 'male',
-  shabbat: { enabled: false, message: 'בעל העסק שומר שבת ויחזור אליך במוצאי שבת. אסוף את הפרטים כרגיל.' },
+  shabbat: { enabled: false, silent: false, message: 'בעל העסק שומר שבת ויחזור אליך במוצאי שבת. אסוף את הפרטים כרגיל.' },
   // עד שבעל העסק עונה בטופס: כל יום 07:00-22:00. דחוף מגיע אליו מיד גם בלילה
   hours: { days: [0, 1, 2, 3, 4, 5, 6], from: '07:00', to: '22:00' }, holidays: [], afterHoursMessage: 'נחזור אליך {next}', priceGuidance: null,
   intake: {
@@ -185,12 +190,14 @@ export function applyClient(client = {}) {
   for (const k of Object.keys(client.messages || {})) CUSTOM_MESSAGES.add(k);
   Object.assign(TIMING, DEFAULT_TIMING, client.timing || {});
   Object.assign(FEATURES, DEFAULT_FEATURES, client.features || {});
+  CAMPAIGNS.splice(0, CAMPAIGNS.length, ...(client.sales ? [] : (client.campaigns || [])));
   for (const k of Object.keys(SALES)) delete SALES[k];
   Object.assign(SALES, client.sales || {});
   // בוט מכירות: רק התבניות שלו (בלי תזכורות תור, ביקורות וכו' של בעל מקצוע)
   const defs = client.sales ? (client.sales.templates || [])
     : defaultTemplates(BUSINESS).filter((d) => !d.onlyIf || FEATURES[d.onlyIf])
-      .map(({ onlyIf, ...d }) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d));
+      .map(({ onlyIf, ...d }) => (client.templates?.[d.name] ? { ...d, body: client.templates[d.name] } : d))
+      .concat(CAMPAIGNS.map((c) => ({ name: c.template, category: 'MARKETING', body: c.text, quickReplies: c.quickReplies || ['אני רוצה לקבוע', 'הסר'] })));
   TEMPLATE_DEFS.splice(0, TEMPLATE_DEFS.length, ...defs);
 }
 

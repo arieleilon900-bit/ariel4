@@ -1,13 +1,14 @@
 // טיפול בהודעה נכנסת מלקוח, ובהודעות שחנן שולח מהאפליקציה (Coexistence).
 import { runTurn } from './ai.js';
-import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
+import { bookingOn, bookSlot, freeSlots, slotLabel } from './booking.js';
+import { BUSINESS, CAMPAIGNS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
 import { salesRespond } from './sales.js';
 import { upsertLead } from './sheets.js';
 import { displayPhone, ilDateTimeLabel, inServiceWindow, nowIso, wazeLink, addHours } from './util.js';
 import * as wa from './whatsapp.js';
 import { handleOwnerCommand } from './owner.js';
 import { tableLink } from './table.js';
-import { ownerHours } from './hours.js';
+import { ownerHours, silentRest } from './hours.js';
 import { ownerByEmail, sendOwnerEmail } from './email.js';
 
 const CONV_IDLE_HOURS = 72; // שיחה שלא זזה 3 ימים נחשבת סגורה, והודעה חדשה פותחת שיחה חדשה
@@ -251,6 +252,13 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
     const ownerText = msg.text?.body || msg.button?.text || msg.interactive?.button_reply?.title || '';
     await env.DB.prepare("INSERT INTO messages (conv_id, role, text, wa_id, created_at) VALUES (0, 'owner', ?, ?, ?)").bind(ownerText || `[${msg.type}]`, msg.id, nowIso(now)).run();
     if (phone === env.OWNER_PHONE) await flushOwnerOutbox(env, now);
+    // בעל העסק שולח לבוט כרטיסי איש קשר של לקוחות: הם נכנסים כלקוחות עבר ויקבלו את ההודעות העונתיות
+    if (msg.type === 'contacts' && CAMPAIGNS.length) {
+      const entries = (msg.contacts || []).flatMap((c) => (c.phones || []).map((p) => ({ phone: p.wa_id || p.phone, name: c.name?.formatted_name || '' })));
+      const r = await importPastCustomers(env, entries, now);
+      await sendToOwner(env, `📇 הוספתי ${r.added} לקוחות עבר${r.already ? ` (${r.already} כבר היו)` : ''}${r.bad ? `, ${r.bad} מספרים לא תקינים` : ''}. הם יקבלו את ההודעות העונתיות, עם כפתור הסרה.`, now);
+      return;
+    }
     await handleOwnerCommand(env, ownerText, now, msg, phone);
     return;
   }
@@ -271,12 +279,12 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
     await env.DB.prepare("INSERT INTO messages (conv_id, role, text, wa_id, created_at) VALUES (0, 'user', ?, ?, ?)").bind(optText, msg.id, nowIso(now)).run();
     await env.DB.prepare('UPDATE customers SET opted_out = 1 WHERE phone = ?').bind(phone).run();
     await env.DB.prepare("UPDATE conversations SET state = 'closed', followup_sent = 1 WHERE phone = ? AND state IN ('bot','handoff')").bind(phone).run();
-    await wa.sendText(env, phone, tmsg(await customerLang(env, phone), 'optedOut'));
+    if (!silentRest(now)) await wa.sendText(env, phone, tmsg(await customerLang(env, phone), 'optedOut'));
     await logEvent(env, 'opt_out', phone, now);
     return;
   }
 
-  wa.markRead(env, msg.id).catch(() => {});
+  if (!silentRest(now)) wa.markRead(env, msg.id).catch(() => {});
   const content = await extractContent(env, msg);
   if (content.voice) await logEvent(env, 'voice', phone, now);
 
@@ -294,6 +302,9 @@ export async function handleInbound(env, msg, contactName, now = new Date()) {
   }
   await env.DB.prepare('UPDATE conversations SET updated_at = ?, location = COALESCE(?, location) WHERE id = ?')
     .bind(nowIso(now), content.location || null, conv.id).run();
+
+  // שבת שקטה: ההודעה נשמרת, ובמוצאי שבת הבוט עונה עליה (cron). בינתיים לא עונים ולא שולחים לבעל העסק כלום
+  if (silentRest(now)) { await logEvent(env, 'shabbat_held', phone, now); return; }
 
   // אחרי ההעברה לחנן:
   // - חנן עוד לא ענה: הבוט ממשיך לדבר עם הלקוח (ממשיך למטה), ושולח לחנן רק עדכון כשיש משהו חדש וחשוב
@@ -351,7 +362,12 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '', 
   const history = (await env.DB.prepare("SELECT role, text FROM messages WHERE conv_id = ? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 30").bind(conv.id).all()).results.reverse();
   const returning = customer && customer.jobs_count > 0 ? customer : null;
   const knowledge = (await env.DB.prepare('SELECT text FROM knowledge ORDER BY id').all()).results.map((r) => r.text);
-  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff });
+  // קביעת ביקורים: ה-AI רואה את השעות הפנויות ומציע אותן כשהפרטים נאספו
+  let slots = null;
+  if (bookingOn() && !afterHandoff) {
+    try { slots = await freeSlots(env, now); } catch (e) { console.error('free slots', e); slots = []; }
+  }
+  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff, slots });
   if (result.failed) await reportAiFailure(env, phone, result.summary_for_owner, now);
 
   // בזמן שה-AI חשב, הלקוח כתב עוד הודעה: היא תקבל תשובה על הכל ביחד
@@ -398,6 +414,31 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '', 
     await env.DB.prepare('UPDATE customers SET opted_out = 0 WHERE phone = ?').bind(phone).run();
   }
 
+  // הלקוח בחר שעה: קובעים את הביקור לפני שהאישור נשלח לו
+  let booked = null;
+  if (slots && result.booked_slot && result.category === 'service' && !result.urgent && !result.customer_done) {
+    const pick = slots.find((x) => x.id === result.booked_slot);
+    if (pick) {
+      await env.DB.prepare('UPDATE conversations SET issue = COALESCE(NULLIF(?, \'\'), issue), address = COALESCE(NULLIF(?, \'\'), address) WHERE id = ?').bind(result.issue, result.address, conv.id).run();
+      const fresh = await env.DB.prepare('SELECT * FROM conversations WHERE id = ?').bind(conv.id).first();
+      booked = await bookSlot(env, { phone, conv: fresh, slotAt: pick.at, now });
+      if (booked.ok) {
+        await logEvent(env, 'booked', phone, now);
+        result.ready_for_handoff = true;
+        result.summary_for_owner = `📅 ביקור נקבע דרך הבוט: ${slotLabel(booked.at, now)}.${booked.calNote} הלקוח יקבל תזכורת יום לפני.${result.summary_for_owner ? `\n${result.summary_for_owner}` : ''}`;
+      } else {
+        // מישהו אחר תפס את השעה בינתיים: מציעים שתיים אחרות, ולא מעבירים עדיין
+        const again = (await freeSlots(env, now)).slice(0, 2);
+        result.ready_for_handoff = false;
+        result.reply = again.length === 2
+          ? `אוי, השעה הזו נתפסה הרגע. יש לי ${again[0].label} או ${again[1].label}, מה מתאים לך?`
+          : again.length === 1 ? `אוי, השעה הזו נתפסה הרגע. יש לי ${again[0].label}, מתאים לך?`
+            : `אוי, השעה הזו נתפסה הרגע. אני מעביר ל${BUSINESS.ownerName} והוא יחזור אליך לתאם.`;
+        if (!again.length) result.ready_for_handoff = true;
+      }
+    }
+  }
+
   if (result.reply) {
     // נשמר רק אם נשלח: אחרת ה-cron רואה שהלקוח לא קיבל תשובה ומעביר לחנן
     const sentReply = await wa.sendText(env, phone, result.reply);
@@ -439,6 +480,8 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '', 
     // דחוף: מיד
     await scheduleSummary(env, conv.id, { kind: 'new', note: result.summary_for_owner }, now);
     if (result.urgent) await flushSummary(env, conv.id, now, { urgent_reason: result.urgent_reason });
+    // ביקור כבר נקבע: אין לבעל העסק מה לעשות, אז בלי תזכורות "לא חזרת ללקוח"
+    if (booked?.ok) await env.DB.prepare('UPDATE conversations SET owner_nudges = 2 WHERE id = ?').bind(conv.id).run();
   }
 }
 
@@ -667,4 +710,41 @@ export async function importKnownContacts(env, value, now = new Date()) {
     await env.DB.prepare('INSERT INTO customers (phone, first_seen, known) VALUES (?, ?, 1) ON CONFLICT(phone) DO UPDATE SET known = 1').bind(p, nowIso(now)).run();
   }
   return phones.size;
+}
+
+// לקוחות עבר: מספרים שבעל העסק מכניס (רשימה ב-/admin/import-past, או כרטיסי איש קשר שהוא שולח לבוט בוואטסאפ).
+// הם מקבלים את ההודעות העונתיות (campaigns). מספר ישראלי בכל צורה: 050-1234567, 972501234567, +972 50...
+export function normalizeIlPhone(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '972' + d.slice(1);
+  return /^9725\d{8}$/.test(d) ? d : null;
+}
+
+export async function importPastCustomers(env, entries, now = new Date()) {
+  let added = 0, already = 0, bad = 0;
+  const seen = new Set();
+  for (const e of entries) {
+    const phone = normalizeIlPhone(e.phone);
+    if (!phone || phone === env.OWNER_PHONE || phone === env.ADMIN_PHONE) { bad++; continue; }
+    if (seen.has(phone)) continue;
+    seen.add(phone);
+    await env.DB.prepare('INSERT INTO customers (phone, name, first_seen) VALUES (?, ?, ?) ON CONFLICT(phone) DO UPDATE SET name = COALESCE(customers.name, excluded.name)')
+      .bind(phone, (e.name || '').trim().slice(0, 60) || null, nowIso(now)).run();
+    const had = await env.DB.prepare("SELECT 1 FROM events WHERE phone = ? AND type = 'past_customer' LIMIT 1").bind(phone).first();
+    if (had) { already++; continue; }
+    await logEvent(env, 'past_customer', phone, now);
+    added++;
+  }
+  return { added, already, bad };
+}
+
+// "050-1234567, שם" בכל שורה (או מופרד בפסיקים / טאבים). שם לא חובה
+export function parsePastList(text) {
+  return String(text || '').split(/\r?\n/).flatMap((line) => {
+    const m = line.match(/(\+?[\d][\d\s-]{8,16}\d)/);
+    if (!m) return [];
+    const name = line.replace(m[1], '').replace(/[,;\t|]+/g, ' ').trim();
+    return [{ phone: m[1], name }];
+  });
 }

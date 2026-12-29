@@ -1799,3 +1799,203 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
   const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
   assert.equal(off.status, 404);
 });
+
+test('booking: the bot offers free slots, the customer picks one, the visit is booked with reminders; taken slot → two others; urgent never books', async () => {
+  const cfg = await import('../src/config.js');
+  FEATURES.booking = true;
+  cfg.BUSINESS.booking = { days: [0, 1, 2, 3, 4], starts: ['08:00', '10:00', '12:00', '14:00', '16:00'], friday: [], slotMinutes: 90, minLeadHours: 3 };
+  try {
+    sent.length = 0; aiRequests = [];
+    const env = makeEnv();
+    const t0 = new Date('2026-10-14T08:00:00Z'); // יום רביעי 11:00
+    // הפרטים נאספו: ה-AI רואה את השעות הפנויות (לא לפני 14:00, שלוש שעות מעכשיו)
+    aiQueue = [ai({ reply: 'יש לי היום ב-14:00 או ב-16:00, מה נוח לך?', issue: 'לא מקרר', address: 'הרצל 5 הרצליה' })];
+    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'המזגן לא מקרר, הרצל 5 הרצליה' } }, 'bk1'), t0);
+    const sys = sysText(aiRequests[0]);
+    assert.match(sys, /S1: היום ב-14:00/);
+    assert.match(sys, /S2: היום ב-16:00/);
+    assert.ok(!/היום ב-12:00/.test(sys), 'no slot sooner than 3 hours');
+    assert.match(sys, /קביעת ביקור/);
+    assert.equal(env.DB.raw.prepare("SELECT state FROM conversations").get().state, 'bot');
+
+    // הלקוח בוחר: הביקור נקבע, בעל העסק מקבל סיכום אחד עם הביקור, ובלי תזכורות "לא חזרת ללקוח"
+    aiQueue = [ai({ reply: 'סגור, היום ב-16:00. תקבל תזכורת.', issue: 'לא מקרר', address: 'הרצל 5 הרצליה', booked_slot: 'S2', ready_for_handoff: true, summary_for_owner: 'עילי בסלון' })];
+    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'ב-16:00' } }, 'bk2'), t0);
+    const job = env.DB.raw.prepare("SELECT * FROM jobs WHERE status='open'").get();
+    assert.equal(job.scheduled_at, '2026-10-14T13:00:00.000Z');
+    assert.equal(job.address, 'הרצל 5 הרצליה');
+    const toOwner = JSON.stringify(sent.filter((m) => m.to === OWNER));
+    assert.ok(toOwner.includes('ביקור נקבע דרך הבוט: היום ב-16:00') && toOwner.includes('עילי בסלון'));
+    assert.equal(env.DB.raw.prepare("SELECT owner_nudges n FROM conversations").get().n, 2);
+    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM events WHERE type='booked'").get().n, 1);
+
+    // לקוח שני: 16:00 כבר לא מוצעת
+    const C2 = '972541111111';
+    aiQueue = [ai({ reply: 'מה קורה למזגן?' })];
+    await processWebhook(env, inbound(C2, { type: 'text', text: { body: 'היי' } }, 'bk3'), t0);
+    assert.ok(!/היום ב-16:00/.test(sysText(aiRequests.at(-1))));
+
+    // השעה נתפסה בזמן שה-AI חשב: הלקוח מקבל שתי שעות אחרות, ולא נקבע כלום
+    const orig = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      if (String(url).includes('api.anthropic.com')) env.DB.raw.prepare("INSERT INTO jobs (phone, scheduled_at, created_at) VALUES ('972500000000', '2026-10-14T11:00:00.000Z', '2026-10-14T08:00:00Z')").run();
+      return orig(url, init);
+    };
+    try {
+      aiQueue = [ai({ reply: 'סגור, היום ב-14:00', issue: 'מטפטף', address: 'סוקולוב 1 הרצליה', booked_slot: 'S1', ready_for_handoff: true })];
+      await processWebhook(env, inbound(C2, { type: 'text', text: { body: 'ב-14:00 מטפטף סוקולוב 1 הרצליה' } }, 'bk4'), t0);
+    } finally { globalThis.fetch = orig; }
+    assert.match(textsTo(C2).at(-1), /נתפסה הרגע. יש לי .* או .*, מה מתאים לך\?/);
+    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM jobs WHERE phone = ?").get(C2).n, 0);
+    assert.equal(env.DB.raw.prepare("SELECT state FROM conversations WHERE phone = ?").get(C2).state, 'bot');
+
+    // דחוף: גם אם ה-AI החזיר שעה, לא קובעים. עובר לבעל העסק מיד
+    const C3 = '972542222222';
+    aiQueue = [ai({ reply: 'אריאל מקבל את זה עכשיו', urgent: true, urgent_reason: 'ריח שרוף', issue: 'ריח שרוף', address: 'הנשיא 3 רעננה', booked_slot: 'S1', ready_for_handoff: true })];
+    await processWebhook(env, inbound(C3, { type: 'text', text: { body: 'יש ריח שרוף מהמזגן' } }, 'bk5'), t0);
+    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM jobs WHERE phone = ?").get(C3).n, 0);
+    assert.ok(JSON.stringify(sent.filter((m) => m.to === OWNER)).includes('דחופה'));
+
+    // בעל העסק סוגר את מחר: הבוט לא מציע בו שעות. "יומן" מראה מה פנוי. "פתח" מחזיר
+    sent.length = 0;
+    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'סגור מחר' } }, 'bk6'), t0);
+    assert.match(textsTo(OWNER).at(-1), /סגרתי את 15\/10/);
+    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'יומן' } }, 'bk7'), t0);
+    const list = textsTo(OWNER).at(-1);
+    assert.ok(!list.includes('מחר ב-'), 'closed day not offered');
+    assert.match(list, /ימים סגורים: 15\/10/);
+    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'פתח מחר' } }, 'bk8'), t0);
+    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'יומן' } }, 'bk9'), t0);
+    assert.match(textsTo(OWNER).at(-1), /מחר ב-08:00/);
+    await processWebhook(env, inbound(OWNER, { type: 'text', text: { body: 'עזרה' } }, 'bk10'), t0);
+    assert.match(textsTo(OWNER).at(-1), /סגור מחר/);
+
+    // התבנית של התזכורת יום לפני מקבלת כפתורי אישור ושינוי
+    cfg.applyClient((await import('../src/client.js')).default);
+    FEATURES.receipts = true;
+    assert.deepEqual(cfg.TEMPLATE_DEFS.find((t) => t.name === 'appt_reminder_v1').quickReplies, undefined, 'no buttons when booking is off');
+  } finally {
+    FEATURES.booking = false; delete cfg.BUSINESS.booking;
+  }
+});
+
+test('spring campaign: past customers get one seasonal message in the window, not opted-out, not with an open job, not twice', async () => {
+  const cfg = await import('../src/config.js');
+  const original = (await import('../src/client.js')).default;
+  try {
+    cfg.applyClient((await import('../clients/mizug-yashir/client.js')).default);
+    FEATURES.receipts = false;
+    const camp = cfg.TEMPLATE_DEFS.find((t) => t.name === 'spring_clean_v1');
+    assert.equal(camp.category, 'MARKETING');
+    assert.deepEqual(camp.quickReplies, ['אני רוצה לתאם', 'הסר']);
+    assert.deepEqual(cfg.TEMPLATE_DEFS.find((t) => t.name === 'appt_reminder_v1').quickReplies, ['מאשר', 'צריך לשנות']);
+    const { campaignActive } = await import('../src/cron.js');
+    const c = cfg.CAMPAIGNS.find((x) => x.key === 'spring_clean');
+    assert.ok(campaignActive(c, new Date('2027-03-16T08:00:00Z')));
+    assert.ok(!campaignActive(c, new Date('2027-03-14T08:00:00Z')));
+    assert.ok(!campaignActive(c, new Date('2027-04-06T08:00:00Z')));
+
+    sent.length = 0;
+    const env = makeEnv();
+    const A = '972543333333', B = '972544444444', Cc = '972545555555', D = '972546666666';
+    for (const p of [A, B, Cc, D]) env.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES (?, '2026-06-01T08:00:00Z')").run(p);
+    env.DB.raw.prepare("UPDATE customers SET opted_out = 1 WHERE phone = ?").run(B);
+    for (const p of [A, B, Cc]) env.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2026-07-01T08:00:00Z', '2026-07-01T08:00:00Z')").run(p);
+    env.DB.raw.prepare("INSERT INTO jobs (phone, status, scheduled_at, created_at) VALUES (?, 'open', '2027-03-20T08:00:00Z', '2027-03-10T08:00:00Z')").run(Cc);
+    env.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2024-01-01T08:00:00Z', '2024-01-01T08:00:00Z')").run(D);
+    const t = new Date('2027-03-16T08:00:00Z'); // יום שלישי 10:00
+    await runEvery15(env, t);
+    const camps = sent.filter((m) => m.template?.name === 'spring_clean_v1').map((m) => m.to);
+    assert.deepEqual(camps, [A]);
+    await runEvery15(env, new Date(t.getTime() + 15 * 60000));
+    assert.equal(sent.filter((m) => m.template?.name === 'spring_clean_v1').length, 1, 'not twice');
+    // מחוץ לשעות (21:30): לא שולחים
+    const env2 = makeEnv();
+    env2.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES (?, '2026-06-01T08:00:00Z')").run(A);
+    env2.DB.raw.prepare("INSERT INTO jobs (phone, status, done_at, created_at) VALUES (?, 'done', '2026-07-01T08:00:00Z', '2026-07-01T08:00:00Z')").run(A);
+    sent.length = 0;
+    await runEvery15(env2, new Date('2027-03-16T19:30:00Z'));
+    assert.equal(sent.filter((m) => m.template?.name === 'spring_clean_v1').length, 0);
+  } finally { cfg.applyClient(original); FEATURES.receipts = true; }
+});
+
+test('silent shabbat: on Shabbat the bot does not answer, read or notify; after Shabbat it answers everyone who wrote', async () => {
+  const cfg = await import('../src/config.js');
+  const prev = cfg.BUSINESS.shabbat;
+  cfg.BUSINESS.shabbat = { enabled: true, silent: true, message: '' };
+  try {
+    sent.length = 0; aiRequests = [];
+    const env = makeEnv();
+    const sat = new Date('2026-10-17T09:00:00Z'); // שבת 12:00
+    aiQueue = [ai({ reply: 'לא אמור להישלח' })];
+    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'המזגן לא מקרר, הרצל 5 הרצליה' } }, 'sh1'), sat);
+    assert.equal(aiRequests.length, 0, 'no AI on Shabbat');
+    assert.equal(sent.length, 0, 'nothing sent on Shabbat, not even a read receipt');
+    assert.equal(env.DB.raw.prepare("SELECT COUNT(*) n FROM messages WHERE role='user'").get().n, 1, 'message kept');
+    // cron בשבת: לא רץ כלום
+    await runEvery15(env, new Date('2026-10-17T12:00:00Z'));
+    assert.equal(sent.length, 0);
+    // מוצאי שבת 20:00: עונה למי שכתב בשבת, פעם אחת
+    aiQueue = [ai({ reply: 'שלום לך. הוא נדלק ומוציא אוויר שלא קר?', issue: 'לא מקרר' })];
+    await runEvery15(env, new Date('2026-10-17T17:00:00Z'));
+    assert.equal(aiRequests.length, 1);
+    assert.ok(sent.some((m) => m.to === CUSTOMER && JSON.stringify(m).includes('נדלק ומוציא אוויר')));
+    const n = sent.length;
+    await runEvery15(env, new Date('2026-10-17T17:15:00Z'));
+    assert.equal(aiRequests.length, 1, 'answered once');
+    assert.equal(sent.length, n);
+    // ביום רגיל הבוט עונה מיד
+    aiQueue = [ai({ reply: 'קיבלתי, תוכל לצלם את המדבקה בדופן ימין?' })];
+    await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'כן נדלק אבל חם' } }, 'sh2'), new Date('2026-10-18T07:00:00Z'));
+    assert.equal(aiRequests.length, 2);
+  } finally {
+    cfg.BUSINESS.shabbat = prev;
+  }
+});
+
+test('past customers: owner sends contact cards or a list, they get the winter message once (even saved contacts), never opted-out ones', async () => {
+  const cfg = await import('../src/config.js');
+  const original = (await import('../src/client.js')).default;
+  const { normalizeIlPhone, parsePastList } = await import('../src/handler.js');
+  try {
+    cfg.applyClient((await import('../clients/mizug-yashir/client.js')).default);
+    FEATURES.receipts = false;
+    assert.equal(normalizeIlPhone('050-111-2222'), '972501112222');
+    assert.equal(normalizeIlPhone('+972 54 333 4444'), '972543334444');
+    assert.equal(normalizeIlPhone('03-1234567'), null);
+    assert.deepEqual(parsePastList('050-1112222, משה כהן\nלא מספר\n0543334444'), [{ phone: '050-1112222', name: 'משה כהן' }, { phone: '0543334444', name: '' }]);
+    assert.ok(cfg.TEMPLATE_DEFS.find((t) => t.name === 'winter_heat_v1' && t.category === 'MARKETING'));
+
+    sent.length = 0;
+    const env = { ...makeEnv(), WA_VERIFY_TOKEN: 'sec' };
+    const t0 = new Date('2027-01-05T08:00:00Z'); // יום שלישי 10:00
+    // כרטיסי איש קשר מבעל העסק
+    await processWebhook(env, inbound(OWNER, { type: 'contacts', contacts: [
+      { name: { formatted_name: 'משה' }, phones: [{ phone: '+972 50-111-2222', wa_id: '972501112222' }] },
+      { name: { formatted_name: 'רינה' }, phones: [{ phone: '054-333-4444' }] },
+      { name: { formatted_name: 'משרד' }, phones: [{ phone: '03-1234567' }] },
+    ] }, 'pc1'), t0);
+    assert.ok(JSON.stringify(sent.filter((m) => m.to === OWNER)).includes('הוספתי 2 לקוחות עבר'));
+    // רשימה דרך /admin/import-past
+    const worker = (await import('../src/index.js')).default;
+    const bad = await worker.fetch(new Request('https://x/admin/import-past?key=wrong', { method: 'POST', body: '0545555555' }), env);
+    assert.equal(bad.status, 403);
+    const res = await worker.fetch(new Request('https://x/admin/import-past?key=sec', { method: 'POST', body: '0545555555, דוד\n050-111-2222\n0546666666' }), env);
+    assert.deepEqual(await res.json(), { added: 2, already: 1, bad: 0 });
+    env.DB.raw.prepare("UPDATE customers SET known = 1 WHERE phone = '972545555555'").run();     // איש קשר שמור: עדיין מקבל
+    env.DB.raw.prepare("UPDATE customers SET opted_out = 1 WHERE phone = '972546666666'").run(); // ביקש להסיר: לא מקבל
+    sent.length = 0;
+    await runEvery15(env, t0);
+    const got = sent.filter((m) => m.template?.name === 'winter_heat_v1').map((m) => m.to).sort();
+    assert.deepEqual(got, ['972501112222', '972543334444', '972545555555']);
+    await runEvery15(env, new Date(t0.getTime() + 15 * 60000));
+    assert.equal(sent.filter((m) => m.template?.name === 'winter_heat_v1').length, 3, 'once per customer');
+    // מחוץ לחלון (פברואר): לא נשלח
+    const env2 = { ...makeEnv() };
+    env2.DB.raw.prepare("INSERT INTO customers (phone, first_seen) VALUES ('972501112222', '2026-06-01T08:00:00Z')").run();
+    env2.DB.raw.prepare("INSERT INTO events (type, phone, created_at) VALUES ('past_customer', '972501112222', '2026-12-01T08:00:00Z')").run();
+    sent.length = 0;
+    await runEvery15(env2, new Date('2027-02-10T08:00:00Z'));
+    assert.equal(sent.filter((m) => m.template?.name === 'winter_heat_v1').length, 0);
+  } finally { cfg.applyClient(original); FEATURES.receipts = true; }
+});

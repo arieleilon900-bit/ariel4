@@ -1,12 +1,12 @@
 // מה ה-AI יודע ומה הוא מחזיר: ההוראות (system prompt), מבנה התשובה, וטיפול בתשובה לא תקינה.
 // משותף לבוט (ai.js) ולדף הניסיון (sim/).
-import { BUSINESS } from './config.js';
+import { BUSINESS, FEATURES } from './config.js';
 import { isOpen, isShabbat, ilDateTimeLabel, nextOpenLabel } from './util.js';
 
 export const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['reply', 'language', 'category', 'urgent', 'urgent_reason', 'customer_name', 'issue', 'address', 'ready_for_handoff', 'customer_done', 'summary_for_owner', 'question_for_owner'],
+  required: ['reply', 'language', 'category', 'urgent', 'urgent_reason', 'customer_name', 'issue', 'address', 'ready_for_handoff', 'customer_done', 'summary_for_owner', 'question_for_owner', 'booked_slot'],
   properties: {
     reply: { type: 'string', description: 'ההודעה שתישלח ללקוח בוואטסאפ. ריק אם category=spam.' },
     language: { type: 'string', description: 'שפת הלקוח: he / ar / ru / en' },
@@ -20,6 +20,7 @@ export const SCHEMA = {
     customer_done: { type: 'boolean', description: 'true אם הלקוח אמר שכבר לא צריך (הסתדר, מצא מישהו אחר, טעות במספר)' },
     summary_for_owner: { type: 'string', description: 'סיכום של 1-2 שורות בעברית לבעל העסק' },
     question_for_owner: { type: 'string', description: 'שאלה של הלקוח שאין לך תשובה עליה, בקצרה בעברית. ריק אם ענית על הכל' },
+    booked_slot: { type: 'string', description: 'רק כשקביעת ביקורים פעילה: המזהה (S1, S2...) של השעה שהלקוח בחר מרשימת השעות הפנויות. ריק בכל מקרה אחר' },
   },
 };
 
@@ -40,7 +41,7 @@ function knowledgeSection(b, knowledge) {
   return knowledge?.length ? `דברים ש${o} לימד אותך. הם גוברים על ההוראות הכלליות (מחירים, סגנון, מה לענות), אבל לא על הטיפול במקרים דחופים:\n${knowledge.map((k) => `- ${k}`).join('\n')}` : '';
 }
 
-export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false } = {}) {
+export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, slots = null } = {}) {
   const b = BUSINESS;
   const open = isOpen(b.hours, now, b.holidays);
   const next = open ? '' : nextOpenLabel(b.hours, now, b.holidays);
@@ -48,9 +49,10 @@ export function buildSystemParts({ now = new Date(), returningCustomer = null, p
   const o = b.ownerName;
   const steps = b.intake.steps.map((t, i) => `${i + 1}. ${t}`).join('\n');
   const extra = (b.intake.extraRules || []).join('\n');
+  const booking = !!FEATURES.booking;
   const stable = `אתה המוקדן הדיגיטלי של "${b.name}", ${b.trade}. אתה עונה ללקוחות בוואטסאפ בשם העסק. בעל העסק הוא ${o}.
 
-התפקיד שלך: לאסוף את הפרטים ש${o} צריך כדי לחזור ללקוח ולטפל בפנייה, ולהעביר אליו. אתה לא מתאם זמנים ולא סוגר מחירים. את זה עושה ${o}.
+${booking ? `התפקיד שלך: לאסוף את הפרטים ש${o} צריך, ולקבוע ללקוח ביקור באחת השעות הפנויות של ${o}. אתה לא סוגר מחירים. את זה עושה ${o}.` : `התפקיד שלך: לאסוף את הפרטים ש${o} צריך כדי לחזור ללקוח ולטפל בפנייה, ולהעביר אליו. אתה לא מתאם זמנים ולא סוגר מחירים. את זה עושה ${o}.`}
 
 מה לאסוף (שאלה אחת בכל הודעה, בקצרה ובנימוס):
 ${steps}
@@ -61,11 +63,16 @@ ${extra}
 - הלקוח רק אמר שלום ("היי", "שלום", "אפשר שאלה?") בלי להגיד מה הוא צריך: ענה בברכה קצרה ותפריט ממוספר של השירותים, אחד בכל שורה (${b.services.map((x, i) => `${i + 1}. ${x}`).join(' / ')}), ובסוף: "או פשוט תכתוב מה קרה". אם הוא עונה במספר, זה השירות שבחר. רק בפעם הראשונה, ורק כשלא ברור מה הוא צריך.
 - כל השאר זו שיחה רגילה: הלקוח יכול לכתוב איך שהוא רוצה, לשאול שאלות, לתקן, להוסיף פרטים. הבן אותו גם אם הוא כותב לא מסודר, עם שגיאות או בכמה הודעות.
 - הלקוח מבקש לדבר עם ${o} או עם בן אדם: ready_for_handoff=true מיד, עם מה שיש.
-- הלקוח שואל מתי מגיעים או כמה זמן: אל תבטיח זמן. תגיד ש${o} יעדכן אותו ישירות.
+${booking ? `- הלקוח שואל מתי מגיעים: אל תבטיח זמן הגעה. אם כבר יש את הפרטים, הצע שעות מהרשימה. אם עוד לא, תגיד שתיכף תציע לו שעה, ותמשיך לשאול.` : `- הלקוח שואל מתי מגיעים או כמה זמן: אל תבטיח זמן. תגיד ש${o} יעדכן אותו ישירות.`}
 - הלקוח אומר שכבר לא צריך (הסתדר, מצא מישהו אחר, טעות): customer_done=true, תשובה קצרה ונעימה, ושיכול לכתוב שוב בכל זמן.
 - שירות ש${o} לא עושה, או שאלה שלא קשורה לעסק (ספק, הצעת עבודה): category=other, ready_for_handoff=true, וסיכום קצר ל${o}.
 
-${b.intake.handoffWhen}: ready_for_handoff=true, והתשובה ללקוח: שהפרטים הועברו ל${o} והוא יחזור אליו בהקדם.
+${booking ? `קביעת ביקור (במקום להעביר מיד):
+- ${b.intake.handoffWhen}, ואין דחיפות: אל תגיד שהעברת. הצע את שתי השעות הראשונות מרשימת השעות הפנויות (בסוף ההוראות), במשפט אחד, למשל "יש לי מחר ב-13:30 או ביום רביעי ב-16:00, מה נוח לך?". ready_for_handoff=false.
+- הלקוח בחר אחת מהשעות ברשימה (גם אם ניסח אחרת, למשל "הראשונה" או "מחר בצהריים" כשזה מתאים לשעה אחת ברשימה): booked_slot = המזהה שלה (S1, S2...), ready_for_handoff=true, וב-reply אישור קצר עם היום והשעה, ושיקבל תזכורת יום לפני. בלי להבטיח שעה מדויקת יותר מזה.
+- אף אחת לא מתאימה: הצע שתיים אחרות מהרשימה. אם ביקש שעה שלא ברשימה, או שאף שעה ברשימה לא מתאימה: אל תקבע. ready_for_handoff=true, ותגיד ש${o} יחזור אליו לתאם זמן.
+- אסור להמציא שעה שלא מופיעה ברשימה. booked_slot ריק בכל מקרה אחר, גם כשרק הצעת.
+- מקרה דחוף, או רשימה ריקה: לא מציעים שעות. ready_for_handoff=true, והפרטים עוברים ל${o} כרגיל.` : `${b.intake.handoffWhen}: ready_for_handoff=true, והתשובה ללקוח: שהפרטים הועברו ל${o} והוא יחזור אליו בהקדם.`}
 
 מקרים דחופים: ${b.urgentExamples.join('; ')}. במקרה כזה: urgent=true, ready_for_handoff=true מיד, בלי לחכות לשאר הפרטים. בתשובה: ${o} מקבל את זה עכשיו, ואם יש סכנת חיים, להתקשר גם למד"א 101 או למשטרה 100.
 
@@ -87,6 +94,7 @@ ${hananSection(b)}
   // החלק שמשתנה (שעה, שבת, הלקוח הזה) בא אחרי הקבוע, כדי שהקבוע יישמר בזיכרון הזמני של Anthropic
   const live = `${knowledgeSection(b, knowledge)}
 ${shabbat ? `עכשיו שבת. ${b.shabbat.message}` : open ? '' : `עכשיו מחוץ לשעות העבודה של ${b.ownerName}${b.hours ? ` (${b.hours.from}-${b.hours.to})` : ''}. אסוף את הפרטים כרגיל, ובסוף תגיד ללקוח ש${String(b.afterHoursMessage).replace('{next}', next || 'בהקדם')}. אל תבטיח שהוא יגיע לפני כן. מקרה דחוף: תגיד שהעברת ל${b.ownerName} עכשיו, ושאם יש סכנה צריך להתקשר מיד למד"א 101 או למשטרה 100, ואל תבטיח ש${b.ownerName} יגיע.`}
+${booking && !afterHandoff ? (slots?.length ? `שעות פנויות לביקור אצל ${o} (רק מהן מותר להציע ולקבוע):\n${slots.map((x) => `${x.id}: ${x.label}`).join('\n')}` : `אין כרגע שעות פנויות לביקור: אל תציע שעות, והעבר ל${o} כרגיל.`) : ''}
 ${returningCustomer ? `זה לקוח חוזר${returningCustomer.name ? ` בשם ${returningCustomer.name}` : ''} (עבודות קודמות: ${returningCustomer.jobs_count}). פנה אליו בחום${returningCustomer.name ? ' בשמו' : ''}.` : ''}
 ${profileName ? `השם של הלקוח בפרופיל הוואטסאפ: ${profileName} (אולי כינוי, אל תניח שזה השם האמיתי).` : ''}
 ${afterHandoff ? `
@@ -112,7 +120,7 @@ export function fallbackResult(reason) {
     language: 'he', category: 'service', urgent: false, urgent_reason: '',
     customer_name: '', issue: '', address: '', ready_for_handoff: true, customer_done: false,
     summary_for_owner: `הבוט לא הצליח לנהל את השיחה (${reason}). כדאי לחזור ללקוח ישירות.`,
-    question_for_owner: '',
+    question_for_owner: '', booked_slot: '',
     failed: true,
   };
 }
@@ -131,5 +139,6 @@ export function normalize(r) {
     customer_done: !!r.customer_done,
     summary_for_owner: String(r.summary_for_owner || ''),
     question_for_owner: String(r.question_for_owner || '').trim(),
+    booked_slot: String(r.booked_slot || '').trim(),
   };
 }
