@@ -146,7 +146,7 @@ index 0000000..efc2d46
 +[[d1_databases]]
 +binding = "DB"
 +database_name = "mizug-yashir-bot"
-+database_id = "REPLACE_WITH_DATABASE_ID"
++database_id = "740290b9-835b-4797-9e14-0d732d240e4a"
 +migrations_dir = "../../migrations"
 +
 +[ai]
