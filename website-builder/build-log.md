@@ -352,6 +352,14 @@
 **רכיבים חדשים שנוספו לספרייה (אם יש):** לא נוסף קובץ חדש ל-`component-library/` — זה עמוד שיווקי ולא תבנית לקוח, אז לא רלוונטי לספרייה. תבנית "כרטיס תיק עבודות" (`.work-card` עם tilt קליל בהאבר) יכולה לשמש בעתיד גם בעמוד "עלינו" של לקוח אם יידרש.
 **הערות למי שיבנה את הבא בתור:** כשנבנה אתר ללקוח חדש, כדאי להוסיף אותו גם לרשימת `.work-grid` בעמוד הבית (`index.html` בשורש), כדי שהפורטפוליו יישאר מעודכן.
 
+## 2026-12-16 — A.E Automations, אתר מלא (ae/)
+
+**תחום:** האתר שלנו. 7 דפים: בית, שירותים, איך זה עובד, תוצאות, מחירים, עבודות, צור קשר. הגרסה הראשונה נשמרה ב-`ae/v1/`.
+**מה עבד טוב:** שני ניסיונות נדחו: כחול כהה עם כתום ("נראה AI") ופסטלים עם מסגרות עבות ("ילדותי"). מה שנבחר: לבן ואבן, ירוק עמוק `#0E3B2C` וליים `#C6F16A` לכפתורים (בהשראת Wise), Noto Sans Hebrew לכותרות ו-Assistant לטקסט, תמונות אמיתיות של בעלי עסקים מ-Unsplash (חינמיות, ב-`ae/img/ph/`), כרטיסי וואטסאפ צפים על התמונה, והרבה מרווח.
+**מה לא עבד / דרש תיקון:** במובייל כרטיס הצ'אט כיסה פנים, תוקן עם תמונה לאורך ומיקום נמוך יותר. אין עדיין ציטוטים אמיתיים מלקוחות, יש מקום מסומן ב-TODO בדף התוצאות, ואסור להמציא.
+**רכיבים חדשים שנוספו לספרייה (אם יש):** לא.
+**הערות למי שיבנה את הבא בתור:** לא עורכים את ה-HTML ב-`ae/` ישירות. עורכים את `website-builder/tools/ae-site/pages/*.html` (תפריט ופוטר ב-`build.py`) ומריצים `python3 website-builder/tools/ae-site/build.py`. העיצוב ב-`ae/assets/site.css`. כל מספר בא מ-`package/PACKAGE.md` או מהיומן של חנן.
+
 ## תבנית לרישום בנייה חדשה
 
 ```
@@ -363,3 +371,22 @@
 **רכיבים חדשים שנוספו לספרייה (אם יש):** ...
 **הערות למי שיבנה את הבא בתור:** ...
 ```
+
+## 2026-12-17: A.E Automations, v4 rebuild (ae/)
+- Rebuilt from scratch after studying three reference sites: scpg.tv (full-bleed video hero with progress tabs, works mosaic, full-image CTA), cqisense.com/old (ink and light-grey sections, five colored geometric "mood faces" that turn from sad to happy, channels diagram with typewriter box, corner-handle frame, word-by-word scroll reveal) and stgltd.ai/solutions (structure: tall "where you lose money" cards, sticky stacked case cards with glow and UI mockups, dashed-wave 3-step process).
+- Imagery generated in Higgsfield (seedream 5.5 stills, 3 short hero loops from grok video lite), stored in ae/img/hf/.
+- Pages: home, services, pricing, work (results + sites), how, contact. /ae/results/ redirects to /ae/work/#results.
+- Font Heebo. Palette: ink #121212, paper #E7E6E2, coral, pink, yellow, green, blue. Square buttons, green primary CTA.
+- Facts only from package/PACKAGE.md and the real Hanan log. No testimonials (none exist yet).
+- Build: `python3 website-builder/tools/ae-site/build.py`.
+
+## 2026-12-17: האתר שלנו (ae/), עקרונות השכנוע של צ'לדיני
+ההנחיות המלאות: `package/PERSUASION.md`. מה יושם, הכל אמיתי ובלי מחסור מזויף:
+- **מחויבות:** שאלה אחת בדף הבית ("כמה הודעות נכנסות לך כשאתה באמצע עבודה?"), כל תשובה פותחת וואטסאפ עם התשובה.
+- **ניגוד:** החבילה הגדולה מוצגת ראשונה (בית ומחירים), והמחיר מושווה למזכירה בשכר (מעל שכר מינימום, רק בשעות העבודה).
+- **מחסור אמיתי:** "עסק אחד מכל תחום בעיר" ו"מחיר מייסדים" הובלטו מתחת לחבילות.
+- **הוכחה חברתית בדמיון:** "מנעולן שעובד לבד... אם גם אתה ככה, זה המצב שלך".
+- **סמכות דרך הודאה במגבלה:** "לא מבטיחים מספר לידים. מבטיחים שכל פנייה תיענה".
+- **אחדות וחיבה:** "גם אנחנו עסק קטן" ב"מי אנחנו".
+- **הדדיות:** בקריאה לפעולה האחרונה, "קודם אנחנו עובדים בשבילך שבוע, בחינם".
+חסר ומשפיע הכי הרבה: תמונה אמיתית של אריאל ואליה, ועדות אמיתית מחנן באישור בכתב.
