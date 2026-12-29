@@ -166,8 +166,8 @@ index 0000000..efc2d46
 +WA_PHONE_NUMBER_ID = "REPLACE_WITH_PHONE_NUMBER_ID"
 +WABA_ID = ""
 +META_APP_ID = ""
-+# הטלפון של בעל העסק לסיכומים ופקודות (מספר אחר ממספר העסק), בפורמט 9725XXXXXXXX
-+OWNER_PHONE = "REPLACE_WITH_ARIEL_PERSONAL_PHONE"
++# אין מספר נפרד: הסיכומים במייל (סוד MIZUG_YASHIR_OWNER_EMAIL = mizug55@gmail.com, אריאל 29/12)
++OWNER_PHONE = ""
 +# מי מקבל התראות על תקלות (אריאל)
 +ADMIN_PHONE = "972524666175"
 +SHEET_ID = ""

@@ -9,7 +9,11 @@
 1. תמציא מילה סודית אקראית: 32 תווים, אותיות באנגלית ומספרים, בלי רווחים וסימנים. תזכור אותה לשלב 2, ואל תכתוב לי אותה.
 2. תיכנס ל: https://github.com/arieleilon900-bit/ariel4/settings/secrets/actions
 3. New repository secret. Name: MIZUG_YASHIR_DUALHOOK_WEBHOOK_KEY. Secret: המילה. Add secret.
-4. עצור ותכתוב לי: "שלב 1 גמור. תגיד ל-Claude Code 'המילה בפנים, תעלה' ותחכה שיאשר שהבוט באוויר." אל תמשיך עד שאכתוב לך "תמשיך".
+4. עוד שלושה סודות באותו מקום (New repository secret לכל אחד):
+   - Name: MIZUG_YASHIR_OWNER_EMAIL. Secret: mizug55@gmail.com
+   - Name: MIZUG_YASHIR_GMAIL_USER. Secret: eliyabuis12@gmail.com
+   - Name: MIZUG_YASHIR_GMAIL_APP_PASSWORD. בשביל זה: בלשונית חדשה https://myaccount.google.com/apppasswords (מחובר כ-eliyabuis12@gmail.com), יוצרים סיסמת אפליקציה בשם "mizug bot", ומקלידים אותה ישר לשדה Secret, בלי רווחים. אם אתה לא מחובר לחשבון הזה או שהדף לא נפתח: עצור ותגיד לי.
+5. עצור ותכתוב לי: "שלב 1 גמור. תגיד ל-Claude Code 'המילה בפנים, תעלה' ותחכה שיאשר שהבוט באוויר." אל תמשיך עד שאכתוב לך "תמשיך".
 
 שלב 2: החיבור ב-Dualhook
 1. ב-Dualhook: New Connection.
