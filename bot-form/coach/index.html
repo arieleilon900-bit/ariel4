@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שאלון להקמת הבוט</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one step per screen, sticky progress and nav; answers are sent as one WhatsApp message */
+:root{--bg:#f4f3ef;--fg:#1c2225;--muted:#5b656b;--line:#d8d5cd;--accent:#1f5e46;--accent-soft:#e3efe9;--card:#fff;--onaccent:#fff;--body:'Assistant',Arial,sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181a;--fg:#e8ebec;--muted:#a3adb2;--line:#33393c;--accent:#5cc28f;--accent-soft:#1d3028;--card:#1d2427;--onaccent:#0f1513;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181a;--fg:#e8ebec;--muted:#a3adb2;--line:#33393c;--accent:#5cc28f;--accent-soft:#1d3028;--card:#1d2427;--onaccent:#0f1513;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;}
+.page{max-width:620px;margin:0 auto;padding:20px 16px 110px;}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.brand{font-weight:800;font-size:15px;color:var(--accent);}
+.eta{font-size:14px;color:var(--muted);}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px;}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s;}
+h1{font-size:clamp(26px,6.5vw,34px);line-height:1.2;margin:0 0 6px;text-wrap:balance;}
+.lead{color:var(--muted);margin:0 0 20px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px 16px;margin-bottom:14px;}
+.q{margin-top:16px;}
+.q>label,.q>.lab{display:block;font-weight:700;margin-bottom:2px;}
+.opt{font-weight:400;color:var(--muted);font-size:14px;margin-inline-start:6px;}
+.hint{font-size:15px;color:var(--muted);margin:0 0 6px;}
+input[type=text],input[type=tel],textarea{font:16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%;}
+textarea{min-height:92px;resize:vertical;}
+input[type=tel]{direction:ltr;text-align:right;}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.pill:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
+.pills{display:grid;gap:8px;margin-top:6px;}
+.pill{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:11px 12px;cursor:pointer;}
+.pill input{accent-color:var(--accent);width:20px;height:20px;margin:0;flex:none;}
+.pill:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+details{margin-top:8px;border-radius:8px;background:var(--accent-soft);padding:10px 12px;}
+summary{cursor:pointer;font-weight:700;color:var(--accent);}
+details ol{margin:8px 0 2px;padding-inline-start:22px;}
+details li{margin:4px 0;}
+.nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;}
+.nav .in{max-width:620px;margin:0 auto;display:flex;gap:10px;}
+button{font:700 18px var(--body);border-radius:8px;padding:13px 18px;cursor:pointer;border:0;}
+.next{flex:1;background:var(--accent);color:var(--onaccent);}
+.prev{background:transparent;color:var(--fg);border:1px solid var(--line);}
+.alt{width:100%;margin-top:10px;background:transparent;color:var(--fg);border:1px solid var(--line);font-size:16px;}
+.done .big{width:100%;background:var(--accent);color:var(--onaccent);}
+#msg{min-height:1.4em;margin-top:8px;font-size:15px;color:var(--muted);}
+.step{display:none}.step.on{display:block}
+</style>
+</head>
+<body>
+<div class="page" id="app">
+  <div class="top"><span class="brand">A.E Automations</span><span class="eta" id="eta"></span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="התקדמות"><i id="fill"></i></div>
+  <div id="steps"></div>
+  <p id="msg" aria-live="polite"></p>
+</div>
+<div class="nav"><div class="in"><button class="prev" id="prev" type="button">הקודם</button><button class="next" id="next" type="button">המשך</button></div></div>
+<script>
+(function(){
+  // The WhatsApp number that receives the answers (international format, no plus).
+  var WA = '972533776774';
+  var KEY = 'coachForm';
+
+  var STEPS = [
+    {t:'על העסק', min:2, lead:'נתחיל בהיכרות קצרה. אפשר לענות במשפט או שניים.', qs:[
+      {id:'biz', l:'איך קוראים לעסק, ומה השם שלך?', k:'text'},
+      {id:'offer', l:'מה אתה מציע?', h:'לדוגמה: אימונים קבוצתיים, אימונים אישיים, קייטנות, חוגים בבית ספר.', k:'area'},
+      {id:'ages', l:'לאיזה גילאים?', k:'text'},
+      {id:'where', l:'איפה ומתי מתקיימים האימונים?', h:'מיקומים, ימים ושעות. אם משתנה, כתוב "משתנה" ונסדר את זה אחר כך.', k:'area'}
+    ]},
+    {t:'מחירים ופניות', min:2, lead:'כאן אנחנו מגדירים מה הבוט מותר לו להגיד.', qs:[
+      {id:'prices', l:'אילו מחירים הבוט יכול להגיד ללקוח?', h:'לדוגמה: מחיר לאימון, מחיר חודשי. אם אתה לא רוצה שיגיד מחיר, כתוב "בלי מחיר" והבוט יגיד שתחזור אליהם.', k:'area'},
+      {id:'trial', l:'יש אימון ניסיון?', k:'radio', o:['כן, בחינם','כן, בתשלום','לא']},
+      {id:'goal', l:'מה אתה רוצה שיקרה בסוף השיחה?', k:'radio', o:['שיעזוב פרטים ואני חוזר אליו','שיקבע אימון ניסיון','שיקבל קישור להרשמה','משהו אחר, אכתוב בהערות']},
+      {id:'handoff', l:'מתי הבוט צריך להעביר אליך?', h:'לדוגמה: שאלה שהוא לא יודע, תלונה, בקשה מיוחדת.', k:'area', opt:true}
+    ]},
+    {t:'איך אתה מדבר', min:2, lead:'ככה הבוט ידבר בדיוק כמוך.', qs:[
+      {id:'gender', l:'הבוט מדבר בלשון זכר או נקבה?', k:'radio', o:['זכר','נקבה']},
+      {id:'tone', l:'איך הסגנון שלך?', k:'radio', o:['חברי וקליל','רגוע ומכבד','רשמי']},
+      {id:'words', l:'יש מילים שאתה אוהב להשתמש בהן, או מילים שלא?', k:'text', opt:true},
+      {id:'chats', l:'אפשר לשלוח לנו כמה שיחות אמיתיות?', h:'הבוט לומד מהן את הטון שלך. 3 עד 5 שיחות מספיקות. אפשר גם לדלג, זה רק משפר.', k:'radio', o:['אשלח אחרי השאלון','אעדיף לדלג'], help:{
+        t:'איך מייצאים שיחה, צעד אחרי צעד',
+        s:['פותחים את השיחה בוואטסאפ.','לוחצים על שלוש הנקודות למעלה.','בוחרים "עוד" ואז "ייצוא צ\'אט".','בוחרים "בלי מדיה".','שולחים את הקובץ למספר שלנו.','אם יש בשיחה פרטים אישיים של מישהו, אפשר למחוק אותם לפני.']}}
+    ]},
+    {t:'הטלפון', min:3, lead:'כדי לחבר את הבוט למספר שלך. אם אתה לא בטוח, תבחר "לא בטוח" ונבדוק יחד.', qs:[
+      {id:'wa', l:'איזה וואטסאפ יש לך?', k:'radio', o:['וואטסאפ ביזנס','וואטסאפ רגיל','לא בטוח'], help:{
+        t:'איך בודקים איזה וואטסאפ זה',
+        s:['פותחים את וואטסאפ.','נכנסים להגדרות.','אם יש "כלים לעסק" או פרופיל עסקי, זה ביזנס.','אם אין, זה וואטסאפ רגיל. מעבר לביזנס חינם ולא מוחק כלום.']}},
+      {id:'only', l:'המספר הזה משמש רק לעסק, או גם אישי?', k:'radio', o:['רק לעסק','גם אישי']},
+      {id:'groups', l:'יש קבוצות וואטסאפ על המספר הזה?', h:'אחרי החיבור, קבוצות עלולות להפסיק לשלוח הודעות. נדבר על זה לפני.', k:'radio', o:['כן','לא']},
+      {id:'meta', l:'יש לך חשבון פייסבוק עסקי?', h:'לא חובה. אם לא יודע, אפשר לבחור "לא יודע".', k:'radio', o:['כן','לא','לא יודע']},
+      {id:'phone', l:'לאיזה מספר לשלוח לך סיכומי פניות?', k:'tel'}
+    ]},
+    {t:'שעות ואחרון', min:1, lead:'עוד שאלה אחת ואנחנו סיימנו.', qs:[
+      {id:'quiet', l:'מתי הבוט צריך לשתוק?', h:'לדוגמה: בשבת, בלילה אחרי 22:00.', k:'text'},
+      {id:'notes', l:'משהו אחר שחשוב שנדע?', k:'area', opt:true}
+    ]}
+  ];
+
+  var data = {}; try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  var cur = 0;
+  var wrap = document.getElementById('steps');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function render(){
+    var html = '';
+    STEPS.forEach(function(s, i){
+      html += '<section class="step" data-i="'+i+'"><h1 tabindex="-1">'+esc(s.t)+'</h1><p class="lead">'+esc(s.lead)+'</p><div class="card">';
+      s.qs.forEach(function(q){
+        var opt = q.opt ? '<span class="opt">לא חובה</span>' : '';
+        html += '<div class="q" role="group" aria-labelledby="l-'+q.id+'"><div class="lab" id="l-'+q.id+'">'+esc(q.l)+opt+'</div>';
+        if (q.h) html += '<p class="hint">'+esc(q.h)+'</p>';
+        if (q.k === 'text') html += '<input type="text" id="'+q.id+'" aria-labelledby="l-'+q.id+'">';
+        if (q.k === 'tel') html += '<input type="tel" id="'+q.id+'" inputmode="tel" aria-labelledby="l-'+q.id+'">';
+        if (q.k === 'area') html += '<textarea id="'+q.id+'" aria-labelledby="l-'+q.id+'"></textarea>';
+        if (q.k === 'radio') {
+          html += '<div class="pills">';
+          q.o.forEach(function(o){ html += '<label class="pill"><input type="radio" name="'+q.id+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'; });
+          html += '</div>';
+        }
+        if (q.help) {
+          html += '<details><summary>'+esc(q.help.t)+'</summary><ol>';
+          q.help.s.forEach(function(x){ html += '<li>'+esc(x)+'</li>'; });
+          html += '</ol></details>';
+        }
+        html += '</div>';
+      });
+      html += '</div></section>';
+    });
+    html += '<section class="step done" data-i="'+STEPS.length+'"><h1 tabindex="-1">מוכן לשליחה</h1><p class="lead">לחיצה אחת פותחת וואטסאפ עם כל התשובות. רק צריך ללחוץ שלח.</p><div class="card" style="padding-top:16px"><button type="button" class="big" id="send">שליחת התשובות בוואטסאפ</button><button type="button" class="alt" id="copy">העתקת התשובות</button></div></section>';
+    wrap.innerHTML = html;
+    // restore saved answers
+    STEPS.forEach(function(s){ s.qs.forEach(function(q){
+      var v = data[q.id]; if (!v) return;
+      if (q.k === 'radio') { var r = wrap.querySelector('input[name="'+q.id+'"][value="'+v.replace(/"/g,'\\"')+'"]'); if (r) r.checked = true; }
+      else document.getElementById(q.id).value = v;
+    }); });
+  }
+
+  function collect(){
+    STEPS.forEach(function(s){ s.qs.forEach(function(q){
+      if (q.k === 'radio') { var r = wrap.querySelector('input[name="'+q.id+'"]:checked'); data[q.id] = r ? r.value : ''; }
+      else data[q.id] = document.getElementById(q.id).value.trim();
+    }); });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function text(){
+    collect();
+    var out = ['תשובות לשאלון הקמת הבוט:', ''], n = 1;
+    STEPS.forEach(function(s){ s.qs.forEach(function(q){
+      out.push(n++ + '. ' + q.l); out.push(data[q.id] ? data[q.id] : '(לא נענה)'); out.push('');
+    }); });
+    return out.join('\n');
+  }
+
+  function show(i){
+    cur = i;
+    var secs = wrap.querySelectorAll('.step');
+    for (var k = 0; k < secs.length; k++) secs[k].classList.toggle('on', k === i);
+    var last = i === STEPS.length;
+    document.getElementById('fill').style.width = Math.round(i / STEPS.length * 100) + '%';
+    document.getElementById('prev').style.visibility = i === 0 ? 'hidden' : 'visible';
+    document.getElementById('next').style.display = last ? 'none' : '';
+    var left = 0; for (var j = i; j < STEPS.length; j++) left += STEPS[j].min;
+    document.getElementById('eta').textContent = last ? 'סיימת' : 'נשארו בערך ' + left + ' דקות';
+    var h = secs[i].querySelector('h1'); if (h) { window.scrollTo(0, 0); h.focus({preventScroll:true}); }
+  }
+
+  render();
+  show(0);
+  document.getElementById('next').addEventListener('click', function(){ collect(); show(Math.min(cur + 1, STEPS.length)); });
+  document.getElementById('prev').addEventListener('click', function(){ collect(); show(Math.max(cur - 1, 0)); });
+  wrap.addEventListener('input', collect);
+  wrap.addEventListener('change', collect);
+  document.getElementById('send').addEventListener('click', function(){
+    window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text());
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var t = text(), m = document.getElementById('msg');
+    try { navigator.clipboard.writeText(t).then(function(){ m.textContent = 'הועתק. עכשיו אפשר להדביק בוואטסאפ.'; }, function(){ m.textContent = 'לא הצלחתי להעתיק. נסה את כפתור השליחה.'; }); }
+    catch(e) { m.textContent = 'לא הצלחתי להעתיק. נסה את כפתור השליחה.'; }
+  });
+})();
+</script>
+</body>
+</html>
