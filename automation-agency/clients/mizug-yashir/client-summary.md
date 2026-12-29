@@ -82,3 +82,8 @@
 3. קבוצה שהוא לבד בה (פתקים, חשבוניות): להוסיף משתתף נוסף, ולגבות (ייצוא צ'אט) לפני החיבור.
 4. לשאול את התמיכה של Dualhook לפני החיבור: האם קבוצות ממשיכות לשלוח ב-Coexistence.
 5. מיד אחרי החיבור: הודעת בדיקה בכל קבוצה חשובה. אם לא נשלחת: עוברים לשלוח מהמספר השני.
+
+## הבוט באוויר, כבוי (29/12, אריאל: "תעלה")
+- https://mizug-yashir-bot.eliyabuis12.workers.dev, `BOT_OFF = "1"`, `TEST_PHONES = "972524666175"`. החבילה `pending/mizug-yashir-bot.patch` הוכנסה לבוט הכללי (55/55).
+- הסודות בפנים: DUALHOOK_WEBHOOK_KEY, OWNER_EMAIL, GMAIL_USER, GMAIL_APP_PASSWORD, WA_VERIFY_TOKEN.
+- חסר (מ-/health): DUALHOOK_API_KEY, WABA_ID, WA_PHONE_NUMBER_ID. כל אלה מגיעים מהחיבור ב-Dualhook.
