@@ -87,3 +87,9 @@
 - https://mizug-yashir-bot.eliyabuis12.workers.dev, `BOT_OFF = "1"`, `TEST_PHONES = "972524666175"`. החבילה `pending/mizug-yashir-bot.patch` הוכנסה לבוט הכללי (55/55).
 - הסודות בפנים: DUALHOOK_WEBHOOK_KEY, OWNER_EMAIL, GMAIL_USER, GMAIL_APP_PASSWORD, WA_VERIFY_TOKEN.
 - חסר (מ-/health): DUALHOOK_API_KEY, WABA_ID, WA_PHONE_NUMBER_ID. כל אלה מגיעים מהחיבור ב-Dualhook.
+
+## איפה עצרנו בחיבור (29/12)
+- Dualhook: חשבון של אליה (eliyabuis12@gmail.com), מנוי Team, 25 יורו בחודש, 5 מספרים. משלם: השותף (בטבלת ההוצאות, גיליון "שיווק").
+- המילה הסודית הוחלפה, והבוט הועלה מחדש (כבוי). "Test endpoint" ב-Dualhook עבר (200 OK).
+- עצרנו במסך "Before you start". אריאל קיבל הודעה: לעדכן וואטסאפ ביזנס, לרוקן את "פלטפורמה עסקית", לכבות תוויות ורשימות אוטומטיות, לנתק אינסטגרם ו-Business AI, ולשלוח את השם המלא מתעודת העוסק (בשביל התיק העסקי בפייסבוק).
+- ממשיכים מחר (30/12, לאריאל יש חתונה היום): Next ← תיק עסקי "מיזוג ישיר" בפייסבוק של אריאל (עונה ראשון) ← המספר 050-3404595 ← חיבור האפליקציה הקיימת ← אריאל מאשר QR או קוד ← Phone ID, WABA, ומפתח ל-GitHub (`MIZUG_YASHIR_DUALHOOK_API_KEY`).
