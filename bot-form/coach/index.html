@@ -196,7 +196,16 @@ button{font:600 17px var(--body);letter-spacing:.02em;cursor:pointer;border-radi
   wrap.addEventListener('input', collect);
   wrap.addEventListener('change', collect);
   document.getElementById('send').addEventListener('click', function(){
-    window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text());
+    var t = text(), enc = encodeURIComponent(t), m = document.getElementById('msg');
+    // Always keep a copy on the clipboard in case WhatsApp trims a long message.
+    try { navigator.clipboard.writeText(t); } catch(e) {}
+    if (enc.length > 4500) {
+      m.textContent = 'התשובות שלך ארוכות, אז העתקנו אותן. בוואטסאפ לוחצים הדבק ושלח.';
+      window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('שאלון הקמת הבוט. התשובות מודבקות בהודעה הבאה.');
+    } else {
+      m.textContent = 'אם ההודעה לא הגיעה מלאה, לחץ "העתקת התשובות" והדבק בוואטסאפ.';
+      window.location.href = 'https://wa.me/' + WA + '?text=' + enc;
+    }
   });
   document.getElementById('copy').addEventListener('click', function(){
     var t = text(), m = document.getElementById('msg');
