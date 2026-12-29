@@ -147,6 +147,28 @@ index 0000000..a7bbed0
 +  skipped TEXT
 +);
 +CREATE INDEX IF NOT EXISTS idx_lead_ins_phone ON lead_ins(phone, created_at);
+diff --git a/bots/agency-bot/src/ai.js b/bots/agency-bot/src/ai.js
+index e326445..a437c84 100644
+--- a/bots/agency-bot/src/ai.js
++++ b/bots/agency-bot/src/ai.js
+@@ -30,7 +30,7 @@ export function usageOf(u = {}) {
+   return { input, write, read, output, usd };
+ }
+ 
+-export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false }) {
++export async function runTurn(env, { history, image = null, now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, lead = null }) {
+   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: AI_TIMEOUT_MS, maxRetries: 0 });
+   const messages = [];
+   for (const m of history) {
+@@ -54,7 +54,7 @@ export async function runTurn(env, { history, image = null, now = new Date(), re
+       max_tokens: 8000,
+       betas: ['server-side-fallback-2026-07-01'],
+       fallbacks: 'default',
+-      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff })),
++      system: systemBlocks(buildSystemParts({ now, returningCustomer, profileName, knowledge, afterHandoff, lead })),
+       messages,
+       // שיחת קבלת פנייה קצרה: חשיבה קלה מספיקה, ועונה מהר יותר
+       output_config: { effort: env.CLAUDE_EFFORT || 'low', format: { type: 'json_schema', schema: SCHEMA } },
 diff --git a/bots/agency-bot/src/config.js b/bots/agency-bot/src/config.js
 index 50f4935..76f592c 100644
 --- a/bots/agency-bot/src/config.js
@@ -211,6 +233,30 @@ index 9d2a5da..3e21b94 100644
    await step('owner retry', retryOwnerOutbox);
    await step('cleanup', cleanup);
    if (!canMessageNow(now)) return;
+diff --git a/bots/agency-bot/src/handler.js b/bots/agency-bot/src/handler.js
+index 37b63cd..9550cce 100644
+--- a/bots/agency-bot/src/handler.js
++++ b/bots/agency-bot/src/handler.js
+@@ -1,6 +1,7 @@
+ // טיפול בהודעה נכנסת מלקוח, ובהודעות שחנן שולח מהאפליקציה (Coexistence).
+ import { runTurn } from './ai.js';
+-import { BUSINESS, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
++import { BUSINESS, FEATURES, MESSAGES, SALES, TEMPLATES, TIMING, msg as tmsg } from './config.js';
++import { leadContext } from './leadin.js';
+ import { salesRespond } from './sales.js';
+ import { upsertLead } from './sheets.js';
+ import { displayPhone, ilDateTimeLabel, inServiceWindow, nowIso, wazeLink, addHours } from './util.js';
+@@ -351,7 +352,9 @@ export async function aiRespond(env, { conv, phone, customer, contactName = '',
+   const history = (await env.DB.prepare("SELECT role, text FROM messages WHERE conv_id = ? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 30").bind(conv.id).all()).results.reverse();
+   const returning = customer && customer.jobs_count > 0 ? customer : null;
+   const knowledge = (await env.DB.prepare('SELECT text FROM knowledge ORDER BY id').all()).results.map((r) => r.text);
+-  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff });
++  // הלקוח הגיע מפנייה באתר אחר או מטופס בפרסומת (lead-in): ה-AI יודע מה הוא כבר מילא, ולא שואל שוב
++  const lead = FEATURES.leadIn ? await leadContext(env, phone, now) : null;
++  const result = await runTurn(env, { history, image, now, returningCustomer: returning, profileName: contactName || customer?.name || '', knowledge, afterHandoff, lead });
+   if (result.failed) await reportAiFailure(env, phone, result.summary_for_owner, now);
+ 
+   // בזמן שה-AI חשב, הלקוח כתב עוד הודעה: היא תקבל תשובה על הכל ביחד
 diff --git a/bots/agency-bot/src/index.js b/bots/agency-bot/src/index.js
 index a81e804..360513c 100644
 --- a/bots/agency-bot/src/index.js
@@ -238,10 +284,10 @@ index a81e804..360513c 100644
  
 diff --git a/bots/agency-bot/src/leadin.js b/bots/agency-bot/src/leadin.js
 new file mode 100644
-index 0000000..769cae9
+index 0000000..6a46b8f
 --- /dev/null
 +++ b/bots/agency-bot/src/leadin.js
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,160 @@
 +// פנייה מאתר אחר ← הודעה בוואטסאפ למספר האמיתי של הלקוח.
 +// דוגמה: לקוח מתקשר לצימר דרך צימרטופ. השיחה מגיעה ממספר מתווך (אי אפשר לחזור אליו),
 +// ובמקביל צימרטופ שולחים לבעל העסק SMS או מייל עם המספר האמיתי של הלקוח.
@@ -257,6 +303,9 @@ index 0000000..769cae9
 +const DEFAULT_SOURCES = [
 +  { name: 'צימרטופ', match: 'צימר ?טופ|zimmer ?top|tzimertop|zimmertop' },
 +  { name: 'צימר360', match: 'צימר ?360|zimmer ?360' },
++  // טופס לידים בפרסומת (פייסבוק / אינסטגרם): המייל מגיע מפייסבוק, ממערכת כמו Zapier / LeadsBridge, או מדף הנחיתה
++  { name: 'הפרסומת שלנו בפייסבוק', match: 'facebook|פייסבוק|\\bfb\\b|lead ?ads?|leadgen|טופס לידים' },
++  { name: 'הפרסומת שלנו באינסטגרם', match: 'instagram|אינסטגרם' },
 +];
 +
 +// מספר נייד ישראלי בתוך טקסט: 054-1234567, 0541234567, +972 54 123 4567, 972541234567
@@ -279,11 +328,27 @@ index 0000000..769cae9
 +  return '';
 +}
 +
++// השדות שהלקוח מילא בטופס ("מה מעניין אותך: הסרת שיער"), בלי טלפון, מייל ושם (אותם כבר יש). עד 8 שורות
++const FIELD_SKIP = /טלפון|נייד|phone|mobile|tel\b|מייל|e-?mail|דוא"?ל|^(?:full[ _]?)?name$|^first[ _]?name$|^last[ _]?name$|^שם(?: מלא| פרטי| משפחה)?$|תאריך|date|time|form[ _]?id|lead[ _]?id|ad[ _]?id|campaign|adset|platform|page|קמפיין/i;
++export function formFields(text) {
++  const out = [];
++  for (const line of String(text || '').split(/\r?\n/)) {
++    if (/:\/\//.test(line)) continue; // קישורים
++    const m = line.match(/^\s*([^:\n]{2,40}?)\s*[:：]\s*(.{1,150})$/);
++    if (!m) continue;
++    const k = m[1].replace(/[_*]+/g, ' ').trim(), v = m[2].trim();
++    if (!v || v.includes(':') || FIELD_SKIP.test(k) || /https?:\/\//.test(v)) continue;
++    out.push(`${k}: ${v}`);
++    if (out.length >= 8) break;
++  }
++  return out.join('\n');
++}
++
 +// מה שאנחנו מוציאים מההודעה. ignore = מספרים שהם לא הלקוח (בעל העסק, המספרים של האתר עצמו)
 +export function parseLead(text, { source = '', ignore = [] } = {}) {
 +  const skip = new Set([...ignore, ...(BUSINESS.leadIgnorePhones || []).map(normalizePhone)].filter(Boolean));
 +  const phone = findPhones(text).find((p) => !skip.has(p)) || '';
-+  return { phone, name: findName(text), source: findSource(text, source) };
++  return { phone, name: findName(text), source: findSource(text, source), fields: formFields(text) };
 +}
 +
 +const TEXT_FIELDS = ['text', 'body', 'message', 'msg', 'content', 'sms', 'plain', 'snippet', 'subject'];
@@ -342,7 +407,7 @@ index 0000000..769cae9
 +  await env.DB.prepare('INSERT INTO customers (phone, name, first_seen) VALUES (?, ?, ?) ON CONFLICT(phone) DO UPDATE SET name = COALESCE(customers.name, excluded.name)')
 +    .bind(phone, lead.name || null, nowIso(now)).run();
 +  const from = lead.source ? ` מ${lead.source}` : '';
-+  const who = `${lead.name ? `${lead.name}, ` : ''}${displayPhone(phone)}`;
++  const who = `${lead.name ? `${lead.name}, ` : ''}${displayPhone(phone)}${lead.fields ? `\n${lead.fields}` : ''}`;
 +  if (!customerHours(now)) {
 +    await sendToOwner(env, `📩 פנייה חדשה${from}: ${who}. עכשיו לילה או שבת, אז אשלח לו הודעה בוואטסאפ בבוקר (או שתחזור אליו לפני).`, now, phone);
 +    return 'queued';
@@ -359,6 +424,16 @@ index 0000000..769cae9
 +  await env.DB.prepare('UPDATE lead_ins SET sent_at = ? WHERE id = ?').bind(nowIso(now), id).run();
 +}
 +
++// לשיחה עם ה-AI: הלקוח הגיע מפנייה כזו ב-7 הימים האחרונים? (מה שמילא בטופס, ומה כתבנו לו בהודעת הפתיחה)
++export async function leadContext(env, phone, now = new Date()) {
++  const since = new Date(now.getTime() - 7 * 86400000).toISOString();
++  const r = await env.DB.prepare('SELECT name, source, text FROM lead_ins WHERE phone = ? AND skipped IS NULL AND sent_at IS NOT NULL AND created_at >= ? ORDER BY id DESC LIMIT 1').bind(phone, since).first();
++  if (!r) return null;
++  const via = r.source || 'האתר';
++  const intro = typeof MESSAGES.leadIntro === 'function' ? MESSAGES.leadIntro(via) : MESSAGES.leadIntro;
++  return { source: r.source || '', name: r.name || '', fields: formFields(r.text), intro };
++}
++
 +// cron: פניות שהגיעו בלילה או בשבת נשלחות כשמותר (רק מ-14 השעות האחרונות)
 +export async function flushLeadIns(env, now = new Date()) {
 +  if (!FEATURES.leadIn || !customerHours(now)) return;
@@ -373,8 +448,29 @@ index 0000000..769cae9
 +    await sendLeadMessage(env, r.id, r.phone, r.source, now);
 +  }
 +}
+diff --git a/bots/agency-bot/src/prompt.js b/bots/agency-bot/src/prompt.js
+index a6dfe58..e312786 100644
+--- a/bots/agency-bot/src/prompt.js
++++ b/bots/agency-bot/src/prompt.js
+@@ -40,7 +40,7 @@ function knowledgeSection(b, knowledge) {
+   return knowledge?.length ? `דברים ש${o} לימד אותך. הם גוברים על ההוראות הכלליות (מחירים, סגנון, מה לענות), אבל לא על הטיפול במקרים דחופים:\n${knowledge.map((k) => `- ${k}`).join('\n')}` : '';
+ }
+ 
+-export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false } = {}) {
++export function buildSystemParts({ now = new Date(), returningCustomer = null, profileName = '', knowledge = [], afterHandoff = false, lead = null } = {}) {
+   const b = BUSINESS;
+   const open = isOpen(b.hours, now, b.holidays);
+   const next = open ? '' : nextOpenLabel(b.hours, now, b.holidays);
+@@ -88,6 +88,7 @@ ${hananSection(b)}
+   const live = `${knowledgeSection(b, knowledge)}
+ ${shabbat ? `עכשיו שבת. ${b.shabbat.message}` : open ? '' : `עכשיו מחוץ לשעות העבודה של ${b.ownerName}${b.hours ? ` (${b.hours.from}-${b.hours.to})` : ''}. אסוף את הפרטים כרגיל, ובסוף תגיד ללקוח ש${String(b.afterHoursMessage).replace('{next}', next || 'בהקדם')}. אל תבטיח שהוא יגיע לפני כן. מקרה דחוף: תגיד שהעברת ל${b.ownerName} עכשיו, ושאם יש סכנה צריך להתקשר מיד למד"א 101 או למשטרה 100, ואל תבטיח ש${b.ownerName} יגיע.`}
+ ${returningCustomer ? `זה לקוח חוזר${returningCustomer.name ? ` בשם ${returningCustomer.name}` : ''} (עבודות קודמות: ${returningCustomer.jobs_count}). פנה אליו בחום${returningCustomer.name ? ' בשמו' : ''}.` : ''}
++${lead ? `הלקוח הזה השאיר פרטים${lead.source ? ` ב${lead.source}` : ''}, ואתה פתחת את השיחה בהודעה: "${lead.intro}". ${lead.fields ? `מה שהוא מילא בטופס:\n${lead.fields}\nאל תשאל שוב על מה שכבר כתוב בטופס, ותתייחס לזה בשיחה (למשל "ראיתי שהתעניינת ב...").` : ''}${lead.name ? ` השם שהשאיר: ${lead.name}.` : ''}` : ''}
+ ${profileName ? `השם של הלקוח בפרופיל הוואטסאפ: ${profileName} (אולי כינוי, אל תניח שזה השם האמיתי).` : ''}
+ ${afterHandoff ? `
+ חשוב, מצב נוכחי: הפנייה של הלקוח הזה כבר הועברה ל${o} עם כל הפרטים, והוא יחזור אליו. עכשיו:
 diff --git a/bots/agency-bot/test/flow.test.js b/bots/agency-bot/test/flow.test.js
-index 70f52e2..f791b90 100644
+index 70f52e2..136a18e 100644
 --- a/bots/agency-bot/test/flow.test.js
 +++ b/bots/agency-bot/test/flow.test.js
 @@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
@@ -407,7 +503,7 @@ index 70f52e2..f791b90 100644
    assert.equal(ok.status, 200);
    const toCustomer = sent.filter((m) => m.to === CUSTOMER);
    assert.equal(toCustomer.length, 1);
-@@ -1799,3 +1802,60 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
+@@ -1799,3 +1802,105 @@ test('missed call: WhatsApp message to the caller (template, or text inside 24h)
    const off = await worker.fetch(new Request('https://bot.example/missed-call?key=callkey&from=0541234567'), env, { waitUntil() {} });
    assert.equal(off.status, 404);
  });
@@ -422,7 +518,7 @@ index 70f52e2..f791b90 100644
 +
 +  // מוציאים מספר, שם ומקור מנוסחים שונים
 +  const sms = 'צימרטופ: פנייה חדשה לצימר שלך! שם: דני כהן טלפון: 054-123-4567. לפרטים 1-700-500-500';
-+  assert.deepEqual(parseLead(sms), { phone: CUSTOMER, name: 'דני כהן', source: 'צימרטופ' });
++  assert.deepEqual(parseLead(sms), { phone: CUSTOMER, name: 'דני כהן', source: 'צימרטופ', fields: '' });
 +  assert.equal(parseLead('New lead from ZimmerTop +972 54 1234567').phone, CUSTOMER);
 +  assert.equal(parseLead('התקשר אליך מתעניין 0541234567 דרך צימר 360').source, 'צימר360');
 +  // המספר של בעל העסק לא נחשב ללקוח
@@ -467,4 +563,49 @@ index 70f52e2..f791b90 100644
 +
 +  FEATURES.leadIn = false;
 +  assert.equal((await worker.fetch(new Request('https://bot.example/lead-in?key=leadkey', { method: 'POST', body: sms }), env, { waitUntil() {} })).status, 404);
++});
++
++test('lead-in: a Facebook lead-ads email → WhatsApp opener that names the ad; the AI sees the form answers and does not ask again', async () => {
++  const { handleLeadIn, parseLead, formFields } = await import('../src/leadin.js');
++  FEATURES.leadIn = true;
++  sent.length = 0; aiRequests.length = 0;
++  const env = { ...makeEnv(), LEAD_IN_KEY: 'leadkey' };
++  const day = new Date('2026-11-23T08:00:00Z'); // שני 10:00
++  const email = [
++    'New lead from Facebook Lead Ads',
++    'Form: טופס ייעוץ חינם',
++    'Full name: מיכל לוי',
++    'Email: michal@example.com',
++    'Phone number: +972541234567',
++    'מה מעניין אותך?: הסרת שיער בלייזר',
++    'מתי נוח לך?: ערב',
++    'Campaign: winter_2027',
++    'https://business.facebook.com/leads/123',
++  ].join('\n');
++  const p = parseLead(email);
++  assert.equal(p.phone, CUSTOMER);
++  assert.equal(p.name, 'מיכל לוי');
++  assert.equal(p.source, 'הפרסומת שלנו בפייסבוק');
++  assert.equal(formFields(email), 'Form: טופס ייעוץ חינם\nמה מעניין אותך?: הסרת שיער בלייזר\nמתי נוח לך?: ערב');
++
++  assert.equal(await handleLeadIn(env, email, {}, day), 'sent');
++  const t = sent.find((m) => m.to === CUSTOMER);
++  assert.equal(t.template.name, 'lead_intro_v1');
++  assert.ok(JSON.stringify(t.template).includes('הפרסומת שלנו בפייסבוק'));
++  // בעל העסק רואה גם מה הלקוח מילא
++  assert.ok(env.DB.raw.prepare('SELECT text FROM owner_outbox').all().some((r) => r.text.includes('מיכל לוי') && r.text.includes('הסרת שיער בלייזר')));
++
++  // הלקוחה עונה: ה-AI מקבל את מה שמילאה בטופס ואת הודעת הפתיחה
++  aiQueue = [ai({ reply: 'היי מיכל, ראיתי שהתעניינת בהסרת שיער בלייזר. לאיזה אזור?' })];
++  await processWebhook(env, inbound(CUSTOMER, { type: 'text', text: { body: 'היי, כן' } }, 'fb1'), new Date(day.getTime() + 300000));
++  const sys = JSON.stringify(aiRequests.at(-1).system);
++  assert.ok(sys.includes('הסרת שיער בלייזר') && sys.includes('אל תשאל שוב') && sys.includes('הפרסומת שלנו בפייסבוק'));
++  assert.ok(!sys.includes('michal@example.com'), 'no email address in the prompt');
++  assert.ok(textsTo(CUSTOMER).some((x) => x.includes('ראיתי שהתעניינת')));
++
++  // לקוח רגיל בלי פנייה מטופס: אין את זה בהוראות
++  aiQueue = [ai({ reply: 'היי, במה אפשר לעזור?' })];
++  await processWebhook(env, inbound('972549998877', { type: 'text', text: { body: 'שלום' } }, 'fb2'), new Date(day.getTime() + 400000));
++  assert.ok(!JSON.stringify(aiRequests.at(-1).system).includes('מה שהוא מילא בטופס'));
++  FEATURES.leadIn = false;
 +});
