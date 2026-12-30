@@ -3,117 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>אתר + שיווק | עונה ראשון</title>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<title>הצעת מחיר אתר ושיווק</title>
+<meta name="claude:search" content="הצעת מחיר של עונה ראשון לאתר ושיווק בגוגל לעסק קטן. מציגה את המחיר של כל חלק לבד מול מחיר החבילה, מה כלול, השוואה לשנה ראשונה, בונוסים וכפתור וואטסאפ. עיצוב בכחול עמוק ולבן עם אקסנט ורוד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14202B;--bg:#F6F2EC;--card:#FFFDF9;--line:#E5DDD0;--muted:#6B7280;--accent:#D2642A;--cold:#2E6E8E;--green:#1FAF5A}
-*{box-sizing:border-box}body{margin:0;font-family:Rubik,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.hero{background:linear-gradient(160deg,#14202B,#2E6E8E);color:#fff;padding:56px 0 48px}
-.kick{opacity:.75;font-size:15px}
-h1{font-family:'Frank Ruhl Libre',serif;font-size:44px;line-height:1.15;margin:12px 0 16px}
-h1 em{font-style:normal;color:#F5A623}
-.hero p{font-size:19px;opacity:.9;margin:0}
-h2{font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:48px 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.math{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.math .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
-.math .p span{display:block;color:var(--muted);font-size:15px}
-.math .p b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:34px;unicode-bidi:isolate;white-space:nowrap}
-.math .p small{color:var(--muted);font-size:13px}
-.sum{grid-column:1/-1;text-align:center;font-size:18px;color:var(--muted)}
-.sum s{unicode-bidi:isolate;white-space:nowrap}
-.deal{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:22px;padding:24px;text-align:center}
-.deal .l{opacity:.8}
-.deal .n{font-family:'Frank Ruhl Libre',serif;font-size:64px;font-weight:900;color:#F5A623;line-height:1.1;unicode-bidi:isolate;white-space:nowrap}
-.deal .save{display:inline-block;margin-top:8px;background:var(--green);border-radius:99px;padding:4px 14px;font-weight:700}
-.pack h3{font-family:'Frank Ruhl Libre',serif;font-size:24px;margin:0 0 4px}
-.pack .v{color:var(--muted);font-size:15px;margin-bottom:10px}
-ul.ck{list-style:none;padding:0;margin:0}
-ul.ck li{padding:7px 30px 7px 0;position:relative;border-bottom:1px dashed var(--line)}
-ul.ck li:last-child{border:0}
-ul.ck li:before{content:"✓";position:absolute;right:4px;color:var(--cold);font-weight:700}
-.two{display:grid;gap:14px}
-.setup{text-align:center}.setup .pr{margin-top:12px}
-.setup b{font-family:'Frank Ruhl Libre',serif;font-size:36px;unicode-bidi:isolate;white-space:nowrap}
-.setup s{display:block;color:var(--muted);unicode-bidi:isolate;white-space:nowrap}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;padding:10px 46px 10px 0;position:relative}
-.steps li:before{content:counter(s);position:absolute;right:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
-.note{color:var(--muted);font-size:14px}
-.cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:24px 0 16px;margin-top:40px}
-.cta a{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px;border-radius:16px}
-@media(max-width:520px){h1{font-size:36px}.deal .n{font-size:54px}}
+:root{color-scheme:light;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#0a2540;--mut:#5a6b80;--line:#dbe3ec;--bg:#fff;--soft:#f2f6fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Hebrew',Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,18px)}
+.in{max-width:1040px;margin:0 auto}
+h1,h2{font-weight:300;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,7vw,64px)}
+h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:24px}
+b,strong{font-weight:600}
+.num{font-weight:700;unicode-bidi:isolate;white-space:nowrap}
+.sea{background:var(--sea);color:#fff}
+.soft{background:var(--soft)}
+.meta{color:var(--sky);font-size:15px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero p{font-size:19px;color:#c9d7e6;max-width:30em;margin:18px 0 0}
+.hero .price{margin-top:28px;font-size:18px;color:#c9d7e6}
+.hero .price .num{font-size:44px;color:#fff;font-weight:700}
+/* phone mock */
+.phone{justify-self:center;width:min(270px,100%);border-radius:34px;background:#06182c;padding:12px;box-shadow:0 30px 60px -30px #000}
+.scr{height:100%;border-radius:24px;background:#fff;color:var(--ink);overflow:hidden;font-size:11px;line-height:1.35;display:flex;flex-direction:column}
+.g{padding:12px 12px 8px;border-bottom:1px solid var(--line)}
+.q{border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:var(--mut)}
+.res{padding:10px 12px;border-bottom:1px solid var(--line)}
+.res .t{font-weight:600;font-size:12.5px}
+.res .s{color:#e8a400;letter-spacing:1px}
+.res.top{background:#fff6f9;border-inline-start:3px solid var(--pink)}
+.res .tag{display:inline-block;background:var(--pink);color:#fff;border-radius:4px;padding:0 6px;font-size:10px;margin-inline-start:6px}
+.btns{display:flex;gap:6px;margin-top:7px}
+.btns span{flex:1;text-align:center;border-radius:6px;padding:5px 0;font-weight:600;background:var(--sea);color:#fff}
+.btns span+span{background:#eaf1f8;color:var(--ink)}
+.res.dim{opacity:.45}
+/* math */
+.math{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);gap:14px;align-items:center}
+.part{border-top:3px solid var(--ink);padding-top:12px}
+.part span{display:block;color:var(--mut);font-size:15px}
+.part .num{font-size:clamp(34px,5vw,48px)}
+.part s{color:var(--mut);text-decoration-thickness:2px}
+.op{font-size:32px;font-weight:300;color:var(--mut)}
+.deal{border-top:3px solid var(--pink);padding-top:12px}
+.deal .num{font-size:clamp(46px,7vw,72px);line-height:1}
+.deal em{font-style:normal;display:inline-block;margin-top:8px;background:var(--pink);color:#fff;border-radius:4px;padding:2px 10px;font-weight:600;font-size:15px}
+/* included */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.cols h3{font-size:22px;font-weight:600;margin:0;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.cols h3 small{font-weight:400;font-size:15px;color:var(--mut)}
+.cols dl{margin:0}
+.cols dt{font-weight:600;margin-top:16px}
+.cols dd{margin:2px 0 0;color:var(--mut);font-size:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.setup p{color:#c9d7e6;margin:10px 0 0}
+.big{text-align:center}
+.big s{display:block;margin-bottom:10px;line-height:1.2;color:var(--sky);font-size:26px;font-weight:300;text-decoration-thickness:2px}
+.big .num{font-size:clamp(64px,11vw,110px);line-height:1;color:#fff}
+.big small{display:block;color:#c9d7e6;font-size:15px}
+/* year */
+.bars{display:grid;gap:18px;max-width:760px}
+.bar .l{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+.bar .t{height:44px;border-radius:4px;background:#c7d3e0;display:flex;align-items:center;padding-inline:14px;color:var(--ink);font-weight:600;font-size:15px}
+.bar.us .t{background:var(--sea);color:#fff}
+.save{margin-top:22px;font-size:20px}
+.save .num{color:var(--pink);font-size:30px}
+/* bonus */
+.bonus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.bonus div{padding:18px 0;border-bottom:1px solid var(--line)}
+.bonus b{display:block;font-size:19px}
+.bonus span{color:var(--mut);font-size:16px}
+.until{display:inline-block;margin-bottom:20px;border:1.5px solid var(--pink);color:var(--pink);border-radius:4px;padding:3px 12px;font-weight:600;font-size:15px}
+/* steps */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.tl b{display:block;color:var(--pink);font-size:15px}
+.tl span{font-size:16px}
+/* cta */
+.cta{text-align:center}
+.cta h2{margin-bottom:10px}
+.cta p{color:#c9d7e6;margin:0 0 26px}
+.cta a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--sea);text-decoration:none;font-weight:700;font-size:20px;padding:16px 34px;border-radius:6px;min-height:44px}
+.cta a i{width:12px;height:12px;border-radius:50%;background:#25d366;display:inline-block}
+.cta a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.fine{color:#8ea3ba;font-size:14px;margin-top:26px}
+@media(max-width:760px){
+ .hero,.setup,.cols{grid-template-columns:minmax(0,1fr)}
+ .phone{width:min(230px,70%)}
+ .math{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .math .eq{display:none}
+ .deal{grid-column:1/-1}
+ .bonus{grid-template-columns:minmax(0,1fr)}
+ .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="kick">עונה ראשון • אתר ושיווק לעסקים</div>
-  <h1>אתר ושיווק.<br><em>אתה עובד, אנחנו מביאים את הלקוחות.</em></h1>
-  <p>אנחנו בונים לך אתר, מנהלים אותו, ודואגים שימצאו אותך בגוגל. כל חודש, בלי שתצטרך לגעת בכלום.</p>
-</div></header>
 
-<main class="wrap">
+<section class="band sea"><div class="in hero">
+  <div>
+    <div class="meta">הצעת מחיר מעונה ראשון, 30/12/2026</div>
+    <h1>אתר ושיווק בגוגל לעסק שלך, במחיר של אחד מהם</h1>
+    <p>אנחנו בונים לך אתר, מנהלים אותו, ומטפלים בכל מה שגורם ללקוחות למצוא אותך בגוגל. אתה ממשיך לעבוד ועונה למי שפונה.</p>
+    <div class="price">בחבילה <span class="num">990 ₪</span> בחודש</div>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="scr">
+    <div class="g"><div class="q">הסוג של העסק שלך באזור שלך</div></div>
+    <div class="res top"><div class="t">העסק שלך<span class="tag">אתה</span></div><div class="s">★★★★★ <span style="color:var(--mut);letter-spacing:0">4.9 (38 ביקורות)</span></div><div style="color:var(--mut)">פתוח עכשיו · 6 דק׳ ממך</div><div class="btns"><span>וואטסאפ</span><span>חיוג</span></div></div>
+    <div class="res dim"><div class="t">מתחרה א׳</div><div class="s">★★★★</div><div style="color:var(--mut)">אין אתר</div></div>
+    <div class="res dim"><div class="t">מתחרה ב׳</div><div class="s">★★★</div><div style="color:var(--mut)">סגור</div></div>
+    <div class="res dim"><div class="t">מתחרה ג׳</div><div class="s">★★★★</div><div style="color:var(--mut)">לא עונה בוואטסאפ</div></div>
+    <div style="height:26px"></div>
+  </div></div>
+</div></section>
+
+<section class="band"><div class="in">
   <h2>כמה זה עולה</h2>
   <div class="math">
-    <div class="p"><span>אתר + ניהול האתר</span><b>500 ₪</b><small>בחודש, לבד</small></div>
-    <div class="p"><span>שיווק בגוגל ובפייסבוק</span><b>700 ₪</b><small>בחודש, לבד</small></div>
-    <div class="sum">ביחד: <s>1,200 ₪</s> בחודש</div>
-    <div class="deal">
-      <div class="l">החבילה, אתר + שיווק</div>
-      <div class="n">990 ₪</div>
-      <div class="l">בחודש</div>
-      <div class="save">חוסך 2,520 ₪ בשנה</div>
-    </div>
+    <div class="part"><span>אתר וניהול האתר</span><s class="num">500 ₪</s><span>בחודש, לבד</span></div>
+    <div class="op">+</div>
+    <div class="part"><span>שיווק בגוגל ובפייסבוק</span><s class="num">700 ₪</s><span>בחודש, לבד</span></div>
+    <div class="op eq">=</div>
+    <div class="deal"><span style="color:var(--mut);font-size:15px">שניהם ביחד, בחבילה</span><div class="num">990 ₪</div><span style="color:var(--mut);font-size:15px">בחודש, במקום 1,200 ₪</span><br><em>חוסך 210 ₪ כל חודש</em></div>
   </div>
+</div></section>
 
+<section class="band soft"><div class="in">
   <h2>מה אתה מקבל</h2>
-  <div class="two">
-    <div class="card pack">
-      <h3>🖥️ האתר שלך</h3>
-      <div class="v">לבד: 500 ₪ בחודש</div>
-      <ul class="ck">
-        <li>עיצוב לפי העסק שלך, עם התמונות והעבודות שלך</li>
-        <li>מהיר ונוח בטלפון, משם מגיעים רוב הלקוחות</li>
-        <li>דף לכל שירות ודף לכל עיר שאתה עובד בה</li>
-        <li>כפתור וואטסאפ וכפתור חיוג בכל מסך</li>
-        <li>הביקורות שלך מגוגל בתוך האתר</li>
-        <li>שם לאתר (דומיין), אחסון ואבטחה כלולים</li>
-        <li>שינויים ועדכונים: שולח לנו בוואטסאפ, ואנחנו מעדכנים</li>
-      </ul>
+  <div class="cols">
+    <div>
+      <h3>האתר <small>שווה 500 ₪ בחודש</small></h3>
+      <dl>
+        <dt>עיצוב שבנוי סביב העסק שלך</dt><dd>התמונות שלך, העבודות שלך, הצבעים שלך. לא תבנית שכולם רואים.</dd>
+        <dt>מהיר ונוח בטלפון</dt><dd>רוב מי שמחפש בעל מקצוע מחפש מהטלפון, ויוצא מאתר שנטען לאט.</dd>
+        <dt>דף לכל שירות ולכל עיר</dt><dd>מי שמחפש את השירות שלך בעיר שלו מגיע ישר לדף שמדבר עליו.</dd>
+        <dt>וואטסאפ וחיוג בלחיצה אחת</dt><dd>הכפתורים נמצאים בכל מסך, בלי לחפש.</dd>
+        <dt>הביקורות שלך מגוגל, בתוך האתר</dt><dd>הלקוח רואה מה אחרים אומרים עליך לפני שהוא כותב לך.</dd>
+        <dt>דומיין, אחסון ואבטחה</dt><dd>הכל כלול. הדומיין רשום על השם שלך.</dd>
+        <dt>שינויים בלי הגבלה</dt><dd>מחיר חדש, תמונה, שעות פתיחה: שולח לנו בוואטסאפ ואנחנו מעדכנים.</dd>
+      </dl>
     </div>
-    <div class="card pack">
-      <h3>📣 השיווק</h3>
-      <div class="v">לבד: 700 ₪ בחודש</div>
-      <ul class="ck">
-        <li>כרטיס העסק בגוגל: מסדרים, מוסיפים תמונות ושעות, ומפרסמים פוסט כל שבוע</li>
-        <li>תשובה לכל ביקורת בגוגל, בשמך</li>
-        <li>הודעה ללקוחות אחרי עבודה עם בקשה לביקורת, כדי שיהיו לך יותר כוכבים</li>
-        <li>רישום שלך באתרי עסקים (דפי זהב, B144 ועוד)</li>
-        <li>קידום בגוגל: כל חודש דף חדש באתר על שירות או עיר, כדי שתופיע ביותר חיפושים</li>
-        <li>4 פוסטים בחודש לעמוד הפייסבוק של העסק</li>
-        <li>דוח כל חודש: כמה נכנסו לאתר, כמה התקשרו וכמה כתבו בוואטסאפ</li>
-      </ul>
+    <div>
+      <h3>השיווק <small>שווה 700 ₪ בחודש</small></h3>
+      <dl>
+        <dt>כרטיס העסק בגוגל</dt><dd>מסדרים אותו עד הסוף, מוסיפים תמונות, ומפרסמים פוסט כל שבוע כדי שגוגל יראה שהעסק פעיל.</dd>
+        <dt>תשובה לכל ביקורת</dt><dd>בשמך ובסגנון שלך, גם לביקורת הלא נעימה.</dd>
+        <dt>יותר ביקורות</dt><dd>אחרי כל עבודה הלקוח מקבל הודעה עם קישור ישיר לכתוב ביקורת.</dd>
+        <dt>רישום באתרי עסקים</dt><dd>דפי זהב, B144 ואתרים דומים, עם אותם פרטים בכל מקום.</dd>
+        <dt>דף חדש באתר כל חודש</dt><dd>שירות נוסף או עיר נוספת, כדי שתופיע ביותר חיפושים.</dd>
+        <dt>4 פוסטים בחודש בפייסבוק</dt><dd>מהעבודות שלך, כתובים ומוכנים. אתה רק שולח תמונה.</dd>
+        <dt>דוח פעם בחודש</dt><dd>כמה נכנסו לאתר, כמה התקשרו וכמה כתבו בוואטסאפ.</dd>
+      </dl>
     </div>
   </div>
+</div></section>
 
-  <h2>הקמה</h2>
-  <div class="card setup">
-    <div>בניית האתר, סידור כרטיס הגוגל והרישום באתרי העסקים. פעם אחת.<div class="note">לקוחות שבונים אצלנו רק אתר משלמים 2,500 ₪</div></div>
-    <div class="pr"><s>2,500 ₪</s><b>1,900 ₪</b></div>
+<section class="band sea"><div class="in setup">
+  <div>
+    <h2 style="margin:0">הקמה</h2>
+    <p>בניית האתר מאפס, סידור כרטיס הגוגל והרישום באתרי העסקים. משלמים פעם אחת, וזה נשאר שלך.</p>
   </div>
+  <div class="big"><s class="num">3,500 ₪</s><span class="num">1,900 ₪</span><small>חוסך 1,600 ₪</small></div>
+</div></section>
 
-  <h2>איך מתחילים</h2>
-  <div class="card"><ol class="steps">
-    <li><b>שיחה קצרה:</b> מה אתה עושה, איפה, ולמי.</li>
-    <li><b>שולח לנו תמונות ולוגו,</b> אם יש. אם אין, נסתדר.</li>
-    <li><b>תוך 14 יום האתר באוויר,</b> וכרטיס הגוגל מסודר.</li>
-    <li><b>מכאן כל חודש:</b> אנחנו מעדכנים, מקדמים ושולחים לך דוח.</li>
-  </ol></div>
+<section class="band"><div class="in">
+  <h2>השנה הראשונה, במספרים</h2>
+  <div class="bars">
+    <div class="bar"><div class="l"><span>כל חלק לבד</span><span class="num">17,900 ₪</span></div><div class="t" style="width:100%">הקמה 3,500 + 12 חודשים × 1,200</div></div>
+    <div class="bar us"><div class="l"><span><b>בחבילה</b></span><span class="num">13,780 ₪</span></div><div class="t" style="width:77%">הקמה 1,900 + 12 חודשים × 990</div></div>
+  </div>
+  <div class="save">בשנה הראשונה נשארים לך בכיס <span class="num">4,120 ₪</span></div>
+</div></section>
 
-  <p class="note">בלי מע"מ. פרסום ממומן בגוגל או בפייסבוק לא כלול, ואפשר להוסיף אותו בנפרד אם תרצה.</p>
+<section class="band soft"><div class="in">
+  <h2>ולמי שסוגר עד 15/1</h2>
+  <div class="until">בתוקף עד 15/1/2027</div>
+  <div class="bonus">
+    <div><b>10 תמונות מקצועיות לאתר</b><span>אם אין לך תמונות טובות, אנחנו מכינים אותן בשבילך.</span></div>
+    <div><b>מדבקה לרכב וכרטיס ביקור עם QR</b><span>עיצוב מוכן להדפסה. מי שסורק מגיע ישר לוואטסאפ שלך.</span></div>
+    <div><b>האתר באוויר תוך 14 יום</b><span>לא עמדנו בזה? ההקמה חוזרת אליך.</span></div>
+    <div><b>המחיר נעול לשנה</b><span>990 ₪ בחודש לכל השנה, גם אם המחירים אצלנו יעלו.</span></div>
+  </div>
+</div></section>
 
-  <div class="cta"><a href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%94%D7%A9%D7%99%D7%95%D7%95%D7%A7">אני רוצה להתחיל</a></div>
-</main>
+<section class="band"><div class="in">
+  <h2>מה קורה אחרי שסוגרים</h2>
+  <div class="tl">
+    <div><b>היום</b><span>שיחה קצרה: מה אתה עושה, איפה, ולמי.</span></div>
+    <div><b>יום 3</b><span>אתה מאשר את העיצוב של האתר.</span></div>
+    <div><b>יום 14</b><span>האתר באוויר וכרטיס הגוגל מסודר.</span></div>
+    <div><b>כל חודש</b><span>פוסטים, דף חדש, תשובות לביקורות ודוח.</span></div>
+  </div>
+</div></section>
+
+<section class="band sea"><div class="in cta">
+  <h2>מתחילים?</h2>
+  <p>שלח לנו הודעה, ונקבע שיחה של עשר דקות.</p>
+  <a href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%94%D7%A9%D7%99%D7%95%D7%95%D7%A7"><i></i>שלח הודעה בוואטסאפ</a>
+  <div class="fine">המחירים בלי מע"מ. פרסום ממומן בגוגל או בפייסבוק לא כלול, ואפשר להוסיף אותו בנפרד. הכרטיס בטלפון למעלה הוא המחשה.</div>
+</div></section>
+
 </body>
 </html>
