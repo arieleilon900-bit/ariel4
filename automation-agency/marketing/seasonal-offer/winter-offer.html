@@ -73,6 +73,17 @@ table{width:100%;border-collapse:collapse}
 .lose{display:grid;gap:8px}
 .lose div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .lose b{color:var(--cold)}
+
+.calc label{display:block;font-weight:500;margin:6px 0 14px}
+.calc input,.calc select{display:block;width:100%;margin-top:6px;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.res div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.res span{display:block;font-size:14px;color:var(--muted)}
+.res b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:30px;unicode-bidi:isolate}
+.res small{font-size:12px;color:var(--muted)}
+.res .hl{background:#1FAF5A;color:#fff}
+.res .hl span{color:#e8fff0}
+.res .neg{background:var(--accent)}
 </style>
 </head>
 <body>
@@ -85,16 +96,16 @@ table{width:100%;border-collapse:collapse}
 <main class="page">
   <h2>היעד שלנו, כל חודש</h2>
   <div class="target">
-    <div class="big">15 פניות</div>
+    <div class="big">10 פניות</div>
     <h3>או שהחודש הזה עלינו</h3>
-    <p>בסוף כל חודש סופרים. הגיעו פחות מ-15 פניות אמיתיות? אתה לא משלם את החודש הזה. לא הנחה, לא זיכוי לחודש הבא: לא משלמים.</p>
+    <p>בסוף כל חודש סופרים. הגיעו פחות מ-10 פניות אמיתיות? אתה לא משלם את החודש הזה. לא הנחה, לא זיכוי לחודש הבא: לא משלמים.</p>
     <p>ואת הספירה אתה רואה בעצמך: כל פנייה מגיעה אליך בסיכום, עם שם וטלפון.</p>
   </div>
 
   <h2>מה יש לך להפסיד?</h2>
   <div class="lose">
-    <div><b>הבאנו 15 פניות ומעלה:</b> שילמת 1,290 ₪, וקיבלת לקוחות ששווים הרבה יותר.</div>
-    <div><b>לא הבאנו:</b> לא שילמת כלום על החודש.</div>
+    <div><b>הבאנו 10 פניות ומעלה:</b> שילמת 990 ₪, וקיבלת לקוחות ששווים הרבה יותר.</div>
+    <div><b>לא הבאנו:</b> לא שילמת לנו כלום על החודש. הוצאת רק את תקציב הפרסום, 700 ₪.</div>
     <div><b>חודשיים ברצף בלי יעד:</b> אתה יכול לעזוב מיד, בלי קנס.</div>
   </div>
 
@@ -124,18 +135,30 @@ table{width:100%;border-collapse:collapse}
   </ul></div>
 
   <h2>המחיר</h2>
-  <div class="one"><div class="l">בחודש, רק אם עמדנו ביעד</div><div class="n">1,290 ₪</div></div>
+  <div class="one"><div class="l">בחודש, רק אם עמדנו ביעד</div><div class="n">990 ₪</div></div>
   <div class="row2">
     <div><span class="note">הקמה, פעם אחת</span><b>1,490 ₪</b></div>
     <div><span class="note">התחייבות</span><b>6 חודשים</b></div>
   </div>
-  <p class="note">תקציב המודעות משולם ישירות לגוגל ולפייסבוק, ולא עובר דרכנו: 1,500 ₪ בחודש. בלי מע"מ.</p>
+  <p class="note">תקציב הפרסום משולם ישירות לגוגל ולפייסבוק, ולא עובר דרכנו: 700 ₪ בחודש. חלק גדול מהפניות מגיע גם מהלקוחות הישנים, מכרטיס הגוגל ומחבר מביא חבר, שלא עולים לך כסף. בלי מע"מ.</p>
+  <div class="card"><b>באביב, כשהעבודה מתחילה:</b> אפשר לעלות לחבילת העונה. 1,500 ₪ פרסום, יעד 15 פניות, 1,290 ₪ בחודש. אותו כלל: לא הגענו, לא משלמים.</div>
 
-  <div class="card"><table class="math">
-    <tr><td>15 פניות בחודש, ונסגרות רק 3</td><td>3 עבודות</td></tr>
-    <tr><td>עבודה ממוצעת של 600 ₪</td><td>1,800 ₪</td></tr>
-    <tr><td>והמזכירה שעונה בלילה תופסת גם את מי שהיה הולך למתחרה</td><td>בונוס</td></tr>
-  </table><p class="note">המספרים לדוגמה. בשיחה נחשב לפי העסק שלך.</p></div>
+  <h2>תחשב בעצמך</h2>
+  <div class="calc card">
+    <label>כמה שווה לך עבודה ממוצעת? (₪)
+      <input id="job" type="number" inputmode="numeric" value="600" min="50" step="50">
+    </label>
+    <label>מתוך 10 פניות, כמה אתה בדרך כלל סוגר?
+      <select id="rate"><option value="3">3 מתוך 10</option><option value="5" selected>5 מתוך 10</option><option value="7">7 מתוך 10</option></select>
+    </label>
+    <div class="res">
+      <div><span>אתה מוציא בחודש</span><b>1,690 ₪</b><small>990 לנו + 700 פרסום</small></div>
+      <div><span>עבודות שמחזירות את ההוצאה</span><b id="be">3</b></div>
+      <div><span>נכנס לך מהפניות</span><b id="inc">3,000 ₪</b></div>
+      <div class="hl"><span>נשאר לך בכיס</span><b id="net">1,310 ₪</b></div>
+    </div>
+    <p class="note">החישוב לפי המספרים שהכנסת. אנחנו מתחייבים ל-10 פניות. כמה מהן נסגרות תלוי בך ובמחיר שלך.</p>
+  </div>
 
   <h2>14 ימים ואתה באוויר</h2>
   <div class="card steps">
@@ -157,6 +180,15 @@ table{width:100%;border-collapse:collapse}
   <p class="note" style="margin-top:28px">עונה ראשון · בונים לעסקים קטנים מערכת שעונה, אוספת ומביאה לקוחות.</p>
 </main>
 
-<div class="cta"><a href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94%20%D7%A9%D7%9C%2015%20%D7%A4%D7%A0%D7%99%D7%95%D7%AA">רוצה לשמוע? כתבו לנו בוואטסאפ</a></div>
+<div class="cta"><a href="https://wa.me/972524666175?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%94%D7%A6%D7%A2%D7%94%20%D7%A9%D7%9C%2010%20%D7%A4%D7%A0%D7%99%D7%95%D7%AA">רוצה לשמוע? כתבו לנו בוואטסאפ</a></div>
+<script>
+(function(){const cost=1690,leads=10,f=n=>Math.round(n).toLocaleString('he-IL')+' ₪';
+const job=document.getElementById('job'),rate=document.getElementById('rate');
+function calc(){const v=Math.max(0,+job.value||0),r=+rate.value;const inc=r*v,net=inc-cost;
+document.getElementById('be').textContent=v>0?Math.ceil(cost/v):'-';
+document.getElementById('inc').textContent=f(inc);
+const n=document.getElementById('net');n.textContent=f(net);n.parentElement.className=net>=0?'hl':'hl neg';}
+job.addEventListener('input',calc);rate.addEventListener('change',calc);calc();})();
+</script>
 </body>
 </html>
