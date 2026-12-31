@@ -1,0 +1,55 @@
+name: Outreach emails (A.E)
+
+# מערכת המיילים: שולחת מייל ראשון לעסקים, קוראת תשובות, מודיעה לאריאל על מעוניינים.
+# לא קשורה לבוטים. כל עוד automation-agency/outreach/config.json כתוב בו "live": false, שום מייל לא יוצא.
+on:
+  schedule:
+    - cron: '*/20 4-20 * * 0-5'   # כל 20 דקות, בערך 07:00-23:00 בישראל, ראשון עד שישי
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'send / inbox / report'
+        default: 'inbox'
+
+concurrency:
+  group: outreach
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      OUTREACH_GMAIL_APP_PASSWORD: ${{ secrets.OUTREACH_GMAIL_APP_PASSWORD }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/bold-knuth-scehxs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q anthropic
+      - name: Read replies
+        if: github.event_name == 'schedule' || inputs.task == 'inbox'
+        run: python automation-agency/outreach/outreach.py inbox
+      - name: Send (on the first run of each hour)
+        run: |
+          M=$(date -u +%M)
+          if [ "${{ inputs.task }}" = "send" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$M" -lt 20 ]; }; then
+            if [ -n "$OUTREACH_GMAIL_APP_PASSWORD" ]; then python automation-agency/outreach/outreach.py send
+            else FORCE_DRY_RUN=1 python automation-agency/outreach/outreach.py send; fi
+          fi
+      - name: Report
+        run: python automation-agency/outreach/outreach.py report
+      - name: Save state
+        run: |
+          git config user.name "outreach-bot"
+          git config user.email "outreach-bot@users.noreply.github.com"
+          git add automation-agency/outreach/state.csv automation-agency/outreach/report.md automation-agency/outreach/do-not-contact.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "outreach: עדכון מצב [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q origin claude/bold-knuth-scehxs && git push -q origin HEAD:claude/bold-knuth-scehxs && break; sleep 5; done
+          fi
