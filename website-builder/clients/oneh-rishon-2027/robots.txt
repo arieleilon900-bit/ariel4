@@ -3,5 +3,3 @@ Allow: /
 Disallow: /s/
 Disallow: /offer/
 Disallow: /demo/
-
-Sitemap: https://onerishon.pages.dev/sitemap.xml
