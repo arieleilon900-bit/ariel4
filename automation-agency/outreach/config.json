@@ -1,0 +1,16 @@
+{
+  "live": true,
+  "sender_email": "arielchanel578@gmail.com",
+  "sender_name": "אריאל | A.E Automations",
+  "notify_email": "arieleilon900@gmail.com",
+  "start_per_day": 50,
+  "step_per_day": 10,
+  "max_per_day": 200,
+  "send_hours": [9, 17],
+  "seconds_between_emails": [25, 70],
+  "explore_per_variant": 30,
+  "paused_variants": [],
+  "inbox_lookback_days": 14,
+  "model": "claude-opus-5-5",
+  "holidays": []
+}
