@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ae-automations.pages.dev/sitemap.xml
