@@ -92,11 +92,13 @@ def variant_stats(state):
     return st
 
 
-def pick_variant(state):
+def pick_variant(state, lead=None):
     """עד 30 מיילים לכל נוסח: מחלקים שווה בשווה. אחרי זה: נוסח שמביא יותר מעוניינים מקבל
     יותר מיילים (דגימת תומפסון), אבל כל נוסח ממשיך לקבל קצת, כדי שנמשיך ללמוד."""
     st = variant_stats(state)
-    allowed = [v for v in TPL["first"] if v not in CFG.get("paused_variants", [])]
+    group = "trades" if lead and lead.get("category") in TPL.get("trades_categories", []) else "general"
+    allowed = [v for v in TPL["first"] if v not in CFG.get("paused_variants", [])
+               and TPL["first"][v].get("group", "general") == group]
     least = min(allowed, key=lambda v: st[v]["sent"])
     if st[least]["sent"] < CFG["explore_per_variant"]:
         return least
@@ -162,7 +164,7 @@ def cmd_send():
     batch = min(len(queue), max(0, cap - sent_today), -(-(cap - sent_today) // hours_left))
     print(f"מכסה היום: {cap}, נשלחו היום: {sent_today}, בתור: {len(queue)}, עכשיו: {batch}")
     for lead in queue[:batch]:
-        v = pick_variant(state)
+        v = pick_variant(state, lead)
         tp = TPL["first"][v]
         subject, body = fill(tp["subject"], lead), fill(tp["body"], lead)
         to = lead["email"].strip().lower()
