@@ -160,7 +160,8 @@ def cmd_send():
     today = t.strftime("%Y-%m-%d")
     sent_today = sum(1 for r in state if r.get("sent_at", "").startswith(today))
     cap = daily_cap(state)
-    hours_left = max(1, CFG["send_hours"][1] - t.hour)
+    end_hour = 13 if t.weekday() == 4 else CFG["send_hours"][1]
+    hours_left = max(1, end_hour - t.hour)
     batch = min(len(queue), max(0, cap - sent_today), -(-(cap - sent_today) // hours_left))
     print(f"מכסה היום: {cap}, נשלחו היום: {sent_today}, בתור: {len(queue)}, עכשיו: {batch}")
     for lead in queue[:batch]:
