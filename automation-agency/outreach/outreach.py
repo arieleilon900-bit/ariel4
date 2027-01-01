@@ -9,7 +9,7 @@
 הכל נשמר ב-state.csv (מי קיבל מה ומתי, ומה ענה). אף עסק לא מקבל מייל ראשון פעמיים.
 כל עוד ב-config.json כתוב "live": false, שום מייל לא יוצא (רק סימולציה ללוג).
 """
-import csv, datetime as dt, email, email.utils, imaplib, json, os, random, re, smtplib, sys, time
+import csv, datetime as dt, email, email.utils, imaplib, json, os, random, re, smtplib, sys, time, urllib.parse
 from email.header import decode_header, make_header
 from email.mime.text import MIMEText
 from zoneinfo import ZoneInfo
@@ -20,7 +20,7 @@ CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 TPL = json.load(open(os.path.join(HERE, "templates.json"), encoding="utf-8"))
 STATE = os.path.join(HERE, "state.csv")
 FIELDS = ["email", "business", "category", "variant", "subject", "message_id", "sent_at",
-          "status", "reply_at", "reply_summary", "letter_sent_at"]
+          "status", "reply_at", "reply_summary", "letter_sent_at", "replies"]
 SENDER = os.environ.get("OUTREACH_EMAIL", CFG["sender_email"])
 PASSWORD = os.environ.get("OUTREACH_GMAIL_APP_PASSWORD", "")
 NOTIFY = CFG["notify_email"]
@@ -85,9 +85,9 @@ def variant_stats(state):
         if v not in st or not r.get("sent_at"):
             continue
         st[v]["sent"] += 1
-        if r["status"] in ("interested", "not_interested", "question", "unsubscribe"):
+        if r["status"] in ("interested", "not_interested", "question", "unsubscribe", "hot"):
             st[v]["replied"] += 1
-        if r["status"] in ("interested", "question"):
+        if r["status"] in ("interested", "question", "hot"):
             st[v]["interested"] += 1
     return st
 
@@ -256,6 +256,21 @@ def classify(text, business):
         return "question", t[:120]
 
 
+def lead_phone(addr):
+    with open(os.path.join(HERE, "leads.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["email"].strip().lower() == addr:
+                return re.sub(r"\D", "", r.get("phone", ""))
+    return ""
+
+
+def log_reply(row, intent, summary, text):
+    """כל תשובה נשמרת בעמודה replies ב-state.csv, כדי לנתח מה עובד ולשפר את המיילים."""
+    stage = "אחרי מכתב" if row.get("letter_sent_at") else "אחרי מייל ראשון"
+    entry = f"[{now():%d/%m %H:%M} | {stage} | {intent}] " + re.sub(r"\s+", " ", text)[:1200]
+    row["replies"] = (row.get("replies", "") + " || " + entry).strip(" |")
+
+
 def cmd_inbox():
     if not PASSWORD:
         print("אין עדיין סיסמה (OUTREACH_GMAIL_APP_PASSWORD), לא קוראים תיבה.")
@@ -296,6 +311,27 @@ def cmd_inbox():
         if intent == "unsubscribe" or intent == "not_interested":
             with open(blocked_path, "a", encoding="utf-8") as f:
                 f.write(row["email"] + "\n")
+        log_reply(row, intent, summary, text)
+        if intent in ("interested", "question") and row.get("letter_sent_at"):
+            # עבר את שני המיילים ועדיין רוצה: ליד חם. מעבירים לוואטסאפ ומודיעים לאריאל מיד.
+            row["status"] = "hot"
+            lead = {"business": row["business"]}
+            ht = TPL["hot_reply"]
+            smtp_send(row["email"], "Re: " + decode(m.get("Subject")).replace("Re: ", ""),
+                      fill(ht, lead), reply_to_id=m.get("Message-ID"))
+            phone = lead_phone(row["email"])
+            wa = ""
+            if phone:
+                intl = "972" + phone.lstrip("0") if not phone.startswith("972") else phone
+                msg = urllib.parse.quote(f"היי {row['business']}, כאן אריאל מ-A.E Automations, לגבי המזכירה בוואטסאפ ששלחתי לך במייל 🙂")
+                wa = f"\nלכתוב לו בוואטסאפ בלחיצה: https://wa.me/{intl}?text={msg}"
+            notify("🔥🔥 ליד חם, לסגור עכשיו: " + row["business"],
+                   f"{row['business']} ({row.get('category','')}) עבר את שני המיילים ועדיין רוצה.\n"
+                   f"מייל: {row['email']}\nטלפון: {phone or 'לא ידוע'}{wa}\n\n"
+                   f"מה הוא כתב: {summary}\n\nהתשובה המלאה:\n{text[:1500]}\n\n"
+                   "שלחתי לו את הוואטסאפ שלך. אם הוא לא כותב לך תוך שעה, כדאי שתכתוב לו אתה.")
+            M.store(num, "+FLAGS", "\\Seen")
+            continue
         if intent in ("interested", "question"):
             lead = {"business": row["business"]}
             if intent == "interested" and not row.get("letter_sent_at"):
@@ -326,7 +362,7 @@ def cmd_report():
     cnt = lambda s: sum(1 for r in sent if r["status"] == s)
     pct = lambda a, b: f"{(100 * a / b):.0f}%" if b else "-"
     lines = ["# דוח מיילים", "", f"עודכן: {now():%d/%m/%Y %H:%M}", "",
-             f"- נשלחו: {len(sent)}", f"- מעוניינים: {cnt('interested')}", f"- שאלות: {cnt('question')}",
+             f"- נשלחו: {len(sent)}", f"- מעוניינים: {cnt('interested')}", f"- שאלות: {cnt('question')}", f"- 🔥 לידים חמים (עברו את שני המיילים): {cnt('hot')}",
              f"- לא מעוניינים: {cnt('not_interested')}", f"- ביקשו הסרה: {cnt('unsubscribe')}",
              f"- חזרו (כתובת לא קיימת): {cnt('bounced')}", f"- מכסה יומית עכשיו: {daily_cap(state)}", "",
              "## איזה נוסח עובד", "", "| נוסח | סוג | נשלחו | ענו | מעוניינים | אחוז מעוניינים |", "|---|---|---|---|---|---|"]
@@ -337,7 +373,7 @@ def cmd_report():
     for r in sent:
         c = cats.setdefault(r["category"] or "אחר", [0, 0])
         c[0] += 1
-        c[1] += r["status"] in ("interested", "question")
+        c[1] += r["status"] in ("interested", "question", "hot")
     lines += ["", "## איזה תחום עונה", "", "| תחום | נשלחו | מעוניינים | אחוז |", "|---|---|---|---|"]
     for c, (n, i) in sorted(cats.items(), key=lambda kv: -kv[1][1]):
         lines.append(f"| {c} | {n} | {i} | {pct(i, n)} |")
