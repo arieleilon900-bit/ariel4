@@ -3,7 +3,7 @@
   "sender_email": "arielchanel578@gmail.com",
   "sender_name": "אריאל | A.E Automations",
   "notify_email": "arieleilon900@gmail.com",
-  "start_per_day": 50,
+  "start_per_day": 40,
   "step_per_day": 10,
   "max_per_day": 200,
   "send_hours": [9, 17],
