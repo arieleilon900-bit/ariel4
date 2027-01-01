@@ -297,6 +297,8 @@ def cmd_inbox():
             lead = {"business": row["business"]}
             if intent == "interested" and not row.get("letter_sent_at"):
                 kind = TPL["first"].get(row["variant"], {}).get("type", "secretary")
+                if row.get("category") in TPL.get("trades_categories", []):
+                    kind = "trades"
                 lt = TPL["letter"][kind]
                 smtp_send(row["email"], fill(lt["subject"], lead, decode(m.get("Subject")).replace("Re: ", "")),
                           fill(lt["body"], lead), reply_to_id=m.get("Message-ID"))
